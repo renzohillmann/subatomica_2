@@ -1,0 +1,42 @@
+\begin{frame}[plain,label=ap22]
+ \respaldo{22}{Las columnas del flujo atmosférico de Honda}
+  {\href{http://www-rccn.icrr.u-tokyo.ac.jp/mhonda/public/nflx2014/index.html}{Catálogo HKKM2014, apartado 2.1.b}. Primeras filas de la tabla original. Promedio anual y azimutal.}
+ \tit{.70}{1.94}{14.54}{\href{\hkkm}{\texttt{kam-ally-20-01-mtn-solmin.d.gz}}}
+ \parrafoMC{.70}{2.59}{14.48}{Kamioka con montaña y mínimo solar. Primera banda \(0.90\leq\cos\Theta_\nu\leq1.00\), azimut de \(0^\circ\) a \(360^\circ\). Los cuatro flujos están en \(\mathrm{m^{-2}\,s^{-1}\,sr^{-1}\,GeV^{-1}}\).}
+ \pos{.69}{3.82}{14.60}{\centering\fontsize{10.7}{13}\selectfont
+ \renewcommand{\arraystretch}{1.34}
+ \begin{tabular*}{14.2cm}{@{\extracolsep{\fill}}rrrrr@{}}
+ \toprule
+ \(\enu\) (GeV)&\(\nu_\mu\)&\(\bar\nu_\mu\)&\(\nu_e\)&\(\bar\nu_e\)\\
+ \midrule
+ \texttt{1.0000E-01}&\texttt{4.2323E+03}&\texttt{4.2559E+03}&\texttt{2.0223E+03}&\texttt{2.0807E+03}\\
+ \texttt{1.1220E-01}&\texttt{3.8722E+03}&\texttt{3.8899E+03}&\texttt{1.8391E+03}&\texttt{1.8801E+03}\\
+ \texttt{1.2589E-01}&\texttt{3.5214E+03}&\texttt{3.5345E+03}&\texttt{1.6571E+03}&\texttt{1.6850E+03}\\
+ \bottomrule
+ \end{tabular*}}
+ \parrafoMC{.70}{6.97}{14.54}{Cada una de las 20 bandas cubre 101 energías entre \(0.1\) y \(10^4\) GeV. Usamos las primeras 41. Las celdas terminan en los puntos medios entre energías y en los extremos \(0.1\) y \(10\) GeV.}
+\end{frame}
+\begin{frame}[plain,label=ap23]
+ \respaldo{23}{Cómo igualamos los dos cocientes}
+  {Cuadratura del grupo, \(0.1\)--\(10\) GeV. Los valores de la tabla de resultados conservan la precisión antes de redondear.}
+ \parrafoMC{.70}{1.94}{14.53}{Fijamos \(\dm=2.2\times10^{-3}\) eV\(^2\). En el canal electrónico, cada tasa relativa cambia linealmente con la amplitud \(s=\srm\).}
+ \ec{.65}{3.24}{14.67}{12.5}{Q_\mu(s)=1-s[1-Q_\mu(1)]\qquad Q_e(s)=1+s[Q_e(1)-1]}
+ \ec{.65}{4.30}{14.67}{12.5}{\rsim(s)=\frac{Q_\mu(s)}{Q_e(s)}=R_*,
+ \qquad s=\frac{1-R_*}{1-Q_\mu(1)+R_*[Q_e(1)-1]}}
+ \parrafoMC{.70}{5.85}{14.57}{El canal muón--tau con mezcla máxima fija \(R_*=0.700368\). Para el canal electrónico, \(Q_\mu(1)=0.84385\) y \(Q_e(1)=1.34022\) dan \(s=0.75967\).}
+ \takeaway{7.44}{La igualdad es exacta en la cuadratura. La muestra finita de Monte Carlo fluctúa.}
+\end{frame}
+\begin{frame}[plain,label=ap24]
+ \respaldo{24}{Referencias y créditos}
+  {Los enlaces llevan a las publicaciones, al catálogo de flujos y a la documentación del detector.}
+ \tit{.71}{1.96}{3.47}{Experimento}
+ \parrafoMC{4.24}{1.94}{11.05}{Y. Fukuda et al. (Super-Kamiokande), \href{\paperurl}{Phys. Rev. Lett. \textbf{81}, 1562 (1998)}. \href{https://arxiv.org/abs/hep-ex/9807003}{Figuras 1--4, arXiv:hep-ex/9807003v2}.}
+ \tit{.71}{3.29}{3.45}{Teoría}
+ \parrafoMC{4.24}{3.27}{11.05}{Thomson (2013), caps. 12--14. Griffiths (2008), cap. 11. \href{\pdg}{PDG (2024), cap. 14}. \href{\ific}{IFIC, oscilación de tres sabores}.}
+ \tit{.71}{4.51}{3.46}{Flujo}
+ \parrafoMC{4.24}{4.49}{11.05}{M. Honda et al., \href{https://doi.org/10.1103/PhysRevD.92.023004}{Phys. Rev. D \textbf{92}, 023004 (2015)}. \href{\hkkm}{Kamioka}.}
+ \tit{.71}{5.61}{3.46}{Interacción}
+ \parrafoMC{4.24}{5.59}{11.05}{B. Zhou y J. F. Beacom, \href{\zhou}{Phys. Rev. D \textbf{109}, 103003 (2024)}, fig. 3, \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. Digitalización del grupo.}
+ \tit{.71}{6.87}{3.47}{Instrumentación}
+ \parrafoMC{4.24}{6.85}{11.05}{\href{\galleryurl}{Galería} y \href{\portal}{eventos} \textcopyright\ Kamioka Observatory, ICRR, The University of Tokyo. \href{\pmturl}{Hamamatsu, fotomultiplicadores}. Esquemas del grupo.}
+\end{frame}

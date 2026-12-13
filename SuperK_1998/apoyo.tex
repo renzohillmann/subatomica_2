@@ -1,0 +1,74 @@
+\begin{frame}[plain,label=ap1]
+ \respaldo{1}{Del intercambio de \(W\) al límite de Fermi}
+  {Thomson (2013), caps. 12--14. Griffiths (2008), cap. 11. \(\nu_\ell+d\to\ell^-+u\) a nivel árbol. Unidades naturales.}
+ \ec{.65}{1.97}{14.67}{12.1}{\mathcal L_{\rm CC}=-\frac{g_W}{2\sqrt2}W_\rho^+
+  \left[\bar u\gamma^\rho(1-\gamma^5)V_{ud}\,d+
+    \sum_{\ell,i}\bar\nu_i U_{\ell i}^* \gamma^\rho(1-\gamma^5)\ell\right]+\text{h.c.}}
+ \parrafoMC{.71}{3.39}{14.51}{El vértice de quarks incorpora \(V_{ud}\) de la matriz CKM. En la detección de \(\nu_i\) como \(\ell^-\) aparece \(U_{\ell i}\), conjugado del factor de producción en el estado de sabor.}
+ \ec{.65}{4.97}{14.70}{12.8}{|q^2|\ll M_W^2\qquad
+  \frac{1}{q^2-M_W^2}\simeq-\frac{1}{M_W^2}\qquad
+  \textcolor{Teal}{\frac{G_F}{\sqrt2}=\frac{g_W^2}{8M_W^2}}}
+ \ec{.66}{6.41}{14.65}{11.5}{\mathcal M\propto G_F V_{ud}
+  \big[\bar u_\ell\gamma^\rho(1-\gamma^5)u_\nu\big]\,
+  \langle p|J^{\rm had}_\rho|n\rangle}
+ \gris{.71}{7.52}{14.53}{En un nucleón intervienen factores de forma. En oxígeno se añaden efectos nucleares y otros canales inclusivos.}
+\end{frame}
+
+\begin{frame}[plain,label=ap2]
+ \respaldo{2}{Los tres ángulos y la fase de la matriz PMNS}
+  {Thomson (2013), \textsection\,13.5. \href{\pdg}{Particle Data Group (2024), \textsection\textsection\,14.3--14.4}. Convención de campos \(\nu_{\alpha L}=\sum_i U_{\alpha i}\,\nu_{iL}\).}
+ \ec{.65}{2.05}{14.7}{13.5}{U=R_{23}U_{13}(\delta)R_{12}
+  \quad c_{ij}=\cos\theta_{ij},\quad s_{ij}=\sin\theta_{ij}}
+ \pos{.69}{3.04}{14.62}{\centering\fontsize{10.9}{14}\selectfont
+ \renewcommand{\arraystretch}{1.50}
+ \(\displaystyle\begin{pmatrix}
+ c_{12}c_{13}&s_{12}c_{13}&s_{13} e^{-i\delta}\\
+ -s_{12}c_{23}-c_{12}s_{23}s_{13} e^{i\delta}&c_{12}c_{23}-s_{12}s_{23}s_{13} e^{i\delta}&s_{23}c_{13}\\
+ s_{12}s_{23}-c_{12}c_{23}s_{13} e^{i\delta}&-c_{12}s_{23}-s_{12}c_{23}s_{13} e^{i\delta}&c_{23}c_{13}
+ \end{pmatrix}\)}
+ \parrafoMC{.71}{5.63}{14.49}{La fase de Dirac \(\delta\) puede dar probabilidades distintas para neutrinos y antineutrinos en vacío. En la amplitud, cualquier fase de Majorana de una columna se cancela en \(U_{\beta i}U_{\alpha i}^*\).}
+ \ec{.65}{7.13}{14.70}{12.0}{\ket{\nu_\alpha}=\sum_i U^*_{\alpha i}\ket{\nu_i}
+ \qquad \ket{\bar\nu_\alpha}=\sum_i U_{\alpha i}\ket{\bar\nu_i}}
+\end{frame}
+
+\begin{frame}[plain,label=ap3]
+ \respaldo{3}{La reducción a dos sabores por unitariedad}
+  {Thomson (2013), \textsection\textsection\,13.4--13.5. \href{\pdg}{Particle Data Group (2024), \textsection\,14.4}. Se ha extraído la fase global de la componente 1.}
+ \ec{.65}{1.90}{14.70}{12.8}{\mathcal A_{\alpha\to\beta}=\sum_i U_{\beta i}U_{\alpha i}^*
+ e^{-i\Delta m_{i1}^2 L/(2E_\nu)}
+ \quad\text{con}\quad \sum_iU_{\beta i}U_{\alpha i}^*=\delta_{\beta\alpha}}
+ \tit{.71}{3.35}{3.95}{Fase solar pequeña}
+ \ec{4.65}{3.33}{10.52}{12.2}{\mathcal A_{\alpha\to\beta}\simeq\delta_{\beta\alpha}+
+ U_{\beta3}U_{\alpha3}^*(e^{-i\Delta\phi_{31}}-1)}
+ \tit{.71}{4.70}{3.95}{Si \(s_{13}=0\)}
+ \ec{4.65}{4.65}{10.52}{12.3}{U_{e3}=0,\qquad U_{\mu3}=s_{23},\qquad U_{\tau3}=c_{23}}
+ \tit{.71}{5.96}{3.95}{Transición \(\mu\to\tau\)}
+ \ec{4.43}{5.83}{10.89}{12.7}{P_{\mu\tau}=4s_{23}^2 c_{23}^2\,\sin^2\!\left(\frac{\Delta m^2_{31}L}{4E_\nu}\right)}
+ \parrafoMC{.72}{7.23}{14.50}{La hipótesis alternativa \(\mu\leftrightarrow e\) del estudio es otro modelo de dos sabores. El límite anterior produce únicamente el sistema \(\mu\leftrightarrow\tau\).}
+\end{frame}
+
+\begin{frame}[plain,label=ap4]
+ \respaldo{4}{De la dirección del neutrino a la del leptón}
+  {\Fuk, discusión de la fig. 1. El grupo eligió las distribuciones beta y la interpolación. Semilla 129. Unidades \(c=1\).}
+ \pos{.68}{2.18}{5.32}{\centering\resizebox{4.93cm}{!}{\emision}}
+ \parrafoMC{.70}{6.57}{5.35}{\(\alpha\) mide la desviación de \(\ell\) respecto de \(\nu\). \(\theta_C\) mide la de la luz respecto de \(\ell\).}
+ \tit{6.35}{1.92}{8.95}{Modelo cinemático del grupo}
+ \ec{6.24}{2.55}{9.12}{11.0}{T_\ell=y\max(E_\nu-m_\ell,0),\quad y\sim{\rm Beta}(3,2)}
+ \ec{6.24}{3.36}{9.12}{11.4}{p_\ell=\sqrt{T_\ell(T_\ell+2m_\ell)}}
+ \parrafoMC{6.36}{4.28}{8.88}{Una ley de potencia une \(55^\circ\) a \(0.4\) GeV y \(20^\circ\) a \(1.5\) GeV. Limitamos la media \(\bar\alpha(p_\ell)\) a \(90^\circ\).}
+ \ec{6.12}{5.55}{9.30}{10.7}{\alpha=2b\,\bar\alpha,\quad b\sim{\rm Beta}(2,2),\quad\varphi\sim U(0,2\pi)}
+ \ec{6.09}{6.40}{9.34}{10.9}{z_\ell=z_\nu\cos\alpha+\sqrt{1-z_\nu^2}\sin\alpha\cos\varphi}
+ \gris{6.34}{7.35}{8.92}{Esta rotación aproxima la cinemática de producción. La reconstrucción óptica queda fuera del modelo.}
+\end{frame}
+
+\begin{frame}[plain,label=ap5]
+ \respaldo{5}{Distribuciones cenitales de la figura 3}
+  {\Fuk, figura 3. Conteos por intervalo. En cada panel, los ascendentes se ubican a la izquierda. \hyperlink{cenit}{Volver a la ampliación}.}
+ \fig{.61}{1.90}{11.91}{fig3_cenital.pdf}
+ \tit{12.76}{2.05}{2.59}{Puntos}
+ \parrafoMC{12.76}{2.57}{2.58}{Eventos observados.}
+ \tit{12.76}{3.80}{2.59}{Rayado}
+ \parrafoMC{12.76}{4.35}{2.58}{MC sin oscilación.}
+ \tit{12.76}{5.64}{2.59}{Línea}
+ \parrafoMC{12.76}{6.19}{2.58}{Mejor ajuste muón--tau.}
+\end{frame}

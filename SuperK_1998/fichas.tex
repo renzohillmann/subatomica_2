@@ -1,0 +1,41 @@
+% Resumen para cada integrante, independiente del PDF proyectado. Compilar con pdfLaTeX.
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,xcolor}
+\usepackage[margin=18mm,top=17mm,bottom=16mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Fichas de exposición de 19 minutos},pdfauthor={Renzo Hillmann, Eduardo Burbano L., Paula Burbano A.}}
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{Navy}{HTML}{142D40}
+\definecolor{Teal}{HTML}{007F83}
+\definecolor{Muted}{HTML}{526979}
+\definecolor{Line}{HTML}{CCDCDF}
+\input{notas}
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+\raggedright
+\newcommand{\cabecera}[5]{%
+ {\fontsize{9.5}{12}\selectfont\bfseries\color{Teal}SUPER-KAMIOKANDE 1998\quad / \quad FICHAS DE EXPOSICIÓN\hfill #1 DE 3\par}
+ \vspace{6mm}%
+ {\fontsize{24}{27}\selectfont\bfseries #2\hfill\color{Teal}\fontsize{18}{22}\selectfont #3\par}
+ \vspace{1.5mm}%
+ {\color{Muted}\large #4\hfill 6 min 20 s\par}
+ \vspace{4mm}{\color{Teal}\hrule height 1.1pt}\vspace{4.2mm}
+ {\fontsize{12}{15}\selectfont\textbf{#5}\par}\vspace{2mm}}
+\newcommand{\turno}[1]{\vfill
+ \begin{minipage}[t]{0.18\textwidth}
+   {\fontsize{14.5}{17}\selectfont\color{Teal}\bfseries\ifnum#1<10 0\fi#1\par}\vspace{2pt}
+   {\color{Muted}\fontsize{10}{12}\selectfont\dato{desde}{#1}--\dato{hasta}{#1}\\[2pt]\dato{seg}{#1} s\par}
+ \end{minipage}\hfill
+ \begin{minipage}[t]{0.815\textwidth}\raggedright
+  {\fontsize{12.7}{15}\selectfont\bfseries \dato{tema}{#1}\par}\vspace{3.2pt}
+  {\fontsize{11.2}{14.35}\selectfont \dato{pista}{#1}\par}
+ \end{minipage}\par}
+\newcommand{\pieguion}[1]{\vfill
+ {\color{Line}\hrule height 0.75pt}\vspace{3mm}
+ {\color{Muted}\fontsize{10.2}{13}\selectfont #1\par}}
+
+\begin{document}\color{Navy}
+\input{fichas-cuerpo}
+\end{document}

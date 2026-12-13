@@ -1,0 +1,28 @@
+% 02
+\definecolor{Mu}{HTML}{162ED2}
+\definecolor{Tau}{HTML}{087D19}
+\definecolor{Ele}{HTML}{C82715}
+\newcommand{\ific}{https://neutrinos.ific.uv.es/index.php/neutrino-oscillations/}
+\begin{frame}[plain,label=motivacion]
+\begin{tikzpicture}[remember picture,overlay]
+\begin{scope}[shift={(current page.south west)},x=1cm,y=1cm,every node/.style={inner sep=0pt,outer sep=0pt}]
+\fill[Teal] (0,8.88) rectangle (16,9);
+\node[anchor=north west,Muted,font=\bfseries\fontsize{8}{9}\selectfont] at (.65,8.66) {1\enspace /\enspace FUNDAMENTOS};
+\node[anchor=north west,font=\bfseries\fontsize{18.5}{21}\selectfont] at (.65,8.17) {¿Qué significa que un neutrino oscile?};
+\node[anchor=north west,font=\fontsize{11.1}{13.5}\selectfont] at (.67,7.28) {Un \(\nu_\mu\) puede detectarse con otro sabor. La probabilidad de cada resultado oscila con \(L/E\).};
+\node[anchor=north west] at (.54,6.67) {\href{\ific}{\includegraphics[width=9.18cm]{oscilacion_tres_sabores.png}}};
+\node[anchor=north west,font=\fontsize{11.2}{13}\selectfont\bfseries,Teal] at (10.13,6.50) {Tres sabores posibles};
+\foreach \y/\col/\fin/\txt in {5.79/Mu/\mu/Muónico,5.21/Tau/\tau/Tauónico,4.63/Ele/e/Electrónico}{
+ \draw[\col,line width=1.6pt] (10.15,\y)--(10.67,\y);
+ \node[anchor=west,\col,font=\fontsize{11.1}{13}\selectfont] at (10.86,\y) {\(\nu_\mu\to\nu_{\fin}\)};
+ \node[anchor=west,font=\fontsize{10.5}{13}\selectfont] at (12.65,\y) {\txt};
+}
+\node[anchor=north west,font=\fontsize{11.2}{13}\selectfont\bfseries,Teal] at (10.13,4.03) {Primer mínimo muónico};
+\node[anchor=north west,text width=5.26cm,align=left,font=\fontsize{10.4}{12.8}\selectfont] at (10.13,3.49) {En esta predicción teórica, para \(L/E\simeq500\,\mathrm{km/GeV}\), casi todos los \(\nu_\mu\) iniciales llegan como \(\nu_\tau\).};
+\node[anchor=west,font=\bfseries\fontsize{11.3}{13.7}\selectfont,Teal] at (.65,1.17) {¿Cuántos neutrinos de cada sabor se producen en la atmósfera?};
+\node[anchor=north west,font=\fontsize{7.1}{8.5}\selectfont,Muted] at (.65,.59) {Figura del IFIC (Valencia), Experimental Neutrino Physics Group. \href{\ific}{\textit{\color{Teal}Neutrino oscillations}}. Distancia \(L\), energía \(E\).};
+\node[anchor=north east,font=\fontsize{8.2}{9}\selectfont,Muted] at (15.35,.64) {\insertframenumber/\totalPrincipal};
+\end{scope}
+\end{tikzpicture}
+\nota{2}
+\end{frame}

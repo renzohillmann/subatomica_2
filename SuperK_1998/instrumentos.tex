@@ -1,0 +1,162 @@
+% En los tres diagramas el tiempo avanza a la derecha.
+% La flecha da el flujo de fermiones y se invierte para las antipartículas.
+\tikzset{fer/.style={line width=1.02pt,postaction={decorate},
+  decoration={markings,mark=at position .56 with {\arrow{Latex[length=2.25mm,width=1.7mm]}}}},
+  bos/.style={decorate,decoration={snake,amplitude=1.1mm,segment length=2.55mm},line width=1.05pt,Orange}}
+\newcommand{\pion}{
+ \begin{tikzpicture}[every node/.style={anchor=center},x=1cm,y=1cm]
+ \draw[fer] (.5,.99)--(2.12,0);
+ \draw[fer] (2.12,0)--(.5,-.99);
+ \node at (.25,1.04) {\(u\)};
+ \node at (.25,-1.04) {\(\bar d\)};
+ \draw[Muted,decorate,decoration={brace,amplitude=3pt}] (-.08,-1.14)--(-.08,1.14);
+ \node[Muted] at (-.49,0) {\(\pi^+\)};
+ \draw[bos] (2.12,0)--(4.01,0);
+ \node[Orange] at (3.08,.46) {\(W^{+*}\)};
+ \draw[fer,Teal] (4.01,0)--(5.50,.99);
+ \draw[fer] (5.50,-.99)--(4.01,0);
+ \node[Teal] at (5.85,1.06) {\(\nu_\mu\)};
+ \node at (5.85,-1.06) {\(\mu^+\)};
+ \foreach \x in {2.12,4.01}\fill[Navy] (\x,0) circle (.055);
+ \end{tikzpicture}}
+\newcommand{\antimuon}{
+ \begin{tikzpicture}[every node/.style={anchor=center}]
+ \draw[fer] (1.60,0)--(0,0);
+ \node at (-.33,0) {\(\mu^+\)};
+ \draw[fer,Teal] (5.47,1.12)--(1.60,0);
+ \node[Teal] at (5.85,1.16) {\(\bar\nu_\mu\)};
+ \draw[bos] (1.60,0)--(3.75,-.59);
+ \node[Orange] at (2.55,-.80) {\(W^{+*}\)};
+ \draw[fer,Orange] (3.75,-.59)--(5.47,-.02);
+ \draw[fer] (5.47,-1.22)--(3.75,-.59);
+ \node[Orange] at (5.85,-.02) {\(\nu_e\)};
+ \node at (5.85,-1.22) {\(e^+\)};
+ \fill (1.60,0) circle(.055) (3.75,-.59) circle(.055);
+ \end{tikzpicture}}
+\newcommand{\corriente}{
+ \begin{tikzpicture}[every node/.style={anchor=center}]
+ \draw[fer,Teal] (.25,1.70)--(2.48,1.02);
+ \draw[fer,Teal] (2.48,1.02)--(4.71,1.70);
+ \draw[fer] (.25,-1.70)--(2.48,-1.02);
+ \draw[fer] (2.48,-1.02)--(4.71,-1.70);
+ \draw[bos] (2.48,1.02)--(2.48,-1.02);
+ \fill[Navy] (2.48,1.02) circle (.06) (2.48,-1.02) circle (.06);
+ \node[Teal] at (-.08,1.75) {\(\nu_\mu\)};
+ \node[Teal] at (5.02,1.75) {\(\mu^-\)};
+ \node at (-.08,-1.75) {\(d\)};
+ \node at (5.02,-1.75) {\(u\)};
+ \node[Orange] at (3.27,.02) {\(W^{+*}\)};
+ \draw[Orange,-{Latex[length=1.75mm]},semithick] (2.10,.47)--(2.10,-.47);
+ \node[Muted,font=\footnotesize] at (.95,.02) {\(q\)};
+ \end{tikzpicture}}
+% Corte axial. El espesor del soporte y los sensores se exageran.
+\newcommand{\tanque}{
+ \begin{tikzpicture}[x=1cm,y=1cm,every node/.style={anchor=center,font=\small},>=Latex]
+ \filldraw[fill=Line,draw=Navy,very thick] (0,0) rectangle (4.65,4.90);
+ \filldraw[fill=white,draw=Muted,line width=1.3pt] (.35,.35) rectangle (4.30,4.55);
+ \filldraw[fill=Pale,draw=Teal,dashed,thick] (.59,.59) rectangle (4.06,4.31);
+ \foreach \x in {.54,.94,...,4.15}{
+   \fill[Teal] (\x,.36) arc[start angle=180,end angle=0,radius=.078]--cycle;
+   \fill[Teal] (\x,4.54) arc[start angle=180,end angle=360,radius=.078]--cycle;}
+ \foreach \y in {.5,.89,...,4.42}{
+   \fill[Teal] (.36,\y) arc[start angle=-90,end angle=90,radius=.078]--cycle;
+   \fill[Teal] (4.29,\y) arc[start angle=-90,end angle=-270,radius=.078]--cycle;}
+ \foreach \y in {.80,1.57,...,4.38}{
+   \fill[Orange] (.32,\y) arc[start angle=90,end angle=270,radius=.058]--cycle;
+   \fill[Orange] (4.33,\y) arc[start angle=-90,end angle=90,radius=.058]--cycle;}
+ \draw[Muted,<->] (0,-.26)--(4.65,-.26) node[midway,fill=white,inner sep=2pt]{39.3 m};
+ \draw[Muted,<->] (-.37,0)--(-.37,4.90) node[midway,fill=white,rotate=90,inner sep=2pt]{41.4 m};
+ \node[Teal,font=\normalsize\bfseries,align=center] at (2.33,2.70) {Volumen\\fiducial};
+ \node[font=\large] at (2.33,1.92) {22.5 kt};
+ \draw[Orange,line width=.75pt] (4.48,4.14)--(4.95,4.14);
+ \fill[Orange] (4.48,4.14) circle(.055);
+ \node[anchor=west,align=left,font=\small] at (4.96,4.14) {Exterior\\1\,885 PMT};
+ \draw[Teal,line width=.75pt] (4.18,2.68)--(4.96,2.68);
+ \fill[Teal] (4.18,2.68) circle(.055);
+ \node[anchor=west,align=left,font=\small] at (4.96,2.68) {Interior\\11\,146 PMT};
+ \draw[Navy,thin] (4.06,.97)--(4.96,.97);
+ \fill[Navy] (4.06,.97) circle(.05);
+ \node[anchor=west,align=left,font=\small] at (4.96,.97) {Corte a 2 m\\de los PMT};
+ \end{tikzpicture}}
+\newcommand{\portadaDibujo}{
+ \begin{tikzpicture}[every node/.style={anchor=center},>=Latex]
+ \foreach \k in {0,1,...,13}{
+   \draw[Teal!50!Navy,thin] (0,-.38*\k) ellipse (2.15 and .53);}
+ \foreach \a in {0,12,...,348}{
+   \draw[Teal!65!Navy,thin] (2.15*cos \a,.53*sin \a)--++(0,-4.94);
+   \foreach \k in {0,...,13}
+     \fill[white!65!Teal] (2.15*cos \a,.53*sin \a-.38*\k) circle(.025);}
+ \draw[white,thick] (0,0) ellipse (2.15 and .53)
+  (-2.15,0)--(-2.15,-4.94) arc[start angle=180,end angle=360,x radius=2.15,y radius=.53]--(2.15,0);
+ \draw[white,dashed,thick,->] (-2.8,-3.5)--(-.97,-2.8);
+ \fill[cyan!35!white,opacity=.20] (-.97,-2.8)--(1.63,-1.01)--(1.63,-4.30)--cycle;
+ \draw[cyan!60!white,thick] (1.63,-1.01)--(-.97,-2.8)--(1.63,-4.30);
+ \draw[cyan!60!white,very thick] (1.63,-2.655) ellipse (.42 and 1.645);
+ \draw[white,->,very thick] (-.97,-2.8)--(.89,-2.69);
+ \fill[Orange!50!yellow] (-.97,-2.80) circle (.07);
+ \end{tikzpicture}}
+\newcommand{\emision}{
+ \begin{tikzpicture}[>=Latex,every node/.style={anchor=center,font=\normalsize}]
+ \fill[Pale] (0,0)--(2.39,2.14)--(2.39,-2.14)--cycle;
+ \draw[->,Muted,dashed,very thick] (-2.19,-.91)--(-.09,-.04);
+ \node[Muted] at (-1.86,-.37) {\(\nu_\ell\)};
+ \draw[thin,dashed,Muted] (0,0)--(1.98,.82);
+ \draw[Teal,line width=1.25pt,->] (0,0)--(2.99,0);
+ \node[Teal] at (2.83,-.37) {\(\ell^-\)};
+ \draw[Orange,very thick,->] (0,0)--(2.39,2.14);
+ \draw[Orange,very thick,->] (0,0)--(2.39,-2.14);
+ \node[Orange] at (1.14,1.65) {\(\gamma\)};
+ \draw[Orange] (1.35,0) arc (0:41.85:1.35);
+ \node[Orange,fill=Pale,inner sep=1pt] at (1.75,.93) {\(\theta_C\)};
+ \draw[Muted] (.78,0) arc (0:22.5:.78);
+ \node[Muted] at (1.05,.20) {\(\alpha\)};
+ \fill[Navy] (0,0) circle (.075);
+ \node[anchor=west,font=\small] at (-2.1,.60) {Vértice};
+ \draw[Muted,thin] (-.76,.52)--(-.08,.09);
+ \end{tikzpicture}}
+\newcommand{\fototubo}{
+ \begin{tikzpicture}[>=Latex,every node/.style={anchor=center,font=\small}]
+ \filldraw[fill=Line!32,draw=Muted,thick] (2.30,1.21)
+   ..controls (.02,1.21) and (.02,-1.21)..(2.30,-1.21)
+   ..controls (3.22,-1.19) and (3.35,-.77)..(3.71,-.77)
+   --(6.41,-.77)--(6.41,.77)--(3.71,.77)
+   ..controls (3.35,.77) and (3.22,1.19)..cycle;
+ \draw[Teal,line width=2.3pt] (1.60,1.065)..controls (.32,.76) and (.32,-.76)..(1.60,-1.065);
+ \draw[Orange,decorate,decoration={snake,amplitude=.8mm,segment length=2.3mm},->,thick] (-.60,.17)--(.56,.17);
+ \node[Orange] at (-.10,.57) {\(\gamma\)};
+ \draw[Muted,line width=1.45pt] (2.08,1.01)--(2.61,.34) (2.08,-1.01)--(2.61,-.34);
+ \draw[Navy,thick,->] (.69,.17) ..controls (1.49,.24) and (2.54,-.35)..(3.13,.44);
+ \node at (1.50,.39) {\(e^-\)};
+ \foreach \x/\s in {3.18/1,3.92/-1,4.66/1,5.4/-1}{
+   \draw[Teal,line width=2pt] (\x-.19,\s*.37) ..controls (\x,\s*.67)..(\x+.19,\s*.42);}
+ \foreach \x/\s/\n in {3.18/1/1,3.92/-1/2,4.66/1/3}{
+  \foreach \k in {0,...,\n}
+   \draw[Orange!90!Navy,line width=.47pt,-{Latex[length=1.1mm,width=.84mm]}]
+   (\x+.02,\s*.43) ..controls (\x+.16+.12*\k,\s*.26) and (\x+.25+.12*\k,-\s*.20)..(\x+.68+.04*\k,-\s*.39);}
+ \foreach \y in {-.28,-.07,.14,.35}{
+   \draw[Orange,thin,-{Latex[length=1.1mm]}] (5.42,-.39)--(5.98,\y);}
+ \draw[Navy,line width=1.55pt] (6.03,-.48)--(6.03,.48);
+ \draw[Navy,thick,->] (6.04,0)--(7.08,0);
+ \node[anchor=west,font=\footnotesize] at (6.49,.31) {Pulso};
+ \node[Teal] at (1.32,1.69) {Fotocátodo};
+ \draw[Teal] (1.30,1.43)--(.99,.80);
+ \node at (2.08,-1.68) {Enfoque};
+ \draw[Muted] (2.08,-1.43)--(2.39,-.70);
+ \node[Teal] at (4.29,1.43) {Dinodos};
+ \draw[Teal] (4.32,1.19)--(4.69,.58);
+ \node at (5.99,-1.40) {Ánodo};
+ \draw[Muted] (6.02,-1.14)--(6.02,-.51);
+ \end{tikzpicture}}
+\newcommand{\contencion}{
+ \begin{tikzpicture}[every node/.style={anchor=center,font=\small},>=Latex]
+ \foreach \u/\t in {0/FC,3.55/PC}{
+ \begin{scope}[xshift=\u cm]
+   \filldraw[fill=Line,draw=Muted] (0,0) rectangle (2.9,1.57);
+   \filldraw[fill=white,draw=Teal] (.26,.23) rectangle (2.64,1.34);
+   \draw[Muted,dashed,->] (-.18,.23)--(.84,.61);
+   \fill[Navy] (.84,.61) circle (.055);
+   \node[font=\small\bfseries] at (1.45,1.96) {\t};
+ \end{scope}}
+ \draw[->,Teal,very thick] (.84,.61)--(2.26,.99);
+ \draw[->,Orange,very thick] (4.39,.61)--(6.63,1.13);
+ \end{tikzpicture}}

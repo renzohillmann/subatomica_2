@@ -155,7 +155,7 @@ def mapas(dm, amp, grid, canal):
         a.set(xlabel=r"$\Delta m^2$ ($10^{-3}$ eV$^2$)", ylabel=r"$\sin^2(2\theta)$",
               title=nombre, ylim=(0, 1), xlim=(dm.min()*1e3, dm.max()*1e3))
         fig.colorbar(escala, ax=a, pad=.02)
-    mostrar(fig, f"mapas_{canal}", canal=="mutau")
+    mostrar(fig, f"mapas_{canal}", True)
 
 
 def angular(filas):

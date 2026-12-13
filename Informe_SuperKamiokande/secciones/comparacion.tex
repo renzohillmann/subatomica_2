@@ -1,0 +1,200 @@
+% !TeX root = ../main.tex
+\Needspace{12\baselineskip}
+\subsection{Dos hipótesis con el mismo doble cociente}\label{sec:igual-r}
+
+Para aislar el papel de la dirección mantuvimos fijos el flujo, las
+secciones eficaces, la geometría y \(\dmsq=2{,}2\times10^{-3}\,\mathrm{eV}^2\).
+En el canal \(\nu_\mu\leftrightarrow\nu_e\) hay conversión en ambos
+sentidos. Si \(P=1-P_{\mu\mu}\) en la ecuación~\eqref{eq:supervivencia},
+los flujos después de la propagación son
+\begin{equation}
+ \Phi'_\mu=(1-P)\Phi_\mu+P\Phi_e,\qquad
+ \Phi'_e=(1-P)\Phi_e+P\Phi_\mu .
+ \label{eq:flujos-mue}
+\end{equation}
+Aplicamos estas relaciones por separado a neutrinos y antineutrinos.
+Donde \(\Phi_\mu>\Phi_e\), la ganancia electrónica es
+\(P(\Phi_\mu-\Phi_e)\). Como \(P\) depende del recorrido, esa ganancia
+puede ser diferente en los dos hemisferios.
+
+\textbf{Elección de la mezcla.}
+Calculamos las tasas por cuadratura de Gauss--Legendre sobre la misma
+malla de flujo que usa el Monte Carlo. La referencia muón--tau con
+mezcla máxima fija \(R_\star=0{,}700368\). Para el canal muón--electrón
+la probabilidad de conversión es proporcional a \(s=\sin^2(2\theta)\).
+Por tanto, \(Q_\beta(s)=1+s[Q_\beta(1)-1]\). Al exigir que
+\(Q_\mu(s)/Q_e(s)=R_\star\) resulta
+\begin{equation}
+ s_{\mu e}=\frac{1-R_\star}
+ {1-Q_\mu(1)+R_\star[Q_e(1)-1]}
+ =0{,}75967,
+ \quad Q_\mu(1)=0{,}84385,\quad Q_e(1)=1{,}34022 .
+ \label{eq:mezcla-igual}
+\end{equation}
+Esta condición usa únicamente tasas calculadas. Para el canal
+muón--electrón, el ajuste de 1998 dio \(s=0{,}93\) y otro valor de \(\dmsq\)
+(tabla~\ref{tab:ajustes}).
+
+\begin{table}[!htbp]
+ \centering
+ \caption{Predicciones por cuadratura con la dirección del neutrino.
+ \(Q_\beta=1\) indica que la tasa de ese sabor se conserva respecto a la
+ referencia sin oscilaciones. La igualdad de \(R_{\mathrm{sim}}\) se
+ impuso antes de redondear.}
+ \label{tab:igual-r}
+ \small
+ \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+  \toprule
+  Hipótesis & \(s\) & \(Q_\mu\) & \(Q_e\) & \(R_{\mathrm{sim}}\)
+            & \(A_\mu\) & \(A_e\)\\
+  \midrule
+  \(\nu_\mu\leftrightarrow\nu_\tau\) & \(1{,}0000\) & \(0{,}7004\) &
+  \(1{,}0000\) & \(0{,}7004\) & \(-0{,}2895\) & \(+0{,}0620\)\\
+  \(\nu_\mu\leftrightarrow\nu_e\) & \(0{,}7597\) & \(0{,}8814\) &
+  \(1{,}2585\) & \(0{,}7004\) & \(-0{,}0730\) & \(+0{,}2337\)\\
+  \bottomrule
+ \end{tabular*}
+\end{table}
+
+En la primera fila de la tabla~\ref{tab:igual-r}, la tasa muónica baja
+un \(30\,\%\) y la electrónica se conserva. En la segunda, la tasa
+muónica baja un \(12\,\%\) y la electrónica sube un \(26\,\%\).
+Ese aumento electrónico se concentra en las trayectorias largas.
+Frente al caso sin oscilaciones, la tasa electrónica crece un
+\(45{,}8\,\%\) en la región ascendente y un \(2{,}5\,\%\) en la
+descendente. Así se explica el mayor \(A_e\) del canal muón--electrón.
+
+Llamamos \emph{contraste} a la diferencia
+\(\Delta A_\beta\equiv A_\beta^{\mu e}-A_\beta^{\mu\tau}\).
+Obtenemos \(\Delta A_\mu=+0{,}2165\) y \(\Delta A_e=+0{,}1717\).
+
+\textbf{Control numérico.}
+Al aumentar de 6 a 8 los nodos por subintervalo de energía y de 64 a
+96 los de cada banda cenital, los resultados de la tabla~\ref{tab:igual-r}
+cambiaron menos de \(2\times10^{-12}\). En el canal muón--tau, el
+Monte Carlo dio \(A_\mu=-0{,}28560\pm0{,}00389\), a un error estándar
+de la cuadratura. Con 20 réplicas por tamaño de muestra, el error
+estándar medio de \(A_\mu\) bajó de \(0{,}0385\) a \(0{,}0039\) al
+pasar de \(10^4\) a \(10^6\) sorteos.
+
+\Needspace{11\baselineskip}
+\subsection{De la dirección del neutrino a la del leptón}\label{sec:cinetica}
+
+El neutrino y el leptón pueden quedar a lados opuestos de un corte
+en \(z=\pm0{,}2\) incluso si la dirección del leptón se mide sin error.
+Para estudiar ese efecto conservamos
+los pesos de cada suceso y cambiamos solo la dirección que determina
+las sumas \(U\) y \(D\). La fase de oscilación siempre usa el recorrido
+y la energía del neutrino.
+
+Las secciones eficaces inclusivas de la figura~\ref{fig:secciones}
+determinan el peso de interacción. Para aproximar el momento y el
+ángulo de salida elegimos dos distribuciones beta independientes.
+Esta elección del grupo es ilustrativa y no procede de una sección
+eficaz diferencial de GENIE. En unidades \(c=1\), con semilla 129,
+generamos la energía cinética y el momento del leptón de masa \(m_\ell\)
+mediante
+\begin{equation}
+ y\sim\operatorname{Beta}(3,2),\qquad
+ T_\ell=y\max(E_\nu-m_\ell,0),\qquad
+ p_\ell=\sqrt{T_\ell(T_\ell+2m_\ell)} .
+ \label{eq:beta-energia}
+\end{equation}
+Super-Kamiokande cita ángulos medios de \(55^\circ\) a
+\(0{,}4\,\mathrm{GeV}/c\) y \(20^\circ\) a
+\(1{,}5\,\mathrm{GeV}/c\)~\citep[discusión de la fig.~1]{fukuda1998}.
+Elegimos una ley de potencia que pasa por ambos puntos.
+
+Limitamos la media a \(90^\circ\). La desviación \(\alpha\) y el
+azimut \(\varphi\) respecto al neutrino determinan el coseno cenital
+del leptón mediante las relaciones
+\begin{align}
+ \bar\alpha(p_\ell)&=\min\!\left\{90^\circ,\,
+ 55^\circ\left(\frac{p_\ell}{0{,}4\,\mathrm{GeV}/c}\right)^{\!k}\right\},
+ \qquad k=\frac{\ln(20/55)}{\ln(1{,}5/0{,}4)},\label{eq:alpha-media}\\
+ \alpha&=2b\,\bar\alpha(p_\ell),\qquad
+ b\sim\operatorname{Beta}(2,2),\qquad \varphi\sim U(0,2\pi),\nonumber\\
+ z_\ell&=z_\nu\cos\alpha+
+ \sqrt{1-z_\nu^2}\sin\alpha\cos\varphi .
+ \label{eq:rotacion}
+\end{align}
+Como \(\langle b\rangle=1/2\), la media condicional de \(\alpha\)
+a momento fijo coincide con \(\bar\alpha\). La rotación aproxima la
+cinemática de producción del leptón. La reconstrucción de su anillo
+Cherenkov queda fuera del modelo.
+
+\begin{table}[!htbp]
+ \centering
+ \caption{Diferencias entre las hipótesis muón--electrón y muón--tau
+ en los mismos \(10^6\) sorteos. Los errores estándar de Monte Carlo
+ (MC) conservan la correlación entre hipótesis (apéndice~\ref{sec:errores}).}
+ \label{tab:contraste-ejes}
+ \small
+ \begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+  \toprule
+  Dirección para clasificar \(U,D\) & \(\Delta A_\mu\) & \(\Delta A_e\)\\
+  \midrule
+  Neutrino & \(+0{,}2150\pm0{,}0013\) & \(+0{,}1752\pm0{,}0027\)\\
+  Leptón cargado & \(+0{,}1369\pm0{,}0013\) & \(+0{,}1047\pm0{,}0028\)\\
+  \bottomrule
+ \end{tabular*}
+\end{table}
+
+La igualdad de los cocientes se cumple en la integral. En la muestra
+finita obtenemos \(R_{\mathrm{sim}}^{\mu e}-R_{\mathrm{sim}}^{\mu\tau}
+=-0{,}0026\pm0{,}0022\). Por la misma razón, el contraste electrónico
+con el eje del neutrino vale \(0{,}1752\) en la tabla~\ref{tab:contraste-ejes}
+y \(0{,}1717\) por cuadratura. Para aislar el cambio de dirección usamos
+las dos filas del mismo Monte Carlo. Con los valores sin redondear,
+la reducción relativa del contraste electrónico es
+\begin{equation}
+ \mathcal D_e=1-\frac{\Delta A_e(z_\ell)}{\Delta A_e(z_\nu)}
+ =0{,}403 .
+ \label{eq:dilucion}
+\end{equation}
+El \(40{,}3\,\%\) se refiere a la reducción de la diferencia entre
+dos asimetrías simuladas. Las tasas integradas de cada hipótesis se
+mantienen porque el cambio de dirección solo modifica la clasificación
+angular.
+
+\Needspace{14\baselineskip}
+\subsection{Sensibilidad a los supuestos cinemáticos}\label{sec:sensibilidad}
+
+En una primera prueba multiplicamos por \(1/2\) o por 2 los dos
+parámetros de cada distribución beta. Sus medias permanecen en
+\(\langle y\rangle=0{,}6\) y \(\langle b\rangle=0{,}5\), pero cambia
+su dispersión. Conservamos los cuantiles de cada sorteo y su azimut.
+En una segunda prueba mantuvimos las distribuciones originales y
+reemplazamos \(\bar\alpha\) por
+\(\min(90^\circ,\kappa\bar\alpha)\). En ambos casos conservamos la
+mezcla de la ecuación~\eqref{eq:mezcla-igual} y la misma muestra.
+
+\begin{table}[!htbp]
+ \centering
+ \caption{Sensibilidad del contraste electrónico a la cinemática.
+ Las columnas de \(y\) y \(b\) indican los parámetros de cada distribución
+ beta. Para todas las filas, \(\Delta A_e(z_\nu)=0{,}1752\).}
+ \label{tab:sensibilidad}
+ \small
+ \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccrrr@{}}
+  \toprule
+  Variante & \(y\) & \(b\) & \(\kappa\) & \(\Delta A_e(z_\ell)\) & \(\mathcal D_e\)\\
+  \midrule
+  Referencia & \((3,2)\) & \((2,2)\) & \(1{,}00\) & \(0{,}1047\) & \(40{,}3\,\%\)\\
+  Mayor dispersión & \((3/2,1)\) & \((1,1)\) & \(1{,}00\) & \(0{,}0990\) & \(43{,}5\,\%\)\\
+  Menor dispersión & \((6,4)\) & \((4,4)\) & \(1{,}00\) & \(0{,}1085\) & \(38{,}1\,\%\)\\
+  Menor desviación media & \((3,2)\) & \((2,2)\) & \(0{,}75\) & \(0{,}1269\) & \(27{,}6\,\%\)\\
+  Mayor desviación media & \((3,2)\) & \((2,2)\) & \(1{,}25\) & \(0{,}0882\) & \(49{,}7\,\%\)\\
+  \bottomrule
+ \end{tabular*}
+\end{table}
+
+En todas las variantes de la tabla~\ref{tab:sensibilidad}, el contraste
+electrónico conserva su signo y disminuye al usar el eje del leptón.
+En estas pruebas, variar la escala angular tuvo mayor efecto que
+cambiar la dispersión de las dos distribuciones beta a medias fijas.
+Los porcentajes describen escenarios escogidos por el grupo. No
+constituyen un intervalo de confianza ni una estimación de la
+resolución de Super-Kamiokande. Los errores MC de la
+tabla~\ref{tab:contraste-ejes} miden únicamente la fluctuación
+numérica del muestreo.

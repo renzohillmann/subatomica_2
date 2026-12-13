@@ -1,3 +1,55 @@
+# Entorno local, cachés y secretos
 .venv/
 .uv-cache/
 __pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Respaldos, proyectos de Overleaf y borradores
+/.local/
+/tmp/
+*.zip
+*.bak
+*~
+/SuperK_1998_*/
+
+# Solo se publican los cinco PDF de la entrega en output/pdf.
+/output/*
+!/output/pdf/
+/output/pdf/*
+!/output/pdf/Aula_22.pdf
+!/output/pdf/Aula_22_con_anexos.pdf
+!/output/pdf/Guion_19min.pdf
+!/output/pdf/Fichas_19min.pdf
+!/output/pdf/Informe_SuperKamiokande.pdf
+
+# Salidas reproducibles. Los CSV del estudio sirven de referencia a las pruebas.
+/results/*
+!/results/atmosfericos/
+/results/atmosfericos/*
+!/results/atmosfericos/*.csv
+/results_*/
+
+# Compilación local de LaTeX. Se conservan los PDF de figuras/.
+/SuperK_1998/*.pdf
+/Informe_SuperKamiokande/*.pdf
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.nav
+*.out
+*.snm
+*.synctex.gz
+*.toc
+*.vrb

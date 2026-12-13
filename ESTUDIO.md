@@ -1,6 +1,6 @@
 # Oscilaciones atmosféricas en agua
 
-El [cuaderno ejecutado](subatomica_montecarlo.ipynb) pregunta si dos hipótesis con el mismo doble cociente se pueden distinguir por la dirección del leptón. El proyecto de [Beamer](SuperK_1998/main.tex) conserva esta secuencia en las diapositivas 25 a 36.
+El [cuaderno ejecutado](subatomica_montecarlo.ipynb) estudia si dos hipótesis con el mismo doble cociente predicen asimetrías distintas y cuánto cambia el contraste al usar la dirección del leptón. Las diapositivas 17 a 22 de la [presentación](output/pdf/Aula_22.pdf) resumen el estudio. Los [anexos](output/pdf/Aula_22_con_anexos.pdf) y el [informe](output/pdf/Informe_SuperKamiokande.pdf) detallan el método y sus límites.
 
 ## Cómo interpretar los resultados
 
@@ -10,6 +10,8 @@ El [cuaderno ejecutado](subatomica_montecarlo.ipynb) pregunta si dos hipótesis 
 - La comparación con [Fukuda et al. (1998)](https://arxiv.org/pdf/hep-ex/9807003) es cualitativa. La muestra del cálculo integra la energía verdadera del neutrino entre 0.1 y 10 GeV. No reproduce la selección por energía visible, la contención, los anillos ni los efectos de materia del ajuste electrónico publicado.
 
 ## Repetir el estudio
+
+Para comprobar los resultados sin modificar las salidas guardadas, sigue las [instrucciones de verificación](README.md#reproducir-el-estudio). La ejecución completa que sigue sobrescribe el cuaderno, las tablas y las figuras generadas.
 
 Abrir el cuaderno en un entorno Jupyter con la carpeta del proyecto como directorio de trabajo. Para trabajar en Windows con Python 3.13 y uv, los comandos siguientes preparan un entorno y ejecutan el estudio sin abrir la interfaz de Jupyter. Si ya existe el entorno, omitir el primer comando.
 

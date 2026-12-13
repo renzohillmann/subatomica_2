@@ -1,0 +1,48 @@
+% Guion oral. Los tiempos se leen de notas.tex y se mantienen alineados con Beamer y fichas.tex.
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,xcolor}
+\usepackage[margin=18mm,top=16mm,bottom=16mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Guion oral de 19 minutos. Super-Kamiokande 1998},pdfauthor={Renzo Hillmann, Eduardo Burbano L., Paula Burbano A.}}
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{Navy}{HTML}{142D40}
+\definecolor{Teal}{HTML}{007F83}
+\definecolor{Muted}{HTML}{526979}
+\definecolor{Line}{HTML}{CCDCDF}
+\input{notas}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\hyphenpenalty=10000
+\raggedright
+\newcommand{\cabecera}[5]{%
+ \pdfbookmark[1]{#5}{pag#1}%
+ {\fontsize{9.5}{12}\selectfont\bfseries\color{Teal}SUPER-KAMIOKANDE 1998\quad / \quad GUION ORAL\quad / \quad \ifnum#1<3 1. TEORÍA\else\ifnum#1<5 2. EXPERIMENTO\else 3. AJUSTE, SIMULACIÓN Y CIERRE\fi\fi\hfill #1 DE 6\par}
+ \vspace{4.2mm}
+ {\fontsize{23}{26}\selectfont\bfseries\dato{persona}{#2}\hfill\color{Teal}\fontsize{17}{21}\selectfont \dato{desde}{#2}--\dato{hasta}{#3}\par}
+ \vspace{1.1mm}
+ {\color{Muted}\fontsize{11.5}{14.0}\selectfont #4\hfill Diapositivas #2--#3\par}
+ \vspace{3.5mm}{\color{Teal}\hrule height 1.05pt}\vspace{1.1mm}}
+\newcommand{\intervencion}[3]{%
+ \vfill
+ \begin{minipage}{\linewidth}\raggedright
+ {\fontsize{13.0}{15.5}\selectfont\bfseries{\color{Teal}\ifnum#1<10 0\fi#1}\enspace \dato{tema}{#1}\hfill
+  {\fontsize{10.4}{13}\selectfont\color{Teal}\dato{desde}{#1}--\dato{hasta}{#1}\hspace{2.0mm}\(\cdot\)\hspace{2.0mm}\dato{seg}{#1} s}\par}
+ \vspace{2.5pt}
+ {\color{Muted}\fontsize{10}{12.5}\selectfont\itshape #2\par}
+ \vspace{4.5pt}
+ {\fontsize{11.3}{14.4}\selectfont #3\par}
+ \end{minipage}\par}
+\newcommand{\otro}{\par\vspace{4.5pt}}
+\newcommand{\pregunta}[2]{%
+ \vfill
+ {\color{Line}\hrule height .85pt}\vspace{2.8mm}
+ {\color{Teal}\fontsize{10}{12}\selectfont\bfseries PARA PREGUNTAS\qquad #1\par}
+ \vspace{2.2pt}
+ {\color{Muted}\fontsize{10.25}{12.8}\selectfont #2\par}}
+
+\begin{document}\color{Navy}
+\input{guion-cuerpo}
+\end{document}

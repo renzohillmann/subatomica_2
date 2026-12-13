@@ -28,5 +28,7 @@ Para regenerar solo los CSV, guardar el [PDF de SCOAP³](https://scoap3-prod-bac
 
 ## Mediciones
 
+El [artículo de Fukuda et al.](fukuda_evidence_for_atmospheric_neutrinos.pdf) es la versión de nueve páginas usada para extraer las figuras de la presentación. Los recortes se pueden regenerar siguiendo la [guía de fuentes](../SuperK_1998/FUENTES.md).
+
 Las dos tablas `figure*.csv` del proyecto digitalizan las figuras 1 y 3 de [Fukuda et al. (1998)](https://arxiv.org/pdf/hep-ex/9807003). El cuaderno utiliza los bordes aproximados de momento de la figura 1 y guarda los puntos FC en columnas separadas. No usa las mediciones para ajustar las predicciones. La tabla de la figura 3 corresponde al ejercicio auxiliar de la raíz del proyecto.
 

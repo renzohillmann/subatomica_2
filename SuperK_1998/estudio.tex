@@ -1,0 +1,122 @@
+% 16
+\section{Ajuste y estudio fenomenológico}
+\begin{frame}[plain,label=ajuste]
+ \topline{\bloqueIII}{El ajuste de 1998 favoreció el canal muón--tau}
+  {\Fuk, ecs. (2)--(4) y tabla II. \enlaceanexo{\vinc{9}{Sistemáticos} y \vinc{10}{regiones de confianza.}} El modelo \(\mu\leftrightarrow e\) incluía materia.}
+ \ec{.60}{1.90}{8.64}{12.25}{\chi^2=\sum_{i=1}^{70}
+  \frac{(N_i^{\rm datos}-N_i^{\rm MC})^2}{\sigma_i^2}
+  +\textcolor{Teal}{\sum_{j=1}^{7}\left(\frac{\epsilon_j}{\sigma_j}\right)^2}}
+ \parrafoMC{9.47}{1.84}{5.85}{El ajuste usa \vinceldas{70 celdas}, penaliza siete parámetros sistemáticos y deja libre la normalización.}
+ \pos{.70}{3.72}{8.36}{\centering\fontsize{11.3}{13.5}\selectfont
+ \renewcommand{\arraystretch}{1.28}
+ \begin{tabular*}{8.21cm}{@{\extracolsep{\fill}}lr@{}}
+ \toprule
+ \textbf{Hipótesis} & \(\boldsymbol{\chi^2}\)/grados de libertad\\
+ \midrule
+ Sin oscilación & \(135/69\)\\
+ \(\canale\) & \(87.8/67\)\\
+ \textcolor{Teal}{\(\boldsymbol{\canalt}\)} & \textcolor{Teal}{\(\mathbf{65.2/67}\)}\\
+ \bottomrule
+ \end{tabular*}}
+ \tit{9.74}{3.82}{5.58}{El canal electrónico}
+ \parrafoMC{9.74}{4.48}{5.54}{Su mejor ajuste predice \(A_e=+0.205\). La medición multi-GeV, \(-0.036\), queda a \(3.4\) desviaciones estándar.}
+ \pos{.72}{7.38}{14.59}{\fontsize{11.8}{14}\selectfont
+  \textcolor{Teal}{\textbf{Mínimo físico muón--tau}}\qquad
+  \(\srm=1\)\qquad\(\dm=2.2\times10^{-3}\ \mathrm{eV}^2\)}
+ \nota{16}
+\end{frame}
+% 17
+\begin{frame}[plain,label=honda]
+ \topline{\bloqueMC}{Honda predice el flujo inicial en Kamioka}
+  {\href{https://doi.org/10.1103/PhysRevD.92.023004}{Honda et al. (2015)}, HKKM2014, \href{\hkkm}{\texttt{kam-ally-20-01-mtn-solmin.d.gz}}. Gráfica del grupo. \vinc{22}{Tabla en A22.}}
+ \tit{.70}{1.88}{8.30}{Flujo diferencial para \(0.9<\cos\Theta_\nu<1\)}
+ \fig{.64}{2.68}{8.70}{honda.pdf}
+ \tit{9.80}{1.90}{5.52}{Kamioka con montaña}
+ \parrafoMC{9.80}{2.51}{5.52}{Promedio anual y azimutal (\(0^\circ\) a \(360^\circ\)) en el mínimo solar.}
+ \tit{9.80}{3.91}{5.53}{Malla del cálculo}
+ \parrafoMC{9.80}{4.53}{5.53}{Tomamos 41 de 101 energías, de \(0.1\) a \(10\) GeV, y 20 bandas de ancho \(\Delta\cos\Theta_\nu=0.1\).}
+ \tit{9.80}{6.18}{5.53}{Pregunta del grupo}
+ \parrafoMC{9.80}{6.80}{5.53}{Si igualamos el doble cociente, ¿coinciden las asimetrías?}
+ \nota{17}
+\end{frame}
+% 18
+\begin{frame}[plain,label=secciones]
+ \topline{\bloqueMC}{De las curvas de GENIE a la interacción en agua}
+  {\href{\zhou}{Zhou y Beacom (2024)}, fig. 3, GENIE 3.02.02. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. \vinc{13}{Comparación entre modelos en A13.}}
+ \fig{.53}{1.93}{9.48}{zhou_fig3.pdf}
+ \gris{.69}{6.76}{9.09}{Cada panel separa \(\nu\) y \(\bar\nu\) en oxígeno e hidrógeno. La curva cuasielástica punteada ya forma parte de la sección inclusiva.}
+ \tit{10.34}{1.95}{5.04}{Curvas publicadas}
+ \parrafoMC{10.34}{2.56}{5.03}{Digitalizamos los trazos discontinuos RFG-LS de la figura en 401 energías.}
+ \tit{10.34}{4.37}{5.04}{Por molécula de agua}
+ \ec{10.07}{5.06}{5.53}{11.9}{\sigma_{\mathrm{H_2O}}=\sigma_{\rm O}+2\sigma_{\rm H}}
+ \parrafoMC{10.34}{6.11}{5.03}{Sumamos un núcleo de O y dos protones de H para cada sabor final y signo.}
+ \nota{18}
+\end{frame}
+% 19
+\begin{frame}[plain,label=pesos]
+ \topline{\bloqueMC}{¿Qué peso aporta cada neutrino a la tasa?}
+  {\vinc{12}{Muestreo por celdas en A12.} \vinc{14}{Flujos por canal en A14.} Modelo del grupo en vacío, \(h=15\) km. Neutrinos y antineutrinos se tratan por separado.}
+ \pos{.65}{2.00}{14.7}{\centering\fontsize{15.1}{19}\selectfont
+  \(\displaystyle
+  W_\beta\propto\sum_\alpha\!\int
+   \underbrace{\textcolor{Teal}{\Phi_\alpha(E_\nu,\Omega)}}_{\text{Honda}}\,
+   \underbrace{P_{\alpha\to\beta}(L/E_\nu)}_{\text{oscilación}}\,
+   \underbrace{\textcolor{Orange}{\sigma_\beta^{\rm CC}(E_\nu)}}_{\text{Zhou y Beacom}}
+   \,dE_\nu\,d\Omega\)}
+ \tit{.71}{4.28}{6.98}{Muestreo según el flujo}
+ \ec{.67}{4.93}{7.07}{12.8}{p(i,\alpha)\propto\textcolor{Teal}{\Phi_{i,\alpha}}\,\Delta E_i\,2\pi\,\Delta z_i}
+ \parrafoMC{.71}{5.85}{6.98}{Sorteamos especie y celda. Dentro de ella, \(E_\nu\) y \(z=\cos\Theta_\nu\) son uniformes.}
+ \tit{8.19}{4.28}{7.12}{Peso para el sabor final \(\beta\)}
+ \ec{8.11}{4.93}{7.20}{12.8}{w_\beta=P_{\alpha\to\beta}\,\textcolor{Orange}{\sigma_\beta^{\rm CC}}}
+ \parrafoMC{8.19}{5.85}{7.09}{El flujo ya está en el muestreo. La suma de pesos da la tasa relativa de cada sabor.}
+ \takeaway{7.42}{Omitimos los efectos de materia, los cortes, las eficiencias y los fondos.}
+ \nota{19}
+\end{frame}
+% 20
+\begin{frame}[plain,label=validacion]
+ \topline{\bloqueMC}{El Monte Carlo concuerda con la cuadratura}
+  {Canal \(\mu\leftrightarrow\tau\), mezcla máxima y dirección del neutrino. \vinc{16}{Convergencia completa en A16.} Cada \(\pm\) indica un error estándar MC.}
+ \tit{.70}{1.98}{7.83}{Un millón de sorteos, semilla 42}
+ \pos{.70}{2.74}{7.84}{\fontsize{10.3}{12.3}\selectfont
+  \renewcommand{\arraystretch}{1.45}
+  \begin{tabular*}{7.77cm}{@{\extracolsep{\fill}}lrr@{}}
+  \toprule
+    & \textbf{Monte Carlo} & \textbf{Cuadratura}\\
+  \midrule
+   \(\rsim\) & \(0.70042\pm0.00118\) & \(0.70037\)\\
+   \(A_\mu\) & \(-0.28560\pm0.00389\) & \(-0.28950\)\\
+  \bottomrule
+  \end{tabular*}}
+ \parrafoMC{.71}{5.48}{7.61}{La cuadratura de Gauss--Legendre integra el mismo modelo sin sorteos. En \(A_\mu\) la diferencia equivale a un error estándar MC.}
+ \tit{8.97}{1.98}{6.33}{20 réplicas por tamaño de muestra}
+ \fig{8.96}{2.76}{6.30}{error_mc.pdf}
+ \takeaway{7.53}{El error MC cae como \(1/\sqrt{N}\) y excluye las incertidumbres físicas.}
+ \nota{20}
+\end{frame}
+% 21
+\begin{frame}[plain,label=canales]
+ \topline{\bloqueMC}{Comparamos dos canales con \(\rsim=0.7004\)}
+  {Cuadratura con la dirección del neutrino y \(\dm=2.2\times10^{-3}\) eV\(^2\). \(\Delta A_e=A_e^{\mu e}-A_e^{\mu\tau}=0.1717\). \vinc{4}{Modelo angular en A4.} \vinc{21}{Errores MC en A21.}}
+ \parrafoMC{.70}{1.83}{14.58}{Elegimos \(s=\srm\) en el canal \(\mu\leftrightarrow e\) para igualar \(\rsim=Q_\mu/Q_e\), con \(Q_\beta=W_\beta/W_\beta^{\,0}\).}
+ \tit{.70}{2.75}{7.74}{Cambio respecto a la tasa sin oscilación}
+ \tit{8.31}{2.75}{7.01}{Asimetrías por sabor \(A_\mu\) y \(A_e\)}
+ \fig{.66}{3.40}{14.64}{comparacion.pdf}
+ \parrafoMC{.70}{7.02}{14.60}{En el MC, \(\Delta A_e\) vale \(0.1752\) con la dirección del neutrino y \(0.1047\) con la del leptón.\\
+ Esta reducción de cerca del \(40\,\%\) depende de nuestro modelo angular.}
+ \nota{21}
+\end{frame}
+% 22
+\begin{frame}[plain,label=cierre]
+ \cabecera{CONCLUSIONES}{La dirección vincula el déficit con el recorrido}
+  {\Fuk. Simulación del grupo con dos sabores en vacío, sin ajuste a datos experimentales.}
+  {\insertframenumber/\totalPrincipal}{\ifdefined\SoloCharla\else\hyperlink{indice}{Índice de anexos \(\rightarrow\)}\fi}
+ \tit{.70}{1.97}{3.46}{Evidencia}
+ \texto{4.21}{1.94}{11.07}{Super-Kamiokande observó menos eventos muónicos ascendentes de los previstos. Los electrónicos conservaron la simetría entre hemisferios dentro de los errores.}
+ \tit{.70}{3.84}{3.46}{Interpretación}
+ \texto{4.21}{3.81}{11.07}{El ajuste favoreció \(\canalt\) frente a \(\canale\). En 1998 aún cabía un canal estéril. La muestra no identificó directamente la aparición de \(\nu_\tau\).}
+ \tit{.70}{5.68}{3.46}{Implicación}
+ \texto{4.21}{5.65}{11.07}{La oscilación exige \(\dm\ne0\) y mezcla. Al menos un neutrino tiene masa, algo que el Modelo Estándar mínimo no contempla.}
+ \tit{.70}{7.06}{3.46}{Estudio del grupo}
+ \texto{4.21}{7.03}{11.07}{En nuestra simulación, dos hipótesis con el mismo doble cociente predicen asimetrías distintas.}
+ \nota{22}
+\end{frame}

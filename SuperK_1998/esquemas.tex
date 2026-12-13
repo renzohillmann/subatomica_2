@@ -1,0 +1,81 @@
+\newcommand{\trayectos}{%
+\begin{tikzpicture}[x=.91cm,y=.91cm,>=Latex,every node/.style={anchor=center}]
+  \path[use as bounding box] (-3.2,-2.9) rectangle (3.7,3.0);
+  \fill[Pale] (0,0) circle (1.9);
+  \draw[Teal!50,thick] (0,0) circle (1.9);
+  \draw[Muted,densely dashed] (0,0) circle (2.12);
+  \node[Navy] at (-0.85,0) {Tierra};
+  \draw[Teal,very thick,->] (0,-2.12)--(0,1.85);
+  \draw[Orange,very thick,->] (0,2.95)--(0,1.95);
+  \fill[Navy] (0,1.9) circle (.075);
+  \draw[Muted] (.08,1.9)--(1.8,1.40);
+  \node[anchor=west,font=\small] at (1.8,1.4) {Super-K};
+  \node[anchor=west,align=left,font=\small,Orange] at (.32,2.75)
+    {Desde arriba\\\(L\sim15\,\mathrm{km}\)};
+  \node[anchor=west,align=left,font=\small,Teal] at (.12,-2.45)
+    {Desde abajo\\\(L\sim13\,000\,\mathrm{km}\)};
+  \node[font=\scriptsize,Muted] at (-1.3,-2.62) {Atmósfera};
+  \draw[Muted] (-1.3,-2.4)--(-1.15,-1.78);
+ \end{tikzpicture}}
+
+\newcommand{\anillos}{%
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={anchor=center}]
+  \node[font=\small] at (1.5,0) {Muón};
+  \node[font=\small] at (5.05,0) {Electrón};
+  \draw[Teal,line width=1.5pt] (1.5,-.87) circle (.46);
+  \foreach \r/\op in {.35/15,.40/25,.45/40,.50/55,.55/35,.60/20,.65/10}
+   {\draw[Orange,opacity=\op/100,line width=2.3pt] (5.05,-.87) circle (\r);}
+  \node[font=\scriptsize,align=center] at (1.5,-1.96) {Borde definido\\trayectoria del muón};
+  \node[font=\scriptsize,align=center] at (5.05,-1.96) {Borde difuso\\cascada electromagnética};
+ \end{tikzpicture}}
+
+\newcommand{\celdas}{%
+\begin{tikzpicture}[>=Stealth,every node/.style={anchor=center}]
+
+        % Eventos electrónicos
+        \foreach \x in {0,...,6}{
+            \foreach \y in {0,...,4}{
+                \draw[Orange,fill=Orange!12,rounded corners=1pt]
+                ({0.65*\x},{0.45*\y})
+                rectangle ++(0.56,0.36);
+            }
+        }
+
+        % Eventos muónicos
+        \foreach \x in {0,...,6}{
+            \foreach \y in {0,...,4}{
+                \draw[Teal,fill=Pale,
+                rounded corners=1pt]
+                ({6.2+0.65*\x},{0.45*\y})
+                rectangle ++(0.56,0.36);
+            }
+        }
+
+        % Ejes de las cuadrículas
+        \draw[Muted,<->] (0,2.45) -- (4.46,2.45)
+        node[midway,above,font=\small] {Momento};
+
+        \draw[Muted,<->] (-0.35,0) -- (-0.35,2.16)
+        node[midway,left,font=\small] {$\cos\Theta$};
+
+        \draw[Muted,<->] (6.2,2.45) -- (10.66,2.45)
+        node[midway,above,font=\small] {Momento};
+
+        \draw[Muted,<->] (5.85,0) -- (5.85,2.16)
+        node[midway,left,font=\small] {$\cos\Theta$};
+
+        % Etiquetas
+        \node[Orange,font=\bfseries]
+        at (2.23,-0.45) {e-like};
+
+        \node[Teal,font=\bfseries]
+        at (8.43,-0.45) {$\mu$-like + PC};
+
+        \node[Muted,font=\small]
+        at (2.23,-0.9) {35 celdas};
+
+        \node[Muted,font=\small]
+        at (8.43,-0.9) {35 celdas};
+
+    \end{tikzpicture}}
+\input{instrumentos}

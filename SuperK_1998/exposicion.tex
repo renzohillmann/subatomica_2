@@ -1,0 +1,191 @@
+% Renzo 1--8, Eduardo 9--15 y Paula 16--22. Los tiempos y las notas están en notas.tex.
+\input{portada}
+\input{motivacion}
+% 03
+\begin{frame}[plain,label=produccion]
+ \topline{\bloqueI}{¿De dónde sale la proporción de dos a uno?}
+  {\Fuk, producción atmosférica. Thomson (2013), caps. 12 y 14. Tiempo hacia la derecha. Flechas de flujo fermiónico.}
+ \parrafoMC{.68}{1.82}{14.64}{Un rayo cósmico choca con un núcleo del aire y produce mesones. Sigamos un \(\pi^+\).}
+ \ec{.65}{2.60}{7.02}{13.4}{\pi^+(u\bar d)\to\mu^++\textcolor{Teal}{\nu_\mu}}
+ \ec{8.21}{2.60}{7.09}{13.4}{\mu^+\to e^++\textcolor{Teal}{\bar\nu_\mu}+\textcolor{Orange}{\nu_e}}
+ \pos{.70}{3.30}{7.01}{\centering\resizebox{6.26cm}{!}{\pion}}
+ \pos{8.19}{3.30}{7.05}{\centering\resizebox{6.35cm}{!}{\antimuon}}
+ \pos{.64}{6.32}{6.97}{\centering\fontsize{14}{17}\selectfont
+  \(\displaystyle\frac{\textcolor{Teal}{N_{\nu_\mu}+N_{\bar\nu_\mu}}}{\textcolor{Orange}{N_{\nu_e}+N_{\bar\nu_e}}}=2\)
+  \quad\small por cadena completa}
+ \parrafoMC{8.24}{6.25}{7.08}{El \(\pi^-\) da la cadena conjugada con \(W^{-*}\). A alta energía, más muones alcanzan el suelo antes de decaer.}
+ \nota{3}
+\end{frame}
+% 04
+\begin{frame}[plain,label=debil]
+ \topline{\bloqueI}{El leptón cargado revela el sabor del neutrino}
+  {Thomson (2013), caps. 12 y 14. Griffiths (2008), cap. 11. \vinc{1}{Límite de Fermi y factores de mezcla en A1.}}
+ \tit{.70}{1.91}{6.1}{Corriente cargada (CC)}
+ \pos{.68}{2.67}{6.22}{\centering\resizebox{5.44cm}{!}{\corriente}}
+ \ec{.66}{6.77}{6.3}{13.4}{\nu_\mu+n\to\mu^-+p}
+ \gris{.77}{7.53}{6.19}{Ejemplo cuasielástico sobre un neutrón}
+ \tit{7.35}{1.91}{7.98}{Vértice débil con un \(W^\pm\) virtual}
+ \ec{7.29}{2.64}{8.05}{15}{-\frac{i g_W}{2\sqrt{2}}\,\gamma^\rho\underbrace{(1-\gamma^5)}_{2P_L}}
+ \texto{7.36}{4.35}{7.92}{La corriente \(V-A\) resta la parte axial a la vectorial. \(P_L\) selecciona la componente quiral izquierda.}
+ \tit{7.35}{6.01}{7.90}{De la amplitud a la tasa}
+ \parrafoMC{7.36}{6.58}{7.93}{La sección eficaz depende de \(\lvert\mathcal M\rvert^2\), del espacio de fases y de la respuesta del blanco nuclear.}
+ \nota{4}
+\end{frame}
+% 05
+\begin{frame}[plain,label=pmns]
+ \topline{\bloqueI}{La matriz PMNS conecta sabor y masa}
+  {Thomson (2013), \textsection\textsection\,13.3--13.5. \href{\pdg}{Particle Data Group (2024), \textsection\,14.4}. \vinc{2}{Parametrización completa en A2.}}
+ \pos{.70}{1.96}{14.56}{\centering\fontsize{15.0}{19}\selectfont
+  \(\displaystyle
+  \underbrace{\begin{pmatrix}\nu_{eL}\\\nu_{\mu L}\\\nu_{\tau L}\end{pmatrix}}_{\text{\color{Teal}sabor}}
+  =\underbrace{\begin{pmatrix}
+     U_{e1}&U_{e2}&U_{e3}\\ U_{\mu1}&U_{\mu2}&U_{\mu3}\\ U_{\tau1}&U_{\tau2}&U_{\tau3}
+    \end{pmatrix}}_{U_{\mathrm{PMNS}}}
+   \underbrace{\begin{pmatrix}\nu_{1L}\\\nu_{2L}\\\nu_{3L}\end{pmatrix}}_{\text{\color{Orange}masa}}
+   \qquad U^\dagger U=I \)}
+ \tit{.71}{5.28}{6.90}{Campos de sabor}
+ \parrafoMC{.71}{5.91}{6.96}{La corriente cargada define el sabor \(\alpha\). En vacío, cada componente de masa \(m_i\) se propaga con una fase propia.}
+ \tit{8.24}{5.28}{7.10}{Estado que produce la interacción}
+ \ec{8.19}{5.82}{7.16}{14.0}{\ket{\nu_\alpha}=\sum_{i=1}^3 \textcolor{Teal}{U_{\alpha i}^{*}}\ket{\nu_i}}
+ \takeaway{7.53}{En las oscilaciones intervienen tres ángulos \(\theta_{12},\theta_{13},\theta_{23}\) y una fase de CP \(\delta\).}
+ \nota{5}
+\end{frame}
+% 06
+\begin{frame}[plain,label=dos]
+ \topline{\bloqueI}{¿Cuándo bastan dos sabores?}
+  {Thomson (2013), \textsection\textsection\,13.4--13.5. \Fuk, ec. (1). \vinc{3}{Derivación en A3.}}
+ \tit{.71}{1.91}{6.2}{Límite atmosférico en vacío}
+ \parrafoMC{.71}{2.57}{6.14}{Tomamos \(\theta_{13}\to0\) y despreciamos la fase solar \(\lvert\Delta m^2_{21}\rvert L/(2E_\nu)\ll1\).}
+ \parrafoMC{.71}{4.13}{6.15}{Los estados \(1\) y \(2\) acumulan la misma fase. Podemos rotar esa base sin cambiar la propagación.}
+ \ec{7.09}{1.97}{8.30}{12.3}{U=R_{23}\,U_{13}\,R_{12}\ \longrightarrow\ R_{23}\,R_{12}}
+ \ec{7.09}{3.16}{8.30}{11.4}{\ket{\nu_a}=-s_{12}\ket{\nu_1}+c_{12}\ket{\nu_2}}
+ \ec{7.00}{4.28}{8.42}{12.0}{
+   \begin{pmatrix}\ket{\nu_\mu}\\\ket{\nu_\tau}\end{pmatrix}=
+   \textcolor{Teal}{\begin{pmatrix}c_{23}&s_{23}\\-s_{23}&c_{23}\end{pmatrix}}
+   \begin{pmatrix}\ket{\nu_a}\\\ket{\nu_3}\end{pmatrix}}
+ \gris{7.30}{5.65}{8.07}{\(c_{ij}=\cos\theta_{ij}\), \(\ s_{ij}=\sin\theta_{ij}\). El sabor electrónico se desacopla.}
+ \ec{.67}{6.63}{14.60}{13.2}{\theta=\theta_{23}\qquad \Delta m^2\simeq m_3^2-m_1^2\simeq m_3^2-m_2^2}
+ \gris{.73}{7.57}{14.52}{A grandes \(L/E_\nu\) la fase solar puede importar. Extendemos la aproximación a toda la muestra.}
+ \nota{6}
+\end{frame}
+% 07
+\begin{frame}[plain,label=fase]
+ \topline{\bloqueI}{Las fases de masa interfieren al detectar el sabor}
+  {Thomson (2013), \textsection\,13.4. Estados coherentes en vacío, momento común \(p\gg m_i\), \(t\simeq L\), \(\hbar=c=1\). Se omite la fase común.}
+ \tit{.72}{1.94}{4.3}{Estado inicial}
+ \gris{.72}{2.49}{4.5}{\(c_\theta=\cos\theta,\ s_\theta=\sin\theta\)}
+ \ec{5.10}{2.04}{10.08}{13.8}{\ket{\nu_\mu}=c_\theta\ket{\nu_a}+s_\theta\ket{\nu_3}}
+ \tit{.72}{3.14}{4.35}{Energía y fase}
+ \gris{.72}{3.69}{4.25}{Límite ultrarrelativista}
+ \ec{4.49}{3.06}{10.89}{11.6}{E_i=\sqrt{p^2+m_i^2}\simeq p+\frac{m_i^2}{2p}
+  \quad \Delta\phi=\phi_3-\phi_a\simeq\frac{\Delta m^2 L}{2E_\nu}}
+ \tit{.72}{4.36}{4.26}{Propagación}
+ \gris{.72}{4.91}{4.25}{\(\phi_i=E_i t-pL\)}
+ \ec{4.82}{4.42}{10.50}{13.0}{\ket{\nu(L)}=c_\theta\,\textcolor{Teal}{e^{-i\phi_a}}\ket{\nu_a}+s_\theta\,\textcolor{Orange}{e^{-i\phi_3}}\ket{\nu_3}}
+ \tit{.72}{5.58}{4.3}{Proyección}
+ \gris{.72}{6.12}{4.31}{\(\ket{\nu_\tau}=-s_\theta\ket{\nu_a}+c_\theta\ket{\nu_3}\)}
+ \ec{4.74}{5.69}{10.62}{12.5}{\mathcal A_{\mu\to\tau}=\langle\nu_\tau\vert\nu(L)\rangle
+ =s_\theta c_\theta\big(\textcolor{Orange}{e^{-i\phi_3}}-\textcolor{Teal}{e^{-i\phi_a}}\big)}
+ \ec{.65}{6.99}{14.7}{13.3}{P_{\mu\to\tau}=\lvert\mathcal A_{\mu\to\tau}\rvert^2
+  =\textcolor{Teal}{\srm}\,\sin^2\!\left(\frac{\Delta m^2L}{4E_\nu}\right)}
+ \nota{7}
+\end{frame}
+% 08
+\begin{frame}[plain,label=probabilidad]
+ \topline{\bloqueI}{La mezcla fija la amplitud y \(\Delta m^2\) fija el período}
+  {\Fuk, ec. (1). Curvas del grupo para dos sabores en vacío. La línea continua usa el mejor ajuste físico de 1998.}
+ \fig{.60}{2.00}{8.77}{transicion.pdf}
+ \tit{9.85}{1.99}{5.50}{Primer máximo}
+ \parrafoMC{9.85}{2.49}{5.45}{Para la curva continua, \(L/E_\nu\simeq562\) km/GeV. Duplicar \(\dm\) reduce este valor a la mitad.}
+ \tit{9.85}{4.53}{5.50}{Fase en unidades prácticas}
+ \ec{9.68}{5.06}{5.68}{11.6}{\frac{\Delta\phi}{2}=1.27\,\frac{\dm\,L}{E_\nu}}
+ \gris{9.86}{6.18}{5.54}{\(\dm\) en eV\(^2\), \(L\) en km y \(E_\nu\) en GeV.}
+ \ec{9.56}{6.99}{5.90}{12.4}{\textcolor{Teal}{P_{\mu\mu}=1-P_{\mu\to\tau}}}
+ \nota{8}
+\end{frame}
+
+\section{El experimento de 1998}
+% 09
+\begin{frame}[plain,label=geometria]
+ \topline{\bloqueII}{La dirección de llegada determina el recorrido}
+  {\Fuk, distancias verticales aproximadas. Esquema sin escala. Modelo del grupo con \(R_\oplus=6371\) km y altura \(h=15\) km.}
+ \pos{.48}{1.87}{7.48}{\centering\trayectos}
+ \tit{8.18}{1.97}{7.08}{Cenit del neutrino, \(z=\cos\Theta_\nu\)}
+ \pos{8.18}{2.74}{7.15}{\fontsize{11.5}{14}\selectfont
+ \textcolor{Orange}{\(z=+1\)}\enspace Vertical descendente\\[9pt]
+ \textcolor{Teal}{\(z=-1\)}\enspace Vertical ascendente}
+ \ec{7.70}{4.40}{7.80}{10.9}{L=\sqrt{(R_\oplus z)^2+2R_\oplus h+h^2}-R_\oplus z}
+ \texto{8.18}{5.60}{7.11}{A energía fija, los neutrinos ascendentes acumulan una fase mucho mayor al atravesar la Tierra.}
+ \takeaway{7.59}{El detector reconstruye la dirección del leptón, que solo aproxima la del neutrino.}
+ \nota{9}
+\end{frame}
+% 10
+\begin{frame}[plain,label=detector]
+ \topline{\bloqueII}{El volumen fiducial de Super-Kamiokande}
+  {\Fuk, configuración de 1998. \href{\portal}{Geometría del tanque}. Corte axial del grupo, sin escala.}
+ \pos{.61}{1.95}{7.75}{\centering\resizebox{7.48cm}{!}{\tanque}}
+ \tit{8.77}{2.08}{6.47}{50 kt de agua bajo la montaña}
+ \texto{8.77}{2.78}{6.47}{Los fotomultiplicadores (PMT) interiores registran la luz de las partículas cargadas.}
+ \tit{8.77}{4.56}{6.43}{Dos regiones ópticamente aisladas}
+ \texto{8.77}{5.25}{6.44}{El detector exterior identifica partículas que entran o salen. El vértice debe quedar a más de 2 m de la pared interior.}
+ \ec{8.53}{7.61}{6.93}{11.1}{22.5\ \mathrm{kt}\times535\ \mathrm{d}\simeq33.0\ \text{kt\,año}}
+ \nota{10}
+\end{frame}
+% 11
+\begin{frame}[plain,label=fototubo]
+ \topline{\bloqueII}{De la luz Cherenkov al pulso eléctrico}
+  {\href{\portal}{Kamioka Observatory, detector}. \href{\pmturl}{Hamamatsu, principio del fotomultiplicador}. Esquemas funcionales sin escala.}
+ \tit{.70}{1.91}{6.18}{Emisión en el agua}
+ \tit{7.13}{1.91}{8.11}{Fotomultiplicador de 50 cm}
+ \pos{.72}{2.52}{5.98}{\centering\resizebox{4.57cm}{!}{\emision}}
+ \pos{7.05}{2.52}{8.19}{\centering\resizebox{7.88cm}{!}{\fototubo}}
+ \ec{.68}{6.50}{6.01}{11.7}{\beta n>1,\quad\cos\theta_C=\frac{1}{\beta n}}
+ \gris{.76}{7.52}{6.04}{En agua, \(\theta_C\simeq42^\circ\) para \(\beta=v/c\simeq1\).}
+ \parrafoMC{7.14}{6.17}{8.09}{El fotocátodo libera un electrón. Los dinodos multiplican la carga que recoge el ánodo.}
+ \parrafoMC{7.14}{7.25}{8.11}{El patrón de cargas y tiempos permite reconstruir el vértice y el eje del anillo.}
+ \nota{11}
+\end{frame}
+% 12
+\begin{frame}[plain,label=eventos]
+ \topline{\bloqueII}{¿Cómo se clasifican los eventos?}
+  {\Fuk, tabla I. Esquemas del grupo. \href{\portal}{Ver los dos registros originales de Super-K I en el sitio del observatorio}.}
+ \pos{.68}{1.96}{9.53}{\centering\resizebox{9.16cm}{!}{\anillos}}
+ \parrafoMC{.71}{6.32}{9.48}{En los FC de un anillo, \(E_{\rm vis}\) es la energía de un electrón que daría la misma luz. El corte en \(E_{\rm vis}=1.33\) GeV separa sub-GeV y multi-GeV. En general \(E_{\rm vis}\neq E_\nu\).}
+ \tit{10.83}{1.86}{4.58}{Contención}
+ \parrafoMC{10.83}{2.54}{4.54}{\textbf{FC}\enspace Toda la luz queda en la región interior.}
+ \parrafoMC{10.83}{4.36}{4.52}{\textbf{PC}\enspace Una traza sale. El análisis cuenta todos los PC como muónicos.}
+ \pos{10.73}{6.31}{4.60}{\centering\resizebox{4.41cm}{!}{\contencion}}
+ \nota{12}
+\end{frame}
+% 13
+\begin{frame}[plain,label=cociente]
+ \topline{\bloqueII}{El doble cociente revela un déficit relativo}
+  {\Fuk, tabla I. Incertidumbres estadística y sistemática, en ese orden. Los PC se suman solo al numerador muónico multi-GeV.}
+ \ec{.67}{1.89}{14.66}{15.2}{R=\frac{(N_\mu/N_e)_{\text{datos}}}{(N_\mu/N_e)_{\text{MC de Super-K sin oscilación}}}}
+ \tit{.68}{3.74}{6.87}{Sub-GeV, FC de un anillo}
+ \tit{8.09}{3.74}{7.14}{Multi-GeV, FC de un anillo y PC}
+ \ec{.67}{4.39}{6.97}{13.3}{\frac{1158/1231}{1573.6/1049.1}}
+ \ec{8.10}{4.39}{7.15}{13.3}{\frac{(230+301)/290}{(295.7+371.6)/236.0}}
+ \ec{.67}{5.76}{6.97}{13.3}{R=\textcolor{Teal}{\mathbf{0.63}}\pm0.03\pm0.05}
+ \ec{8.10}{5.76}{7.15}{13.3}{R=\textcolor{Teal}{\mathbf{0.65}}\pm0.05\pm0.08}
+ \texto{.71}{6.90}{14.57}{Una normalización común del flujo se cancela en \(\mu/e\). El cociente por sí solo deja abierta la pregunta de qué sabor cambió y en qué dirección.}
+ \nota{13}
+\end{frame}
+% 14
+\begin{frame}[plain,label=asimetrias]
+ \topline{\bloqueII}{La asimetría muónica difiere de cero en más de \(6\sigma\)}
+  {\Fuk, figura 1 y texto. Errores estadístico y sistemático. El eje horizontal muestra el momento del leptón en GeV/\(c\).}
+ \fig{.63}{1.76}{6.52}{fig1_asimetria.pdf}
+ \ec{7.47}{1.81}{7.86}{14.4}{A=\frac{\textcolor{Teal}{U}-\textcolor{Orange}{D}}{\textcolor{Teal}{U}+\textcolor{Orange}{D}}}
+ \pos{7.54}{3.28}{7.80}{\fontsize{10.5}{13}\selectfont
+  \(\textcolor{Teal}{U}\ \ {-1}<\cos\Theta_\ell<{-0.2}\)\hfill
+  \(\textcolor{Orange}{D}\ \ 0.2<\cos\Theta_\ell<1\)}
+ \tit{7.55}{4.00}{7.81}{Muestra multi-GeV}
+ \pos{7.55}{4.66}{7.81}{\fontsize{12.4}{15}\selectfont
+    \(A_e=-0.036\pm0.067\pm0.020\)\\[9pt]
+    \(A_\mu=\textcolor{Teal}{\mathbf{-0.296}}\pm0.048\pm0.010\)}
+ \parrafoMC{7.55}{6.24}{7.78}{En los muónicos FC y PC hubo unos 54 ascendentes (\(U\)) por cada 100 descendentes (\(D\)). \(A_e\) es compatible con cero.}
+ \nota{14}
+\end{frame}
+\input{cenit}
+\input{estudio}

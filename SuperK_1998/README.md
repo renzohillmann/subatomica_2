@@ -1,43 +1,38 @@
-# Super-Kamiokande 1998 y simulación de neutrinos atmosféricos
+# Presentación de Super-Kamiokande
 
-## Importar a Overleaf
+La exposición dura 19 minutos. La diapositiva 22 contiene el cierre. La [versión con anexos](../output/pdf/Aula_22_con_anexos.pdf) incluye un índice interactivo en la página 23 y 24 anexos para las preguntas.
 
-1. En Overleaf, elegir **New Project > Upload Project** y seleccionar el ZIP.
-2. Abrir `main.tex` como documento principal.
-3. Elegir **pdfLaTeX** como compilador y pulsar **Recompile**.
+| Expositor | Tiempo acumulado | Diapositivas | Tema |
+|---|---|---|---|
+| Renzo Hillmann | 00:00–06:20 | 1–8 | Oscilaciones, producción, corriente cargada, mezcla y fase |
+| Eduardo Burbano L. | 06:20–12:40 | 9–15 | Trayecto, detector y evidencia cenital |
+| Paula Burbano A. | 12:40–19:00 | 16–22 | Ajuste publicado, cálculo del grupo y cierre |
 
-La presentación contiene **36 diapositivas** en formato panorámico 16:9. Los archivos de la carpeta bastan para compilarla sin conexión, sin ejecutar Python ni BibTeX y sin activar shell-escape. En local, compilar con pdfLaTeX hasta que se estabilicen las referencias y las posiciones de TikZ.
+## Compilar los documentos
 
-## Estructura
+Usa pdfLaTeX desde esta carpeta. En Overleaf puedes importar el contenido de esta carpeta y elegir el archivo principal de la tabla. La versión de aula utiliza esquemas del grupo y enlaza a los registros del observatorio. Las figuras están en `figuras/` y la compilación funciona sin Python.
 
-| Diapositivas | Contenido |
+| Archivo principal | PDF de entrega |
 |---|---|
-| 1–6 | Fundamentos de la oscilación |
-| 7–12 | Detector, trayectorias y reconstrucción |
-| 13–24 | Datos de 1998 y ajuste de hipótesis |
-| 25–30 | Simulación del grupo, flujo, secciones eficaces y observables |
-| 31–33 | Validación, mapas y dos canales con el mismo R |
-| 34–36 | Dispersión angular, sensibilidad y límites experimentales |
+| [charla.tex](charla.tex) | [Aula_22.pdf](../output/pdf/Aula_22.pdf) |
+| [main.tex](main.tex) | [Aula_22_con_anexos.pdf](../output/pdf/Aula_22_con_anexos.pdf) |
+| [guion.tex](guion.tex) | [Guion_19min.pdf](../output/pdf/Guion_19min.pdf) |
+| [fichas.tex](fichas.tex) | [Fichas_19min.pdf](../output/pdf/Fichas_19min.pdf) |
 
-El PDF normal oculta las notas. Para ensayar, cambiar en el preámbulo de main.tex la opción `\setbeameroption{hide notes}` por `\setbeameroption{show notes on second screen=right}`. Volver a ocultarlas para proyectar.
+Para generar la versión de 22 diapositivas, ejecuta dos pasadas. Repite si el registro pide otra pasada para estabilizar las posiciones de TikZ o los enlaces. El nombre del PDF local coincide con el archivo principal.
 
-## Contenido editable
+```sh
+pdflatex -interaction=nonstopmode -halt-on-error charla.tex
+pdflatex -interaction=nonstopmode -halt-on-error charla.tex
+```
 
-- `simulacion.tex`: tablas, ecuaciones y notas de exposición del bloque del grupo.
-- `main.tex`: texto, ecuaciones, geometría terrestre, cadena de desintegraciones
-  y esquema de anillos en LaTeX/TikZ.
-- `figuras/fig1_asimetria.pdf` a `figuras/fig4_LE.pdf`: recortes vectoriales
-  de las cuatro figuras del PDF del artículo proporcionado.
-- `figuras/superk_pmts.jpg` y `figuras/superk_1996.jpg`: fotografías oficiales.
-- `figuras/supervivencia.pdf`: gráfica analítica de dos sabores.
-- `calculos/generar_grafica.py`: código opcional para regenerar la gráfica
-  y verificar el doble cociente R de la tabla I.
-- `calculos/resultados.json`: valores numéricos calculados.
-- `FUENTES.md` y `referencias.bib`: procedencia de los resultados y las imágenes.
+## Editar y comprobar
 
-Las figuras con prefijo mc_ proceden del cuaderno subatomica_montecarlo.ipynb del proyecto de física. Las tablas y el texto de la exposición corresponden a la ejecución de referencia. La carpeta de Overleaf contiene las gráficas para que compile por sí sola. El paquete de estudio incluye las entradas, el código y las salidas numéricas.
+- `main.tex` define la plantilla 16:9 y las opciones de notas. `charla.tex` usa la misma presentación y omite los anexos y sus enlaces internos.
+- `portada.tex`, `motivacion.tex`, `exposicion.tex`, `cenit.tex` y `estudio.tex` contienen la charla. `instrumentos.tex` y `esquemas.tex` contienen los dibujos y diagramas.
+- `respaldo.tex`, `apoyo.tex` y `fuentes.tex` componen el índice y los anexos. Las fuentes se detallan en [FUENTES.md](FUENTES.md) y [referencias.bib](referencias.bib).
+- `notas.tex` e `intervenciones.tex` reúnen tiempos, pistas y fuentes. `guion-cuerpo.tex` contiene el texto oral y `fichas-cuerpo.tex` organiza las hojas de apoyo.
 
-El programa calculos/generar_grafica.py calcula el doble cociente de la tabla I y dibuja una probabilidad ideal. El análisis de las diapositivas 25–36 se ejecuta desde el cuaderno del grupo.
+Para comprobar las tablas y las 60 réplicas, usa el [entorno del proyecto](../README.md) y ejecuta `python SuperK_1998/calculo/verificar.py` desde la raíz del repositorio. El programa lee los mismos módulos, datos y CSV que el cuaderno.
 
-Las fotografías conservan su crédito original. Los derechos de los recursos
-de terceros permanecen con sus titulares. Véase `FUENTES.md`.
+Para regenerar las figuras propias, `python SuperK_1998/calculo/graficas.py` actualiza cinco gráficos PDF en `figuras/`. La [ejecución del cuaderno](../ESTUDIO.md) actualiza también los CSV y las imágenes `mc_*.png`. Estos pasos sobrescriben archivos de trabajo.

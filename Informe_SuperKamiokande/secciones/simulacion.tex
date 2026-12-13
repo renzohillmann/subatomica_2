@@ -1,37 +1,37 @@
 % !TeX root = ../main.tex
 \FloatBarrier
-\section{Simulación Monte Carlo del grupo}\label{sec:simulacion}
+\section{Estudio fenomenológico de los dos canales}\label{sec:simulacion}
 
-Se generó una muestra de \(10^6\) neutrinos y antineutrinos atmosféricos
-con energía, dirección y especie asignadas. La misma población se usó
-para calcular las predicciones con y sin oscilaciones. Esto
-permite asociar el cambio entre ambas al peso de supervivencia.
-Las cifras y las gráficas de esta sección provienen de la simulación
-descrita en las diapositivas del grupo~\citep{presentacion}.
+Generamos \(10^6\) neutrinos y antineutrinos atmosféricos con la semilla
+42. Para cada uno calculamos los pesos sin oscilaciones y bajo dos
+hipótesis de conversión. Primero estudiamos la referencia muón--tau.
+Después elegimos la mezcla muón--electrón que da el mismo doble cociente
+al integrar las tasas. Al reutilizar los mismos neutrinos podemos seguir
+cómo cambia la asimetría al pasar de una hipótesis a la otra.
 
 \subsection{Flujo atmosférico y generación de la muestra}
 
 La entrada fue la tabla HKKM2014 del grupo de Honda para Kamioka en
-mínimo solar, promediada en azimut~\citep{honda2015,presentacion}.
-Se usaron energías de \(0{,}1\) a \(10\,\mathrm{GeV}\) y 20 intervalos
+mínimo solar, con montaña y promedio anual y azimutal~\citep{honda2015}.
+Usamos 41 energías de \(0{,}1\) a \(10\,\mathrm{GeV}\) y 20 intervalos
 de \(z_\nu=\cos\Theta_\nu\). En cada celda de energía y dirección,
-\(\Phi_{s,i}\) es el flujo diferencial de la especie \(s\), medido en
+\(\Phi_{\xi,i}\) es el flujo diferencial de la especie \(\xi\), en
 \(\mathrm{m^{-2}\,s^{-1}\,sr^{-1}\,GeV^{-1}}\), y
-\(\Phi_{\mathrm{tot},i}=\sum_s\Phi_{s,i}\). La celda se sortea con
+\(\Phi_{\mathrm{tot},i}=\sum_\xi\Phi_{\xi,i}\). La celda se sortea con
 probabilidad \(p_i\) y la especie con la probabilidad condicional
-\(p(s\mid i)\)
+\(p(\xi\mid i)\)
 \begin{equation}
  p_i=\frac{\Phi_{\mathrm{tot},i}\Delta E_i\Delta\Omega_i}
               {\sum_j\Phi_{\mathrm{tot},j}\Delta E_j\Delta\Omega_j},
  \qquad
  \Delta\Omega_i=2\pi\Delta z_{\nu,i},
  \qquad
- p(s\mid i)=\frac{\Phi_{s,i}}{\Phi_{\mathrm{tot},i}} .
+ p(\xi\mid i)=\frac{\Phi_{\xi,i}}{\Phi_{\mathrm{tot},i}} .
  \label{eq:muestreo}
 \end{equation}
-Las cuatro especies se muestrean por separado. Los factores
-\(\Delta E_i\) y \(\Delta\Omega_i\) convierten el flujo diferencial en
-el peso integrado de cada celda.
+Dentro de cada celda sorteamos \(E_\nu\) y \(z_\nu\) uniformemente.
+Los puntos medios entre energías vecinas fijan los bordes interiores.
+Los extremos coinciden con los límites del intervalo simulado.
 
 \begin{table}[htbp]
  \centering
@@ -73,18 +73,17 @@ figura~\ref{fig:geometria}.
 \FloatBarrier
 \subsection{Secciones eficaces y pesos de interacción}
 
-El grupo digitalizó e interpoló las curvas inclusivas de corriente
-cargada de GENIE en la configuración RFG-LS, publicadas por Zhou y
-Beacom~\citep[fig.~3]{zhoubeacom2024}. El cálculo utiliza las curvas
-para cada especie tanto en oxígeno como en hidrógeno. Por cada
-molécula de agua se sumó la contribución de un núcleo de oxígeno y
-dos de hidrógeno. Para el neutrino generado \(j\), de especie \(s_j\),
-los pesos de referencia son
+Zhou y Beacom calcularon con GENIE las secciones eficaces inclusivas
+de corriente cargada de la figura~\ref{fig:secciones}~\citep[fig.~3]{zhoubeacom2024}.
+Digitalizamos los trazos RFG-LS en 401 energías e interpolamos entre
+ellas para cada especie. Sumamos un núcleo de oxígeno y dos de
+hidrógeno por molécula de agua. El peso sin oscilaciones del sorteo
+\(j\), de especie inicial \(\xi_j\), es
 \begin{equation}
- \sigma_{\mathrm{H_2O}}^{s}(E_\nu)
-       =\sigma_{\mathrm O}^{s}(E_\nu)+2\sigma_{\mathrm H}^{s}(E_\nu),
+ \sigma_{\mathrm{H_2O}}^{\xi}(E_\nu)
+       =\sigma_{\mathrm O}^{\xi}(E_\nu)+2\sigma_{\mathrm H}^{\xi}(E_\nu),
  \qquad
- w_{0,j}=\frac{\sigma_{\mathrm{H_2O}}^{s_j}(E_{\nu,j})}{\sigma_{\rm ref}},
+ w_{0,j}=\frac{\sigma_{\mathrm{H_2O}}^{\xi_j}(E_{\nu,j})}{\sigma_{\rm ref}},
  \qquad
  \sigma_{\rm ref}=10^{-38}\,\mathrm{cm}^2 .
  \label{eq:peso-base}
@@ -109,6 +108,7 @@ figura~\ref{fig:interacciones} muestra que ponderar por sección eficaz
 desplaza el máximo hacia energías mayores. Sus ordenadas son sumas de
 pesos, sin la normalización absoluta de una exposición.
 
+\Needspace{18\baselineskip}
 \begin{figure}[!htbp]
  \centering
  \includegraphics[width=.93\linewidth]{prediccion_interacciones.png}
@@ -119,53 +119,51 @@ pesos, sin la normalización absoluta de una exposición.
  \label{fig:interacciones}
 \end{figure}
 
-\subsection{Pesos de oscilación y estimadores}
+\subsection{Pesos por sabor final}
 
-Se adoptaron los parámetros del mejor ajuste físico de 1998,
-\(\sin^2(2\theta)=1\) y \(\dmsq=2{,}2\times10^{-3}\,\mathrm{eV}^2\),
-y se evaluó la ecuación~\eqref{eq:supervivencia} con la energía y la
-distancia de cada neutrino. Los pesos con oscilaciones son
+Sea \(\alpha_j\) el sabor inicial del sorteo \(j\). Para cada sabor
+final \(\beta=e,\mu\), calculamos el peso y la tasa relativa
 \begin{equation}
- w_{\mathrm{osc},j}=w_{0,j}
- \begin{cases}
-   P_{\mu\mu}(L_j,E_{\nu,j}), & s_j=\nu_\mu,\bar\nu_\mu,\\
-   1, & s_j=\nu_e,\bar\nu_e .
- \end{cases}
+ w_{\beta,j}=P_{\alpha_j\to\beta}(L_j,E_{\nu,j})
+       \frac{\sigma_{\mathrm{H_2O}}^{\beta}(E_{\nu,j})}{\sigma_{\rm ref}},
+ \qquad W_\beta=\sum_j w_{\beta,j},
+ \qquad Q_\beta=\frac{W_\beta}{W_\beta^0}.
  \label{eq:peso-osc}
 \end{equation}
-En el modelo de dos sabores en vacío se usa la misma probabilidad
-para \(\nu_\mu\) y \(\bar\nu_\mu\). La simulación sigue la desaparición
-en el canal muónico y conserva el flujo electrónico. Los estimadores
-se calculan con sumas de pesos agrupadas por sabor inicial y por el
-intervalo cinemático de interés.
+El superíndice \(0\) indica ausencia de oscilaciones. Usamos la sección
+eficaz del sabor que llega al agua y conservamos la distinción entre
+neutrino y antineutrino. En vacío ambos tienen la misma probabilidad
+de transición para cada hipótesis, pero sus flujos y secciones eficaces
+son diferentes.
 
-\subsection{Déficit relativo y asimetría de la muestra simulada}
+\subsection{Déficit y asimetría en la referencia muón--tau}
 
-Si \(W_\alpha^x\) es la suma de pesos de neutrinos y antineutrinos de
-sabor \(\alpha\) para \(x=0,\mathrm{osc}\), el doble cociente simulado
-es
+Tomamos como referencia el mínimo físico muón--tau de la
+tabla~\ref{tab:ajustes}, con \(s=\sin^2(2\theta)=1\) y
+\(\dmsq=2{,}2\times10^{-3}\,\mathrm{eV}^2\).
+La ecuación~\eqref{eq:supervivencia} reduce el peso muónico, mientras
+que \(P_{ee}=1\). En esta muestra el doble cociente simulado es
 \begin{equation}
  R_{\mathrm{sim}}
- =\frac{(W_\mu/W_e)^{\mathrm{osc}}}{(W_\mu/W_e)^0}
- =\frac{1{,}355}{1{,}935}\simeq0{,}700 .
+ =\frac{W_\mu/W_e}{W_\mu^0/W_e^0}
+ =\frac{Q_\mu}{Q_e}
+ =0{,}70042\pm0{,}00118 .
  \label{eq:Rsim}
 \end{equation}
-Como \(W_e^{\mathrm{osc}}=W_e^0\), ese cociente es también
-\(W_\mu^{\mathrm{osc}}/W_\mu^0\). El resultado equivale a una reducción
-del \(30\,\%\) en la suma de pesos muónicos. Para la asimetría simulada,
-\(U\) y \(D\) son las sumas de pesos ascendentes y descendentes. Se
-usa el ángulo verdadero \(z_\nu\) en la convención angular de la
-ecuación~\eqref{eq:asimet}.
+Como \(Q_e=1\), la suma de pesos muónicos disminuye un \(30\,\%\).
+Para calcular \(A_\beta\) sustituimos \(U\) y \(D\) en la
+ecuación~\eqref{eq:asimet} por las sumas de pesos de cada sabor final.
+Primero clasificamos los eventos por la dirección verdadera del neutrino.
 
 \begin{table}[htbp]
  \centering
- \caption{Resultados del Monte Carlo propio para
- \(0{,}1\leq E_\nu/\mathrm{GeV}\leq10\).}
+ \caption{Monte Carlo del grupo para \(0{,}1\leq E_\nu/\mathrm{GeV}\leq10\),
+ con la dirección del neutrino. La última columna usa mezcla máxima.}
  \label{tab:sim-resultados}
  \small
  \begin{tabular*}{.88\linewidth}{@{\extracolsep{\fill}}lrr@{}}
   \toprule
-  Observable & Sin oscilaciones & Con oscilaciones\\
+  Observable & Sin oscilaciones & \(\nu_\mu\leftrightarrow\nu_\tau\)\\
   \midrule
   Proporción \(W_\mu/W_e\) & \(1{,}935\) & \(1{,}355\)\\
   Asimetría muónica \(A_{\mu,\mathrm{sim}}\) & \(+0{,}044\) & \(-0{,}286\)\\
@@ -174,14 +172,14 @@ ecuación~\eqref{eq:asimet}.
  \end{tabular*}
 \end{table}
 
-La asimetría muónica cambia de signo al aplicar el peso de oscilación.
+La asimetría muónica cambia de signo (tabla~\ref{tab:sim-resultados}).
 La reducción se concentra en los intervalos ascendentes de la
-figura~\ref{fig:cenit-sim}, donde las trayectorias son largas. El valor
-electrónico conserva el \(+0{,}057\) de la predicción sin oscilaciones
-porque su peso de supervivencia vale uno. La predicción
-de partida ya presenta diferencias entre ambos hemisferios al
-integrar el flujo de Honda en todo el intervalo de energías.
+figura~\ref{fig:cenit-sim}, donde las trayectorias son largas. La
+asimetría electrónica conserva el valor inicial. El flujo de Honda
+integrado sobre todo el intervalo de energías ya presenta diferencias
+entre los dos hemisferios.
 
+\Needspace{18\baselineskip}
 \begin{figure}[!htbp]
  \centering
  \includegraphics[width=\linewidth]{distribucion_zenital.png}
@@ -194,7 +192,8 @@ integrar el flujo de Honda en todo el intervalo de energías.
 
 \subsection{Dependencia con \texorpdfstring{\(L/E_\nu\)}{L/E}}
 
-En cada intervalo \(B\) de \(L/E_\nu\) se dividió la suma de pesos con
+Para la misma referencia muón--tau, en cada intervalo \(B\) de \(L/E_\nu\)
+se dividió la suma de pesos con
 oscilaciones por la correspondiente sin oscilaciones. Para el canal
 muónico, ese cociente es el promedio ponderado de la supervivencia
 en dicho intervalo. En el canal electrónico vale uno
@@ -222,13 +221,16 @@ generación y corresponden a predicciones del modelo.
 \end{figure}
 
 \FloatBarrier
-\Needspace{15\baselineskip}
-\subsection{Comparación con el resultado experimental}
+\input{secciones/comparacion}
+
+\FloatBarrier
+\Needspace{16\baselineskip}
+\subsection{Alcance de la comparación con Super-Kamiokande}
 
 \begin{table}[htbp]
  \centering
- \caption{Elementos del ajuste histórico y de la simulación del
- grupo~\citep{fukuda1998,presentacion}.}
+ \caption{Diferencias entre el análisis de 1998~\citep{fukuda1998}
+ y el ejercicio del grupo.}
  \label{tab:comparacion}
  \small
  \begin{tabularx}{\linewidth}{@{}p{.21\linewidth}
@@ -241,34 +243,38 @@ generación y corresponden a predicciones del modelo.
         & HKKM2014 para Kamioka, mínimo solar\\
   Producción & Distribuciones de altura según energía y dirección
              & \(h=15\,\mathrm{km}\) para toda la muestra\\
-  Interacción y detector & Generación de interacciones y simulación
-  del detector. Clasificación por energía visible, anillos y
-  contención & Peso de corriente cargada por sección eficaz en agua.
-  Clasificación por energía y sabor del neutrino generado\\
-  Doble cociente & Datos divididos por MC sin oscilaciones, en
-  sub-GeV y multi-GeV & MC con oscilaciones dividido por MC sin
-  oscilaciones, integrado entre \(0{,}1\) y \(10\,\mathrm{GeV}\)\\
+  Propagación & Efectos de materia terrestre en \(\nu_\mu\leftrightarrow\nu_e\)
+              & Dos hipótesis de dos sabores en vacío\\
+  Interacción y detector & Simulación del detector y selección por energía
+  visible, anillos y contención & Pesos de corriente cargada por sabor
+  final, sin cortes, fondos ni eficiencias del detector\\
+  Dirección & Eje del leptón reconstruido & Dirección verdadera del
+  neutrino o del leptón simulado con una ley angular ilustrativa\\
+  Doble cociente & Razón \(\mu/e\) observada respecto a la esperada sin
+  oscilaciones, por muestra & Razón \(\mu/e\) con y sin oscilaciones,
+  integrada de \(0{,}1\) a \(10\,\mathrm{GeV}\) en \(E_\nu\)\\
   Parámetros & Ajuste por \(\chi^2\) con variaciones sistemáticas
-             & Uso del mejor ajuste publicado como entrada\\
+             & Referencia muón--tau del artículo y elección de
+             \(s_{\mu e}\) por igualdad de \(R_{\mathrm{sim}}\)\\
   \bottomrule
  \end{tabularx}
 \end{table}
 
-En ambos análisis, el déficit muónico se concentra en las llegadas
-ascendentes y la muestra electrónica conserva aproximadamente la
-forma angular de referencia. Los \(R=0{,}63\) y \(0{,}65\) publicados
-corresponden a selecciones en energía visible, mientras que
-\(R_{\mathrm{sim}}=0{,}700\) integra la energía verdadera de toda la
-muestra generada. De igual forma, \(A_{\mu,\mathrm{sim}}=-0{,}286\)
-y el \(A_\mu=-0{,}296\) de los FC+PC multi-GeV tienen signo y escala
-similares para poblaciones con cortes y resoluciones diferentes.
-El artículo estima una energía media de \(15\,\mathrm{GeV}\) para
-los PC, por encima del límite superior de la simulación.
+La tabla~\ref{tab:comparacion} explica por qué la comparación es
+cualitativa. Los cocientes \(0{,}63\) y \(0{,}65\) de Super-Kamiokande
+corresponden a selecciones distintas. La energía media de los neutrinos
+en los eventos PC era de unos \(15\,\mathrm{GeV}\)~\citep{fukuda1998},
+por encima del máximo que simulamos. En la referencia muón--tau, el
+valor \(A_\mu=-0{,}286\) con el eje del neutrino pasa a \(-0{,}196\)
+con el del muón. La cercanía del primero al \(-0{,}296\) experimental
+ilustra el riesgo de comparar muestras y direcciones distintas.
 
-La forma a \(L/E_\nu\) grande también coincide cualitativamente.
-El valle de la figura~\ref{fig:le-sim} corresponde a un cálculo sobre
-variables verdaderas. En la figura~\ref{fig:le-exp}, las resoluciones
-de energía y ángulo y la selección FC suavizan el cociente
-reconstruido. Establecer un acuerdo cuantitativo requeriría aplicar
-esas selecciones y una respuesta instrumental al Monte Carlo, y
-propagar las incertidumbres de flujo y de interacción.
+La figura~\ref{fig:le-sim} usa el \(L/E_\nu\) de generación y la
+figura~\ref{fig:le-exp} usa una estimación a partir de eventos FC.
+También importa qué cantidad se compara. Super-Kamiokande midió
+\(A_e=-0{,}036\) en la muestra electrónica multi-GeV. Nuestro
+\(\Delta A_e\) es la diferencia entre dos predicciones para todo
+el intervalo simulado. Para evaluar qué hipótesis prefieren los datos
+habría que modelar la selección y la respuesta instrumental, incorporar
+la propagación en materia y tratar las incertidumbres físicas en un
+ajuste como el de la sección~\ref{sec:ajuste}.

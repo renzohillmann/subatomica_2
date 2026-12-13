@@ -1,0 +1,12 @@
+% Única fuente del cronograma, el guion de ensayo y las notas de Beamer.
+\newcommand{\ponenteUno}{Renzo Hillmann}
+\newcommand{\ponenteDos}{Eduardo Burbano L.}
+\newcommand{\ponenteTres}{Paula Burbano A.}
+\newcommand{\dato}[2]{\csname ficha#1x#2\endcsname}
+\newcommand{\anotar}[3]{\expandafter\def\csname ficha#1x#2\endcsname{#3}}
+% Número, inicio, final, segundos, título breve, pista oral y fuente.
+\newcommand{\ficha}[7]{%
+ \anotar{persona}{#1}{\ifnum#1<9 \ponenteUno\else\ifnum#1<16 \ponenteDos\else\ponenteTres\fi\fi}%
+ \anotar{desde}{#1}{#2}\anotar{hasta}{#1}{#3}\anotar{seg}{#1}{#4}%
+ \anotar{tema}{#1}{#5}\anotar{pista}{#1}{#6}\anotar{origen}{#1}{#7}}
+\input{intervenciones}

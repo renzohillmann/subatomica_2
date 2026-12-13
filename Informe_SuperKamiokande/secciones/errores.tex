@@ -1,0 +1,41 @@
+% !TeX root = ../main.tex
+\section{Error de Monte Carlo y reproducción del cálculo}\label{sec:errores}
+
+Los dos canales comparten los mismos \(N\) sorteos. Un neutrino de
+peso grande puede modificar ambas asimetrías a la vez. Para conservar
+esta correlación, calculamos la contribución de cada sorteo a la
+diferencia antes de estimar el error estándar.
+
+Para un sabor, una hipótesis y un eje fijos, sean \(u_j\) y \(d_j\)
+los pesos del sorteo \(j\) en las regiones ascendente y descendente,
+respectivamente. Ambos valen cero en la franja central. Al linealizar
+\(A=(U-D)/(U+D)\), con \(U=\sum_j u_j\) y \(D=\sum_j d_j\), se obtiene
+\begin{equation}
+ g_j(A)=\frac{(1-A)u_j-(1+A)d_j}{U+D},\qquad
+ g_j(\Delta A)=g_j(A^{\mu e})-g_j(A^{\mu\tau}).
+ \label{eq:influencia}
+\end{equation}
+Las contribuciones suman cero. Para una cantidad \(X\) estimamos
+su error estándar de muestreo mediante
+\begin{equation}
+ \widehat{\sigma}_{\rm MC}(X)=
+ \sqrt{\frac{N}{N-1}\sum_{j=1}^{N}g_j(X)^2}.
+ \label{eq:eemc}
+\end{equation}
+También conservamos la correlación entre las dos direcciones al
+calcular la reducción de la ecuación~\eqref{eq:dilucion}. Con
+\(C_\nu=\Delta A_e(z_\nu)\) y \(C_\ell=\Delta A_e(z_\ell)\) resulta
+\begin{equation}
+ g_j(\mathcal D_e)=
+ \frac{(C_\ell/C_\nu)\,g_j(C_\nu)-g_j(C_\ell)}{C_\nu},\qquad
+ \mathcal D_e=0{,}403\pm0{,}012\ \text{(MC)} .
+\end{equation}
+El error de \(1{,}2\) puntos porcentuales mide la fluctuación al
+repetir el muestreo con el modelo fijo. La tabla~\ref{tab:sensibilidad}
+muestra cuánto cambia el resultado al variar los supuestos cinemáticos.
+
+El programa \texttt{calculo/verificar.py} reproduce las
+tablas~\ref{tab:igual-r} a~\ref{tab:sensibilidad} con las semillas 42
+para los neutrinos y 129 para los leptones. La opción
+\texttt{-{}-replicas} repite el control de convergencia de la
+sección~\ref{sec:igual-r} con 20 muestras independientes de cada tamaño.

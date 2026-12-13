@@ -1,0 +1,24 @@
+% 15
+\begin{frame}[plain,label=cenit]
+ \topline{\bloqueII}{Faltan eventos muónicos ascendentes}
+  {\Fuk, fig. 3. Paneles multi-GeV. Cada punto es un conteo. \vinc{5}{Ver los ocho paneles en A5.}}
+ \pos{0.68}{1.91}{5.45}{\centering\color{Teal}\bfseries\fontsize{10.3}{12.3}\selectfont
+   Totalmente contenidos}
+ \pos{6.24}{1.91}{5.25}{\centering\color{Teal}\bfseries\fontsize{10.3}{12.3}\selectfont
+   Parcialmente contenidos}
+ % Los cuatro ejes y todos los puntos de ambos paneles se conservan.
+ \pos{0.58}{2.52}{10.50}{\includegraphics[width=\linewidth]{fig3_mu.pdf}}
+ \pos{11.54}{1.91}{3.90}{\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={anchor=west,font=\small,inner sep=0pt}]
+   \draw[thin,Navy] (.24,.16)--(.24,-.16);
+   \fill[Navy] (.24,0) circle (.067);
+   \node at (.73,0) {Datos};
+   \draw[thin,Navy] (.01,-.75) rectangle (.50,-.48);
+   \foreach \x in {.05,.18,.31}{\draw[Navy,thin] (\x,-.75)--(\x+.14,-.48);}
+   \node at (.73,-.615) {Sin oscilación};
+   \draw[Navy,line width=1.45pt] (.01,-1.26)--(.50,-1.26);
+   \node at (.73,-1.26) {Ajuste \(\nu_\mu\!\leftrightarrow\!\nu_\tau\)};
+ \end{tikzpicture}}
+ \tit{11.58}{4.19}{3.80}{Desde abajo}
+ \parrafoMC{11.58}{4.76}{3.78}{En los dos primeros intervalos de \(\cos\Theta\), los puntos caen por debajo de la banda sin oscilación.}
+ \nota{15}
+\end{frame}
