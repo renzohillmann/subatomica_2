@@ -1,0 +1,274 @@
+% !TeX root = ../main.tex
+\FloatBarrier
+\section{Simulación Monte Carlo del grupo}\label{sec:simulacion}
+
+Se generó una muestra de \(10^6\) neutrinos y antineutrinos atmosféricos
+con energía, dirección y especie asignadas. La misma población se usó
+para calcular las predicciones con y sin oscilaciones. Esto
+permite asociar el cambio entre ambas al peso de supervivencia.
+Las cifras y las gráficas de esta sección provienen de la simulación
+descrita en las diapositivas del grupo~\citep{presentacion}.
+
+\subsection{Flujo atmosférico y generación de la muestra}
+
+La entrada fue la tabla HKKM2014 del grupo de Honda para Kamioka en
+mínimo solar, promediada en azimut~\citep{honda2015,presentacion}.
+Se usaron energías de \(0{,}1\) a \(10\,\mathrm{GeV}\) y 20 intervalos
+de \(z_\nu=\cos\Theta_\nu\). En cada celda de energía y dirección,
+\(\Phi_{s,i}\) es el flujo diferencial de la especie \(s\), medido en
+\(\mathrm{m^{-2}\,s^{-1}\,sr^{-1}\,GeV^{-1}}\), y
+\(\Phi_{\mathrm{tot},i}=\sum_s\Phi_{s,i}\). La celda se sortea con
+probabilidad \(p_i\) y la especie con la probabilidad condicional
+\(p(s\mid i)\)
+\begin{equation}
+ p_i=\frac{\Phi_{\mathrm{tot},i}\Delta E_i\Delta\Omega_i}
+              {\sum_j\Phi_{\mathrm{tot},j}\Delta E_j\Delta\Omega_j},
+ \qquad
+ \Delta\Omega_i=2\pi\Delta z_{\nu,i},
+ \qquad
+ p(s\mid i)=\frac{\Phi_{s,i}}{\Phi_{\mathrm{tot},i}} .
+ \label{eq:muestreo}
+\end{equation}
+Las cuatro especies se muestrean por separado. Los factores
+\(\Delta E_i\) y \(\Delta\Omega_i\) convierten el flujo diferencial en
+el peso integrado de cada celda.
+
+\begin{table}[htbp]
+ \centering
+ \caption{Fracciones por especie antes de ponderar las interacciones.
+ La columna Honda corresponde a la tabla de flujo integrada en el
+ intervalo simulado. Los porcentajes se muestran redondeados.}
+ \label{tab:generacion}
+ \small
+ \begin{tabular*}{.72\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+  \toprule
+  Especie & Honda (\%) & Monte Carlo (\%)\\
+  \midrule
+  \(\nu_\mu\)      & \(33{,}97\) & \(33{,}96\)\\
+  \(\bar\nu_\mu\)  & \(33{,}79\) & \(33{,}79\)\\
+  \(\nu_e\)        & \(16{,}88\) & \(16{,}85\)\\
+  \(\bar\nu_e\)    & \(15{,}36\) & \(15{,}41\)\\
+  \bottomrule
+ \end{tabular*}
+\end{table}
+
+Las fracciones generadas difieren como máximo en \(0{,}05\) puntos
+porcentuales de las fracciones de entrada
+(tabla~\ref{tab:generacion}). El cociente de neutrinos incidentes de
+sabor muónico y electrónico, sumando ambas cargas, fue \(2{,}10\).
+Las distribuciones generadas se muestran en la figura~\ref{fig:generados}.
+Para cada evento se obtuvo \(L\) con la ecuación~\eqref{eq:distancia}
+usando \(h=15\,\mathrm{km}\), como se muestra en la
+figura~\ref{fig:geometria}.
+
+\begin{figure}[!htbp]
+ \centering
+ \includegraphics[width=\linewidth]{neutrinos_generados.png}
+ \caption{Muestra de \(10^6\) neutrinos generados por el grupo,
+ distribuida por energía, dirección y especie. Los ejes verticales
+ cuentan neutrinos generados.}
+ \label{fig:generados}
+\end{figure}
+
+\FloatBarrier
+\subsection{Secciones eficaces y pesos de interacción}
+
+El grupo digitalizó e interpoló las curvas inclusivas de corriente
+cargada de GENIE en la configuración RFG-LS, publicadas por Zhou y
+Beacom~\citep[fig.~3]{zhoubeacom2024}. El cálculo utiliza las curvas
+para cada especie tanto en oxígeno como en hidrógeno. Por cada
+molécula de agua se sumó la contribución de un núcleo de oxígeno y
+dos de hidrógeno. Para el neutrino generado \(j\), de especie \(s_j\),
+los pesos de referencia son
+\begin{equation}
+ \sigma_{\mathrm{H_2O}}^{s}(E_\nu)
+       =\sigma_{\mathrm O}^{s}(E_\nu)+2\sigma_{\mathrm H}^{s}(E_\nu),
+ \qquad
+ w_{0,j}=\frac{\sigma_{\mathrm{H_2O}}^{s_j}(E_{\nu,j})}{\sigma_{\rm ref}},
+ \qquad
+ \sigma_{\rm ref}=10^{-38}\,\mathrm{cm}^2 .
+ \label{eq:peso-base}
+\end{equation}
+
+\begin{figure}[!htbp]
+ \centering
+ \includegraphics[width=.88\linewidth]{secciones_originales.png}
+ \caption{Secciones eficaces de corriente cargada en oxígeno e
+ hidrógeno, figura~3 de Zhou y Beacom~\citep{zhoubeacom2024}.
+ Las líneas discontinuas RFG-LS son las utilizadas en la simulación.
+ Reproducida bajo
+ \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
+ \label{fig:secciones}
+\end{figure}
+
+El flujo ya está incorporado en la frecuencia con que se generan los
+neutrinos. Al sumar \(w_{0,j}\) por intervalo de energía, se obtiene
+una distribución proporcional a \(\Phi\,\sigma_{\mathrm{H_2O}}\).
+La constante \(\sigma_{\rm ref}\) hace adimensional el peso. Así, la
+figura~\ref{fig:interacciones} muestra que ponderar por sección eficaz
+desplaza el máximo hacia energías mayores. Sus ordenadas son sumas de
+pesos, sin la normalización absoluta de una exposición.
+
+\begin{figure}[!htbp]
+ \centering
+ \includegraphics[width=.93\linewidth]{prediccion_interacciones.png}
+ \caption{Comparación del grupo entre el espectro incidente
+ (izquierda) y la predicción relativa de interacciones en agua
+ (derecha). En el panel derecho el peso incluye la sección eficaz y
+ se evalúa sin oscilaciones.}
+ \label{fig:interacciones}
+\end{figure}
+
+\subsection{Pesos de oscilación y estimadores}
+
+Se adoptaron los parámetros del mejor ajuste físico de 1998,
+\(\sin^2(2\theta)=1\) y \(\dmsq=2{,}2\times10^{-3}\,\mathrm{eV}^2\),
+y se evaluó la ecuación~\eqref{eq:supervivencia} con la energía y la
+distancia de cada neutrino. Los pesos con oscilaciones son
+\begin{equation}
+ w_{\mathrm{osc},j}=w_{0,j}
+ \begin{cases}
+   P_{\mu\mu}(L_j,E_{\nu,j}), & s_j=\nu_\mu,\bar\nu_\mu,\\
+   1, & s_j=\nu_e,\bar\nu_e .
+ \end{cases}
+ \label{eq:peso-osc}
+\end{equation}
+En el modelo de dos sabores en vacío se usa la misma probabilidad
+para \(\nu_\mu\) y \(\bar\nu_\mu\). La simulación sigue la desaparición
+en el canal muónico y conserva el flujo electrónico. Los estimadores
+se calculan con sumas de pesos agrupadas por sabor inicial y por el
+intervalo cinemático de interés.
+
+\subsection{Déficit relativo y asimetría de la muestra simulada}
+
+Si \(W_\alpha^x\) es la suma de pesos de neutrinos y antineutrinos de
+sabor \(\alpha\) para \(x=0,\mathrm{osc}\), el doble cociente simulado
+es
+\begin{equation}
+ R_{\mathrm{sim}}
+ =\frac{(W_\mu/W_e)^{\mathrm{osc}}}{(W_\mu/W_e)^0}
+ =\frac{1{,}355}{1{,}935}\simeq0{,}700 .
+ \label{eq:Rsim}
+\end{equation}
+Como \(W_e^{\mathrm{osc}}=W_e^0\), ese cociente es también
+\(W_\mu^{\mathrm{osc}}/W_\mu^0\). El resultado equivale a una reducción
+del \(30\,\%\) en la suma de pesos muónicos. Para la asimetría simulada,
+\(U\) y \(D\) son las sumas de pesos ascendentes y descendentes. Se
+usa el ángulo verdadero \(z_\nu\) en la convención angular de la
+ecuación~\eqref{eq:asimet}.
+
+\begin{table}[htbp]
+ \centering
+ \caption{Resultados del Monte Carlo propio para
+ \(0{,}1\leq E_\nu/\mathrm{GeV}\leq10\).}
+ \label{tab:sim-resultados}
+ \small
+ \begin{tabular*}{.88\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+  \toprule
+  Observable & Sin oscilaciones & Con oscilaciones\\
+  \midrule
+  Proporción \(W_\mu/W_e\) & \(1{,}935\) & \(1{,}355\)\\
+  Asimetría muónica \(A_{\mu,\mathrm{sim}}\) & \(+0{,}044\) & \(-0{,}286\)\\
+  Asimetría electrónica \(A_{e,\mathrm{sim}}\) & \(+0{,}057\) & \(+0{,}057\)\\
+  \bottomrule
+ \end{tabular*}
+\end{table}
+
+La asimetría muónica cambia de signo al aplicar el peso de oscilación.
+La reducción se concentra en los intervalos ascendentes de la
+figura~\ref{fig:cenit-sim}, donde las trayectorias son largas. El valor
+electrónico conserva el \(+0{,}057\) de la predicción sin oscilaciones
+porque su peso de supervivencia vale uno. La predicción
+de partida ya presenta diferencias entre ambos hemisferios al
+integrar el flujo de Honda en todo el intervalo de energías.
+
+\begin{figure}[!htbp]
+ \centering
+ \includegraphics[width=\linewidth]{distribucion_zenital.png}
+ \caption{Distribuciones simuladas en el coseno cenital del neutrino.
+ Los sucesos ascendentes están a la izquierda. Las curvas electrónicas
+ se superponen. La supresión muónica con oscilaciones es mayor del
+ lado ascendente.}
+ \label{fig:cenit-sim}
+\end{figure}
+
+\subsection{Dependencia con \texorpdfstring{\(L/E_\nu\)}{L/E}}
+
+En cada intervalo \(B\) de \(L/E_\nu\) se dividió la suma de pesos con
+oscilaciones por la correspondiente sin oscilaciones. Para el canal
+muónico, ese cociente es el promedio ponderado de la supervivencia
+en dicho intervalo. En el canal electrónico vale uno
+\begin{equation}
+ Q_{\mu,\mathrm{sim}}(B)
+  =\frac{\sum_{j\in B,\mu}w_{0,j}P_{\mu\mu}(L_j,E_{\nu,j})}
+         {\sum_{j\in B,\mu}w_{0,j}},
+ \qquad Q_{e,\mathrm{sim}}(B)=1 .
+ \label{eq:qsim}
+\end{equation}
+En la figura~\ref{fig:le-sim}, el cociente muónico empieza cerca de
+uno, alcanza un valle a varios cientos de \(\mathrm{km/GeV}\) y
+fluctúa alrededor de \(1/2\) a \(L/E_\nu\) grande. El valor en el
+valle depende del promedio por intervalos de la
+ecuación~\eqref{eq:qsim}. Los puntos usan \(L\) y \(E_\nu\) de la
+generación y corresponden a predicciones del modelo.
+
+\begin{figure}[!htbp]
+ \centering
+ \includegraphics[width=.68\linewidth]{dependencia_LE.png}
+ \caption{Cociente simulado con/sin oscilaciones frente a \(L/E_\nu\).
+ La línea punteada en \(1/2\) indica el promedio de supervivencia
+ esperado al integrar muchas fases con mezcla máxima.}
+ \label{fig:le-sim}
+\end{figure}
+
+\FloatBarrier
+\Needspace{15\baselineskip}
+\subsection{Comparación con el resultado experimental}
+
+\begin{table}[htbp]
+ \centering
+ \caption{Elementos del ajuste histórico y de la simulación del
+ grupo~\citep{fukuda1998,presentacion}.}
+ \label{tab:comparacion}
+ \small
+ \begin{tabularx}{\linewidth}{@{}p{.21\linewidth}
+                  >{\raggedright\arraybackslash}X
+                  >{\raggedright\arraybackslash}X@{}}
+  \toprule
+  Elemento & Super-Kamiokande (1998) & Simulación del grupo\\
+  \midrule
+  Flujo & Honda y colaboradores (1995)~\citep{honda1995}
+        & HKKM2014 para Kamioka, mínimo solar\\
+  Producción & Distribuciones de altura según energía y dirección
+             & \(h=15\,\mathrm{km}\) para toda la muestra\\
+  Interacción y detector & Generación de interacciones y simulación
+  del detector. Clasificación por energía visible, anillos y
+  contención & Peso de corriente cargada por sección eficaz en agua.
+  Clasificación por energía y sabor del neutrino generado\\
+  Doble cociente & Datos divididos por MC sin oscilaciones, en
+  sub-GeV y multi-GeV & MC con oscilaciones dividido por MC sin
+  oscilaciones, integrado entre \(0{,}1\) y \(10\,\mathrm{GeV}\)\\
+  Parámetros & Ajuste por \(\chi^2\) con variaciones sistemáticas
+             & Uso del mejor ajuste publicado como entrada\\
+  \bottomrule
+ \end{tabularx}
+\end{table}
+
+En ambos análisis, el déficit muónico se concentra en las llegadas
+ascendentes y la muestra electrónica conserva aproximadamente la
+forma angular de referencia. Los \(R=0{,}63\) y \(0{,}65\) publicados
+corresponden a selecciones en energía visible, mientras que
+\(R_{\mathrm{sim}}=0{,}700\) integra la energía verdadera de toda la
+muestra generada. De igual forma, \(A_{\mu,\mathrm{sim}}=-0{,}286\)
+y el \(A_\mu=-0{,}296\) de los FC+PC multi-GeV tienen signo y escala
+similares para poblaciones con cortes y resoluciones diferentes.
+El artículo estima una energía media de \(15\,\mathrm{GeV}\) para
+los PC, por encima del límite superior de la simulación.
+
+La forma a \(L/E_\nu\) grande también coincide cualitativamente.
+El valle de la figura~\ref{fig:le-sim} corresponde a un cálculo sobre
+variables verdaderas. En la figura~\ref{fig:le-exp}, las resoluciones
+de energía y ángulo y la selección FC suavizan el cociente
+reconstruido. Establecer un acuerdo cuantitativo requeriría aplicar
+esas selecciones y una respuesta instrumental al Monte Carlo, y
+propagar las incertidumbres de flujo y de interacción.

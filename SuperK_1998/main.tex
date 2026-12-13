@@ -1,0 +1,1606 @@
+% Proyecto autónomo para Overleaf. Compilador: pdfLaTeX.
+% 36 diapositivas. El bloque de simulación está en simulacion.tex.
+% Cambie solamente estos datos si desea añadir los nombres del equipo.
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools,booktabs}
+\usepackage{graphicx,tikz,pgfpages}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing}
+\usefonttheme{professionalfonts}
+\graphicspath{{figuras/}}
+\newcommand{\Autores}{Eduardo Burbano L., Paula Burbano A., Renzo Hillmann} % Ej.: Nombre 1, Nombre 2 y Nombre 3
+
+\newcommand{\Curso}{Introducción a la Física Subatómica}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\dm}{\Delta m^2}
+\newcommand{\enu}{E_\nu}
+\newcommand{\Pmm}{P_{\mu\mu}}
+\newcommand{\paperurl}{https://doi.org/10.1103/PhysRevLett.81.1562}
+\newcommand{\galleryurl}{https://www-sk.icrr.u-tokyo.ac.jp/en/sk/experience/gallery/}
+\definecolor{Navy}{HTML}{142D40}
+\definecolor{Teal}{HTML}{007F83}
+\definecolor{Orange}{HTML}{B86425}
+\definecolor{Muted}{HTML}{526979}
+\definecolor{Pale}{HTML}{EAF4F3}
+\definecolor{Line}{HTML}{DDE5E9}
+\setbeamercolor{normal text}{fg=Navy,bg=white}
+\setbeamercolor{structure}{fg=Teal}
+\setbeamercolor{alerted text}{fg=Teal}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{footline}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeameroption{hide notes}
+% Para ensayar con notas, sustituya la línea anterior por:
+% \setbeameroption{show notes on second screen=right}
+\hypersetup{pdftitle={Oscilaciones de neutrinos atmosféricos: Super-Kamiokande 1998},
+ pdfauthor={Presentación académica},colorlinks=true,urlcolor=Teal}
+\setlength{\parskip}{2pt}
+\hyphenpenalty=10000
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+
+% Posiciones en centímetros desde la esquina superior izquierda (16 x 9 cm).
+% Texto y ecuaciones siguen siendo editables. No se rasterizan las diapositivas.
+\newcommand{\pos}[4]{%
+ \begin{tikzpicture}[remember picture,overlay]
+ \node[anchor=north west,inner sep=0pt,outer sep=0pt,align=left,text width=#3cm]
+ at ([xshift=#1cm,yshift=-#2cm]current page.north west) {#4};
+ \end{tikzpicture}}
+\newcommand{\labeltext}[1]{{\color{Teal}\bfseries\fontsize{10}{12}\selectfont #1}}
+\newcommand{\smalltext}[1]{{\fontsize{9}{11}\selectfont #1}}
+\newcommand{\muted}[1]{{\color{Muted}#1}}
+\newcommand{\topline}[3]{%
+ \begin{tikzpicture}[remember picture,overlay]
+ \fill[Teal] (current page.north west) rectangle ([yshift=-0.12cm]current page.north east);
+ \end{tikzpicture}
+\pos{0.65}{0.34}{14.7}{\color{Muted}\fontsize{8}{9}\selectfont #1}
+\pos{0.65}{0.82}{14.7}{\color{Navy}\bfseries\fontsize{20}{23}\selectfont #2}
+\pos{0.65}{8.35}{14.0}{\color{Muted}\fontsize{6.5}{8}\selectfont #3}
+\pos{14.4}{8.35}{0.95}{\raggedleft\color{Muted}\fontsize{8}{9}\selectfont\insertframenumber/\inserttotalframenumber}}
+\newcommand{\takeaway}[2]{%
+ \pos{0.65}{#1}{14.6}{\color{Teal}\bfseries\fontsize{12}{15}\selectfont #2}}
+
+\begin{document}
+
+
+\begin{frame}[plain]
+ \begin{tikzpicture}[remember picture,overlay]
+ \fill[Navy] (current page.north west) rectangle (current page.south east);
+ % Foto completa, sin recortar el crédito original.
+ \node[anchor=north east,inner sep=0] at (current page.north east)
+   {\includegraphics[height=9cm]{superk_pmts.jpg}};
+ \end{tikzpicture}
+ \pos{0.75}{0.70}{8.35}{\color{white!75!Navy}\fontsize{10}{12}\selectfont\Curso}
+ \pos{0.75}{1.70}{8.35}{\color{white}\bfseries\fontsize{28}{32}\selectfont
+   Oscilaciones de\\neutrinos\\atmosféricos}
+ \pos{0.78}{5.02}{8.0}{\color{white}\fontsize{15}{19}\selectfont
+   }
+ \pos{0.78}{6.62}{8.0}{\color{white!85!Navy}\fontsize{10}{13}\selectfont
+   Fukuda et al., Super-Kamiokande (1998)\\
+   \textit{Physical Review Letters} \textbf{81}, 1562--1567}
+ \pos{0.78}{7.70}{8.0}{\color{white}\fontsize{9}{11}\selectfont\Autores}
+ \pos{0.78}{8.40}{8.0}{\color{white!70!Navy}\fontsize{7}{9}\selectfont
+   Fotografía: \textcopyright\ Kamioka Observatory, ICRR, The University of Tokyo}
+ \note{\textbf{Tiempo: 0:30. Persona 1.} Abrir con la pregunta: si los neutrinos
+ se producen en la atmósfera por encima y por debajo de nosotros, \textquestiondown{}por qué
+ detectamos menos de tipo muónico cuando atraviesan la Tierra? Presentar la ruta:
+ predicción cuántica, medición experimental e inferencia estadística.
+ La fotografía pertenece a Super-Kamiokande, no al detector precursor Kamiokande.
+ \textbf{Fuentes:} Fukuda et al. (1998), DOI 10.1103/PhysRevLett.81.1562.
+ Fotografía oficial No.4, Checking PMTs, galería de Kamioka Observatory.}
+\end{frame}
+
+
+\begin{frame}[plain]
+ \begin{tikzpicture}[remember picture,overlay]
+  \fill[white] (current page.north west) rectangle (current page.south east);
+  \node[anchor=center,inner sep=0pt] at (current page.center)
+    {\includegraphics[width=\paperwidth,height=\paperheight,keepaspectratio]
+      {figuras/fukuda_paper.png}};
+ \end{tikzpicture}
+ \note{\textbf{Tiempo: 0:15. Persona 1.}
+ Este es el artículo de 1998 que vamos a estudiar, firmado por la colaboración
+ Super-Kamiokande. Su conclusión central es la evidencia de oscilaciones
+ a partir de neutrinos atmosféricos. No leer la lista de autores.
+ Fuente: captura del artículo proporcionada por el equipo.}
+\end{frame}
+
+\begin{frame}[plain]
+ \topline{1. TEORÍA}
+   {Los neutrinos pueden cambiar de sabor}
+   {Esquema: APS, \textit{125 Years of Physical Review}.
+    Gráfica: Experimental Neutrino Physics Group, IFIC-Valencia, \textit{Neutrino oscillations}.}
+
+ \pos{0.75}{1.95}{3.6}{\centering
+   \labeltext{Tres sabores}}
+ \pos{0.95}{2.75}{3.2}{\centering
+   \includegraphics[width=\linewidth]{figuras/tres_sabores.png}}
+ \pos{0.75}{6.25}{3.6}{\centering
+   Electrónico, muónico\\y tauónico.}
+
+ \pos{4.65}{1.95}{10.6}{\centering
+   \labeltext{Un sabor inicial, tres probabilidades}}
+ \pos{4.65}{2.40}{10.6}{\centering
+   \includegraphics[width=\linewidth,height=4.3cm,keepaspectratio]
+     {figuras/oscilacion_tres_sabores.png}}
+ \pos{4.65}{6.80}{10.6}{\centering
+   \fontsize{11}{13}\selectfont
+   Inicial: \(\nu_\mu\). Azul: \(\nu_\mu\);
+   verde: \(\nu_\tau\); rojo: \(\nu_e\).}
+
+ \takeaway{7.30}{La probabilidad de detectar cada sabor cambia con \(L/E\)}
+
+ \note{\textbf{Tiempo: 0:45. Persona 1.}
+   La gráfica representa tres sabores y parte de un neutrino muónico.
+   El eje horizontal es la distancia dividida por la energía,
+   en escala logarítmica; el vertical representa probabilidades.
+   Azul: supervivencia muónica. Verde: aparición tauónica.
+   Rojo: aparición electrónica.
+   En el primer mínimo azul aumenta principalmente la curva verde.
+   No describir las curvas como trayectorias ni como mediciones
+   sucesivas sobre un mismo neutrino.
+   Las cifras de diferencias de masas indicadas son aproximaciones
+   de la figura; no presentarlas como valores precisos actuales.
+   La imagen izquierda usa otra convención de colores.
+   Introducir a continuación la distinción entre sabor y masa.
+   \textbf{Fuente de la gráfica:} Experimental Neutrino Physics Group, IFIC-Valencia.
+   \url{https://neutrinos.ific.uv.es/index.php/neutrino-oscillations/}}
+\end{frame}
+
+
+\begin{frame}[plain]
+ \topline{1. TEORÍA}{Sabor y masa describen bases distintas}
+   {Thomson (2013), \textsection\textsection{}13.3--13.4. Griffiths (2008), cap. 11. Modelo efectivo de dos sabores.}
+ \pos{0.75}{1.95}{6.65}{\labeltext{La interacción identifica el sabor}
+   \[\nu_\mu+N\longrightarrow\mu^-+X\]
+   El leptón cargado acompaña al sabor del neutrino.}
+ \pos{8.35}{1.95}{6.9}{\labeltext{Los estados de masa se propagan}
+   \[\hat H\ket{\nu_i}=E_i\ket{\nu_i}\]
+   Cada componente acumula su propia fase.}
+ \pos{1.1}{4.0}{13.8}{\centering\fontsize{17}{21}\selectfont
+   \[
+   \begin{pmatrix}\ket{\nu_\mu}\\[3pt]\ket{\nu_\tau}\end{pmatrix}
+   =\begin{pmatrix}\cos\theta&\sin\theta\\-\sin\theta&\cos\theta\end{pmatrix}
+   \begin{pmatrix}\ket{\nu_1}\\[3pt]\ket{\nu_2}\end{pmatrix}
+   \]}
+ \pos{1.15}{6.15}{13.7}{\centering
+   \(\displaystyle\ket{\nu_\mu}=\cos\theta\ket{\nu_1}+\sin\theta\ket{\nu_2},
+   \qquad \dm\equiv m_2^2-m_1^2\)}
+ \takeaway{7.30}{Un sabor corresponde a una superposición coherente de estados de masa}
+ \note{\textbf{Tiempo: 1:30. Persona 1.} Separar las dos preguntas:
+ cómo se produce o detecta el neutrino y cómo evoluciona entre ambos eventos.
+ Explicar la matriz como un cambio de base, igual que una rotación en un espacio
+ de dos estados. No afirmar que el neutrino alterna entre partículas clásicas.
+ Aquí los índices 1 y 2 etiquetan estados del modelo efectivo de dos sabores.
+ No identificarlos con la pareja solar del modelo físico completo de tres sabores.
+ La matriz real sigue la convención de rotación de Thomson, con los sabores
+ adaptados al canal muón--tau del artículo.
+ \textbf{Fuentes:} Thomson \textsection\textsection{}13.3--13.4, pp.336--341; Griffiths, cap.11.}
+\end{frame}
+
+\begin{frame}[plain]
+ \topline{1. TEORÍA}{La diferencia de fase produce oscilaciones}
+   {Fukuda et al. (1998), ec.(1); Thomson (2013), \textsection{}13.4. Vacío, régimen ultrarrelativista y coherencia.}
+ \pos{0.75}{1.85}{14.5}{\smalltext{Usamos \(\hbar=c=1\), \(L\simeq t\) y \(E_i\simeq p+m_i^2/(2p)\).}}
+ \pos{0.75}{2.55}{1.0}{\color{Teal}\bfseries\fontsize{20}{22}\selectfont 01}
+ \pos{2.0}{2.40}{12.9}{\labeltext{Evolucionan las componentes de masa}}
+ \pos{2.0}{2.97}{12.9}{\fontsize{12}{14}\selectfont
+   \(\ket{\nu(L)}=\cos\theta\,e^{-i\phi_1}\ket{\nu_1}
+      +\sin\theta\,e^{-i\phi_2}\ket{\nu_2}\)}
+ \pos{0.75}{3.90}{1.0}{\color{Teal}\bfseries\fontsize{20}{22}\selectfont 02}
+ \pos{2.0}{3.78}{12.9}{\labeltext{Aparece una fase relativa}}
+ \pos{2.0}{4.26}{12.9}{\fontsize{12}{14}\selectfont
+   \(\displaystyle\Delta\phi\equiv\phi_2-\phi_1\simeq\frac{\dm L}{2\enu}\)}
+ \pos{0.75}{5.36}{1.0}{\color{Teal}\bfseries\fontsize{20}{22}\selectfont 03}
+ \pos{2.0}{5.23}{12.9}{\labeltext{Proyectamos sobre el sabor final: \(\nu_\tau\)}}
+ \pos{2.0}{5.79}{12.9}{\fontsize{12}{14}\selectfont
+   \(\mathcal A_{\mu\to\tau}=\sin\theta\cos\theta\,
+       \left(e^{-i\phi_2}-e^{-i\phi_1}\right)\)}
+ \pos{1.0}{6.72}{14}{\fontsize{14}{17}\selectfont
+   \(\boxed{P_{\mu\to\tau}=|\mathcal A_{\mu\to\tau}|^2
+     =\sin^2(2\theta)\sin^2\!\left(\frac{\dm L}{4\enu}\right)}\)}
+ \pos{10.35}{7.05}{4.7}{\fontsize{10}{12}\selectfont
+   En dos sabores:\\[3pt]
+   \(P_{\mu\mu}=1-P_{\mu\to\tau}\).}
+ \note{\textbf{Tiempo: 1:30. Persona 1.} Ahora calculamos la transición del sabor muónico al tauónico, como en la
+ ecuación (1) del artículo. El estado inicial sigue siendo muónico; cambia
+ la proyección final. Presentar la derivación sin expandir todos
+ los productos. Las fases son \(\phi_i=E_i t-p_i L\). Para una derivación sencilla
+ se toman momentos iguales y se usa la expansión ultrarrelativista. El resultado
+ físico depende de la fase relativa, no de la fase global. Al tomar el módulo
+ cuadrado de la amplitud aparece la interferencia.
+ Si las masas fueran degeneradas, la fase relativa sería cero y desaparecería
+ este mecanismo de oscilación. También hace falta mezcla no trivial.
+ \textbf{Fuente:} Thomson \textsection{}13.4, especialmente pp.339--341; Fukuda et al., ec.(1).}
+\end{frame}
+
+\begin{frame}[plain]
+ \topline{1. TEORÍA}{La escala relevante es \(L/E_\nu\)}
+   {Cálculo analítico propio con la ecuación (1) de Fukuda et al. (1998). Curvas ilustrativas, sin respuesta del detector.}
+ \pos{0.78}{1.68}{14.4}{\centering\fontsize{15}{18}\selectfont
+   \[P_{\mu\to\tau}=\sin^2(2\theta)\sin^2\!\left(
+   1.27\,\frac{\dm\,[\mathrm{eV}^2]\,L\,[\mathrm{km}]}{\enu\,[\mathrm{GeV}]}\right)\]}
+ \pos{0.60}{3.18}{9.7}{\includegraphics[width=9.7cm]{transicion.pdf}}
+ \pos{10.80}{3.48}{4.45}{\labeltext{Ángulo de mezcla}}
+ \pos{10.80}{3.93}{4.45}{\fontsize{10}{12}\selectfont
+   \(\sin^2(2\theta)\) controla la amplitud de la transición.}
+ \pos{10.80}{5.02}{4.45}{\labeltext{Diferencia de masas}}
+ \pos{10.80}{5.47}{4.45}{\fontsize{10}{12}\selectfont
+   \(\dm\) fija la escala de oscilación.}
+ \pos{10.80}{6.65}{4.45}{\smalltext{Primer máximo ideal:\\
+   \(L/\enu\simeq562\,\mathrm{km/GeV}\)\\
+   para la curva verde.}}
+ \note{\textbf{Tiempo: 1:30. Persona 1.} Leer primero la curva verde: parte de cero y alcanza su primer máximo
+ cerca de 562 km/GeV. Es la probabilidad de transición muónica a tauónica.
+ La curva naranja tiene menor amplitud y la punteada oscila más rápido.
+ Los parámetros de referencia corresponden al mejor ajuste publicado en 1998.
+ La gráfica representa una probabilidad ideal de dos sabores, no la distribución
+ experimental ni un resultado de Monte Carlo. Este máximo coincide con el mínimo de supervivencia. En el modelo de dos
+ sabores, la probabilidad de supervivencia que se usa en el conteo experimental
+ es uno menos esta probabilidad de transición. El máximo ideal no debe confundirse
+ con la resolución experimental de la figura 4 de 1998, que muestra un déficit
+ suavizado. Transición: necesitamos saber qué distancias y energías ofrece la
+ atmósfera y cómo las reconstruye un detector.
+ \textbf{Fuentes:} artículo, ec.(1) y p.1565.}
+\end{frame}
+
+
+% 2. EXPERIMENTO. Tiempo total de este bloque: 6 minutos.
+
+%%%%%
+\begin{frame}[plain]
+ \topline{3.1 EL DETECTOR}{El Super-Kamiokande}
+   {Información adaptada de la web oficial de Super-Kamiokande.}
+ 
+ % --- Imagen a la izquierda ---
+ \pos{0.70}{1.95}{6.35}{\includegraphics[width=6.35cm]{figuras/superk_1996.jpg}}
+ 
+ % --- Textos a la derecha con items ---
+ \pos{7.5}{1.98}{7.5}{\labeltext{El tanque de agua}}
+ 
+ \pos{7.5}{2.55}{7.5}{\fontsize{12}{15}\selectfont
+ \begin{itemize}\setlength{\itemsep}{6pt}
+  \item \textbf{Dimensiones:} 39 m de diámetro y 41 m de altura (como un edificio de 10 pisos).
+  \item \textbf{Capacidad:} Contiene 50\,000 toneladas de agua.
+  \item \textbf{Ubicación:} A 1\,000 m bajo tierra en las montañas de Kamioka, ciudad de Hida, prefectura de Gifu.
+ \end{itemize}}
+ 
+ \takeaway{7.55}{La ubicación profunda minimiza el ruido de fondo y permite observar neutrinos}
+  
+\end{frame}
+ 
+
+
+\begin{frame}[plain]
+ \topline{2.2. EL DETECTOR}{PMT}
+   {Información adaptada de la web oficial de Super-Kamiokande.} 
+
+
+ \pos{0.75}{1.98}{7.0}{\labeltext{Fotomultiplicadores (PMT)}}
+ 
+ \pos{0.75}{2.55}{7.0}{\fontsize{11}{14}\selectfont
+ \begin{itemize}\setlength{\itemsep}{8pt}
+  \item El tanque interior contiene \textbf{11\,129 fotosensores} orientados hacia el interior.
+  \item En la región exterior, contiene \textbf{1\,885 PMT orientados hacia afuera}. 
+ 
+ \end{itemize}}
+ 
+ \pos{0.75}{6.15}{7.0}{\smalltext{Diámetro del PMT interior: 50 cm (el más grande del mundo).}}
+ 
+ % --- Imagen y texto a la derecha ---
+ \pos{8.05}{1.95}{6.8}{\includegraphics[width=6.8cm]{figuras/pmt.png}}
+ 
+
+  
+\end{frame}
+
+
+%%%%%
+\begin{frame}[plain]
+ \topline{2. EXPERIMENTO}{Los neutrinos nacen en la atmósfera}
+   {Fukuda et al. (1998), pp.1562--1563. Se muestra una cadena positiva. También ocurren las cadenas conjugadas.}
+ \pos{0.75}{1.92}{8.0}{\labeltext{Cascada iniciada por un rayo cósmico}}
+ \pos{0.85}{2.55}{8.6}{
+ \begin{tikzpicture}[x=1cm,y=1cm,>=Latex,every node/.style={anchor=center,font=\normalsize}]
+  \node[align=center] (cr) at (3.7,0) {rayo cósmico + núcleo atmosférico};
+  \node (p) at (3.7,-1.05) {\(\pi^+\)};
+  \draw[->,thick,Muted] (cr)--(p);
+  \node (m) at (2.1,-2.15) {\(\mu^+\)};
+  \node[Teal] (n1) at (6.1,-2.15) {\(\nu_\mu\)};
+  \draw[->,thick] (p)--(m); \draw[->,thick,Teal] (p)--(n1);
+  \node (e) at (0.5,-3.55) {\(e^+\)};
+  \node[Orange] (ne) at (2.6,-3.55) {\(\nu_e\)};
+  \node[Teal] (n2) at (4.8,-3.55) {\(\bar\nu_\mu\)};
+  \draw[->,thick] (m)--(e); \draw[->,thick,Orange] (m)--(ne);
+  \draw[->,thick,Teal] (m)--(n2);
+ \end{tikzpicture}}
+ \pos{10.15}{2.38}{5.05}{\labeltext{Por cada cadena completa}}
+ \pos{10.15}{2.90}{5.05}{\fontsize{14}{17}\selectfont
+   \[\frac{\Phi_{\nu_\mu}+\Phi_{\bar\nu_\mu}}
+           {\Phi_{\nu_e}+\Phi_{\bar\nu_e}}\sim2\]}
+ \pos{10.15}{4.35}{5.05}{Dos neutrinos de tipo muónico por uno de tipo electrónico.}
+ \pos{10.15}{6.05}{5.05}{\smalltext{El flujo real depende de la energía, la dirección
+   y de si el muón alcanza a desintegrarse.}}
+ \takeaway{7.55}{La comparación entre sabores ayuda a reducir la incertidumbre del flujo}
+ \note{\textbf{Tiempo: 1:00. Persona 2.} Seguir una sola cadena y contar los neutrinos.
+ Distinguir \(\nu_\mu\) de \(\bar\nu_\mu\), aunque ambos cuentan en el flujo de
+ tipo muónico. El cociente aproximado de flujos no es el cociente de eventos que
+ mide el detector. Las secciones eficaces, los umbrales y la selección modifican
+ los conteos. Por eso se compara el cociente observado con una predicción MC.
+ \textbf{Fuente:} primer párrafo y continuación del artículo, pp.1562--1563.}
+\end{frame}
+
+\begin{frame}[plain]
+ \topline{2. EXPERIMENTO}{La Tierra permite comparar dos trayectos}
+   {Geometría esquemática, sin escala. Distancias extremas: Fukuda et al. (1998), p.1563.}
+ \pos{0.80}{1.92}{7.3}{
+ \begin{tikzpicture}[x=.91cm,y=.91cm,>=Latex,every node/.style={anchor=center}]
+  \path[use as bounding box] (-3.2,-2.9) rectangle (3.7,3.0);
+  \fill[Pale] (0,0) circle (1.9);
+  \draw[Teal!50,thick] (0,0) circle (1.9);
+  \draw[Muted,densely dashed] (0,0) circle (2.12);
+  \node[Navy] at (-0.85,0) {Tierra};
+  \draw[Orange,very thick,->] (0,-2.12)--(0,1.85);
+  \draw[Teal,very thick,->] (0,2.95)--(0,1.95);
+  \fill[Navy] (0,1.9) circle (.075);
+  \node[anchor=west,font=\small] at (.18,1.9) {Super-K};
+  \node[anchor=west,align=left,font=\small,Teal] at (.32,2.75)
+    {Desde arriba\\\(L\sim15\,\mathrm{km}\)};
+  \node[anchor=west,align=left,font=\small,Orange] at (.32,-.55)
+    {Desde abajo\\\(L\sim13\,000\,\mathrm{km}\)};
+  \node[font=\scriptsize,Muted] at (-1.3,-2.62) {Atmósfera};
+  \draw[Muted] (-1.3,-2.4)--(-1.15,-1.78);
+ \end{tikzpicture}}
+ \pos{8.05}{2.12}{7.05}{\labeltext{Convención del artículo}}
+ \pos{8.05}{2.67}{7.05}{\(\cos\Theta>0:\ \text{desde arriba}\)\\[8pt]
+   \(\cos\Theta<0:\ \text{desde abajo}\)}
+ \pos{8.05}{4.12}{7.05}{\labeltext{Distancia geométrica}}
+ \pos{8.05}{4.60}{7.05}{\smalltext{Producción a altura \(h\), detector en la superficie.}}
+ \pos{8.05}{5.08}{7.05}{\fontsize{10}{12}\selectfont
+   \[\begin{aligned}
+   L(\Theta)&=\sqrt{(R_\oplus+h)^2-R_\oplus^2\sin^2\Theta}\\[-1pt]
+             &\quad-R_\oplus\cos\Theta .
+   \end{aligned}\]}
+ \pos{8.05}{6.66}{7.05}{\smalltext{\(R_\oplus\simeq6371\,\mathrm{km}\).
+   La dirección del leptón aproxima la del neutrino con dispersión angular.}}
+ \takeaway{7.75}{A energía comparable, cambiar la dirección cambia la fase de oscilación}
+ \note{\textbf{Tiempo: 1:30. Persona 2.} La atmósfera rodea toda la Tierra.
+ Los neutrinos que nacen en el hemisferio opuesto pueden atravesarla y llegar
+ al detector. Explicar el signo del coseno antes de mostrar las figuras del artículo.
+ La fórmula geométrica ignora la profundidad del detector y usa una altura fija.
+ El análisis original utiliza distribuciones de alturas de producción y una
+ simulación de las correlaciones neutrino--leptón. No identificar exactamente
+ la dirección del leptón con la del neutrino, especialmente a baja energía.
+ \textbf{Fuentes:} artículo p.1563 y discusión del MC en p.1565.
+ La fórmula geométrica es una derivación propia para una esfera.}
+\end{frame}
+
+\begin{frame}[plain]
+ \topline{2. EXPERIMENTO}{Super-Kamiokande identifica el leptón}
+   {Artículo, p.1563. Foto No.1: \textcopyright\ Kamioka Observatory, ICRR, The University of Tokyo. Anillos: esquema propio.}
+ \pos{0.70}{1.95}{6.45}{\includegraphics[width=6.45cm]{figuras/cherenkov.png}}
+ \pos{0.78}{6.32}{6.25}{\labeltext{Cherenkov light}}
+ \pos{0.78}{6.78}{6.25}{\smalltext{1998: Descubrimiento de ooscilación de neutrinos atmosféricos\\
+   En 2001: Oscilación de neutrinos solares}}
+  
+ \pos{7.8}{1.98}{7.4}{\labeltext{Interacción de corriente cargada}}
+ \pos{7.8}{2.40}{7.4}{\[\nu_\ell+N\longrightarrow\ell^-+X\]}
+ \pos{7.8}{3.34}{7.4}{\smalltext{Los antineutrinos producen leptones positivos.}}
+ \pos{7.8}{3.83}{7.4}{\[\cos\theta_C=\frac{1}{n\beta},\qquad\beta>\frac{1}{n}\]}
+ \pos{7.8}{4.98}{7.4}{\smalltext{El leptón emite luz Cherenkov. Los PMT registran carga y tiempo.}}
+ \pos{7.8}{5.82}{7.4}{
+ \begin{tikzpicture}[x=1cm,y=1cm,every node/.style={anchor=center}]
+  \node[font=\small] at (1.5,0) {\(\mu\)-like};
+  \node[font=\small] at (5.05,0) {\(e\)-like};
+  \draw[Teal,line width=1.5pt] (1.5,-.78) circle (.46);
+  \foreach \r/\op in {.35/15,.40/25,.45/40,.50/55,.55/35,.60/20,.65/10}
+   {\draw[Orange,opacity=\op/100,line width=2.3pt] (5.05,-.78) circle (\r);}
+  \node[font=\scriptsize,align=center] at (1.5,-1.64) {Borde definido\\trayectoria del muón};
+  \node[font=\scriptsize,align=center] at (5.05,-1.64) {Borde difuso\\cascada electromagnética};
+ \end{tikzpicture}}
+ \note{\textbf{Tiempo: 2:00. Persona 2.} El detector no fotografía directamente
+ el neutrino. Observa la luz del leptón cargado producido. La geometría del anillo,
+ la carga total y los tiempos ayudan a reconstruir tipo, energía y dirección.
+ Los anillos dibujados son esquemáticos. La clasificación real usa verosimilitudes
+ y validaciones experimentales. \(e\)-like y \(\mu\)-like son categorías reconstruidas,
+ no etiquetas de sabor perfectas. Explicar la selección de un volumen interior para
+ evitar fondos cerca de las paredes. Los números de PMT corresponden al artículo
+ de 1998, no a versiones posteriores del detector.
+ \textbf{Fuentes:} artículo p.1563; web oficial, Detector y galería No.1.}
+\end{frame}
+
+\begin{frame}[plain]
+ \topline{2. EXPERIMENTO}{Del evento detectado al conteo esperado}
+   {Fukuda et al. (1998), pp.1563--1565, tabla I y ecuaciones (2)--(4).}
+ \pos{0.75}{1.98}{6.65}{\labeltext{Muestras de la exposición de 535 días}}
+ \pos{0.75}{2.55}{6.65}{\smalltext{Exposición: \(33.0\,\text{kt\,año}\).}}
+ \pos{0.75}{2.96}{6.85}{\fontsize{10}{12}\selectfont\renewcommand{\arraystretch}{0.9}
+   \begin{tabular}{@{}ll@{}}\toprule
+   \textbf{Categoría} & \textbf{Criterio}\\\midrule
+   FC & Luz contenida en el interior\\[2pt]
+   PC & Traza que alcanza el exterior\\[2pt]
+   sub-GeV & \(E_{\mathrm{vis}}<1.33\,\mathrm{GeV}\)\\[2pt]
+   multi-GeV & \(E_{\mathrm{vis}}>1.33\,\mathrm{GeV}\)\\\bottomrule
+   \end{tabular}}
+ \pos{0.75}{5.75}{6.85}{\fontsize{8.5}{10}\selectfont
+   \(E_{\mathrm{vis}}\): energía de un electrón que produciría la misma cantidad de luz.}
+ \pos{8.3}{1.98}{6.95}{\labeltext{Qué construye el Monte Carlo}}
+ \pos{8.3}{2.60}{6.95}{\fontsize{10}{12}\selectfont
+   \begin{enumerate}\setlength{\itemsep}{7pt}
+    \item Flujo, energía y dirección incidentes.
+    \item Interacción y partículas secundarias.
+    \item Luz, respuesta y selección del detector.
+   \end{enumerate}}
+ \pos{8.3}{5.15}{6.95}{\smalltext{Las oscilaciones modifican los pesos de los eventos simulados.}}
+ \pos{1.05}{6.63}{13.9}{\centering\fontsize{14}{18}\selectfont
+   \(N_i^{\mathrm{pred}}=\mathcal E\int dE\,d\Omega\,
+   \Phi_\mu(E,\Omega)\,\Pmm(E,L)\,\sigma_\mu(E)\,\mathcal R_i(E,\Omega)\)}
+ \pos{1.05}{7.42}{13.9}{\smalltext{Esquema del componente \(\nu_\mu\) CC.
+   \(\mathcal R_i\): eficiencia y reconstrucción en el bin \(i\).
+   La predicción completa suma antineutrinos, otros sabores y fondos.}}
+ \note{\textbf{Tiempo: 1:30. Persona 2.} FC significa fully contained y PC,
+ partially contained. La muestra de ajuste emplea FC de un anillo y los PC.
+ Los PC tienen alta pureza muónica. La energía visible es una magnitud reconstruida,
+ distinta de la energía incidente del neutrino. Explicar la integral como una
+ contabilidad de eventos esperados, no derivarla. \(\mathcal E\) representa exposición
+ y número de blancos con la convención de unidades apropiada.
+ Una simulación pedagógica que solo evalúa \(P_{\mu\mu}\) no reproduce esta cadena.
+ Transición: ahora podemos comparar datos con predicciones con y sin oscilaciones.
+ \textbf{Fuente:} artículo pp.1563--1565.}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+ 
+\subsection{Clasificación de los eventos experimentales}
+
+\begin{frame}[plain]
+
+\topline{3. DATOS E INFERENCIA}
+{Clasificación de los eventos experimentales}
+{}
+
+\begin{tikzpicture}[remember picture,overlay]
+
+\tikzset{
+    caja/.style={
+        draw=Teal,
+        fill=Pale,
+        rounded corners=3pt,
+        align=center,
+        inner sep=6pt,
+        font=\fontsize{11}{14}\selectfont
+    },
+    electron/.style={
+        caja,
+        draw=Orange,
+        fill=Orange!7
+    },
+    muon/.style={
+        caja,
+        draw=Navy!65,
+        fill=Navy!5
+    },
+    conexion/.style={
+        draw=Muted,
+        line width=0.8pt
+    }
+}
+
+% Origen del esquema
+\coordinate (O) at
+([xshift=8cm,yshift=-1.95cm]current page.north west);
+
+% Eventos detectados
+\node[caja,minimum width=4.6cm]
+(eventos) at (O)
+{\textbf{Eventos detectados}};
+
+% Clasificación por contención
+\node[caja,minimum width=6cm]
+(FC) at ([xshift=-3.3cm,yshift=-1.45cm]O)
+{\textbf{FC}\\
+Completamente contenidos\\
+\smalltext{Sin salida al detector externo}};
+
+\node[caja,minimum width=5cm]
+(PC) at ([xshift=4cm,yshift=-1.45cm]O)
+{\textbf{PC}\\
+Parcialmente contenidos\\
+\smalltext{Partícula saliente}};
+
+% Eventos de un solo anillo
+\node[caja,minimum width=4.8cm]
+(anillo) at ([xshift=-3.3cm,yshift=-2.90cm]O)
+{Eventos de un solo anillo};
+
+% Identificación de partículas
+\node[electron,minimum width=3.1cm]
+(electron) at ([xshift=-5.1cm,yshift=-4.15cm]O)
+{\textbf{e-like}\\
+Anillo difuso};
+
+\node[muon,minimum width=3.1cm]
+(muon) at ([xshift=-1.5cm,yshift=-4.15cm]O)
+{\textbf{$\mu$-like}\\
+Anillo definido};
+
+% Clasificación de eventos PC
+\node[muon,minimum width=5cm]
+(muonPC) at ([xshift=4cm,yshift=-4.15cm]O)
+{\textbf{$\mu$-like}\\
+\smalltext{Se estima que el 98\,\%}\\
+\smalltext{proviene de interacciones de $\nu_\mu$}};
+
+% Clasificación por energía visible
+\node[caja,minimum width=3.1cm]
+(subgev) at ([xshift=-5.1cm,yshift=-5.75cm]O)
+{\textbf{Sub-GeV}\\
+$E_{\mathrm{vis}}<1.33$ GeV};
+
+\node[caja,minimum width=3.1cm]
+(multigev) at ([xshift=-1.5cm,yshift=-5.75cm]O)
+{\textbf{Multi-GeV}\\
+$E_{\mathrm{vis}}>1.33$ GeV};
+
+\node[caja,minimum width=5cm]
+(multiPC) at ([xshift=4cm,yshift=-5.75cm]O)
+{Se incluyen en el\\
+análisis multi-GeV};
+
+% ==========================================
+% CONEXIONES
+% ==========================================
+
+% Primera ramificación: FC y PC
+\coordinate (rama1) at
+($(eventos.south)!0.5!(eventos.south |- FC.north)$);
+
+\draw[conexion]
+(eventos.south) -- (rama1);
+
+\draw[conexion]
+(FC.north) |- (rama1) -| (PC.north);
+
+% FC hacia eventos de un solo anillo
+\draw[conexion]
+(FC.south) -- (anillo.north);
+
+% Segunda ramificación: e-like y mu-like
+\coordinate (rama2) at
+($(anillo.south)!0.5!(anillo.south |- electron.north)$);
+
+\draw[conexion]
+(anillo.south) -- (rama2);
+
+\draw[conexion]
+(electron.north) |- (rama2) -| (muon.north);
+
+% Unión de las categorías e-like y mu-like
+\coordinate (centro) at
+($(electron.south)!0.5!(muon.south)$);
+
+\coordinate (union) at
+($(centro)+(0,-0.15cm)$);
+
+\draw[conexion]
+(electron.south) |- (union) -| (muon.south);
+
+% Tercera ramificación: sub-GeV y multi-GeV
+\coordinate (rama3) at
+($(union)!0.5!(union |- subgev.north)$);
+
+\draw[conexion]
+(union) -- (rama3);
+
+\draw[conexion]
+(subgev.north) |- (rama3) -| (multigev.north);
+
+% Conexiones verticales de eventos PC
+\draw[conexion]
+(PC.south) -- (muonPC.north);
+
+\draw[conexion]
+(muonPC.south) -- (multiPC.north);
+
+\end{tikzpicture}
+
+\end{frame}
+
+
+%%%%%%%%%%%%%%%%%%%
+
+ 
+\subsection{Datos experimentales vs. Monte Carlo}
+
+\begin{frame}[plain]
+
+\topline{3. DATOS E INFERENCIA}
+{Datos experimentales vs. Monte Carlo}
+{}
+
+% ==========================================
+% IZQUIERDA: TABLA ORIGINAL DEL ARTÍCULO
+% ==========================================
+
+\pos{0.65}{1.80}{7.0}{
+    \centering
+    \includegraphics[
+        width=7.0cm,
+        height=6.0cm,
+        keepaspectratio
+    ]{tabla1.png}
+}
+
+% ==========================================
+% DERECHA: EXPLICACIÓN Y CÁLCULO DE R
+% ==========================================
+
+\pos{8.0}{1.80}{7.35}{
+    \fontsize{10}{12}\selectfont
+    \setlength{\parskip}{1pt}
+    \setlength{\abovedisplayskip}{3pt}
+    \setlength{\belowdisplayskip}{3pt}
+    \setlength{\abovedisplayshortskip}{2pt}
+    \setlength{\belowdisplayshortskip}{2pt}
+
+    \labeltext{Simulación de Monte Carlo}
+
+    Predicción del número de eventos esperados
+    mediante simulaciones sin oscilaciones
+    de neutrinos.
+
+    \vspace{0.15cm}
+
+    \labeltext{Cuantificación del déficit: parámetro $R$}
+
+    \[
+    R=\frac{(\mu/e)_{\mathrm{Datos}}}
+    {(\mu/e)_{\mathrm{MC}}}
+    \]
+
+    $R=1$: coincide con la predicción.\\
+    $R<1$: déficit relativo muónico.
+
+    \vspace{0.15cm}
+
+    \labeltext{Ejemplo: Sub-GeV}
+
+    \[
+    R=\frac{1158/1231}{1573.6/1049.1}
+    =\frac{0.941}{1.500}
+    \approx 0.63
+    \]
+}
+
+% ==========================================
+% INTERPRETACIÓN DEBAJO DE LA TABLA
+% ==========================================
+
+\pos{0.65}{7.80}{7.0}{
+    \color{Teal}\bfseries
+    \fontsize{9}{11}\selectfont
+    Proporción $\mu/e$ observada:\\
+    37\,\% menor de lo esperado.
+}
+
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Posibles explicaciones del déficit (I)}
+
+\begin{frame}[plain]
+
+\topline{3. DATOS E INFERENCIA}
+{Posibles explicaciones del déficit (I)}{}
+
+\pos{0.65}{1.75}{14.7}{
+    \fontsize{9.5}{11}\selectfont
+    \renewcommand{\arraystretch}{1.15}
+    \setlength{\tabcolsep}{4pt}
+
+    \begin{tabular}{
+        p{3.0cm}
+        p{4.4cm}
+        p{6.3cm}
+    }
+
+    \toprule
+
+    \textcolor{Teal}{\textbf{Posible explicación}} &
+    \textcolor{Teal}{\textbf{¿Qué podría ocurrir?}} &
+    \textcolor{Teal}{\textbf{¿Por qué no explica el déficit?}} \\
+
+    \midrule
+
+    \textbf{Flujo de neutrinos} &
+    Se predice una proporción incorrecta de neutrinos
+    muónicos y electrónicos. &
+    Aunque el flujo absoluto varía aproximadamente
+    $\pm20\,\%$ entre modelos, la incertidumbre en la
+    proporción es inferior al
+    \textcolor{Teal}{\textbf{5\,\%}}. \\
+
+    \midrule
+
+    \textbf{Probabilidad de interacción} &
+    Los neutrinos muónicos podrían interactuar menos
+    de lo previsto. &
+    A altas energías, ambos sabores tienen
+    probabilidades de interacción similares. \\
+
+    \midrule
+
+    \textbf{Contaminación por neutrones} &
+    Los neutrones provenientes de las rocas podrían
+    generar eventos e-like adicionales. &
+    Hay \textcolor{Teal}{\textbf{4.7 m de agua}}
+    como protección y no se observa un exceso de
+    eventos e-like cerca de los límites del
+    volumen de análisis. \\
+
+    \bottomrule
+
+    \end{tabular}
+}
+
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Posibles explicaciones del déficit (II)}
+
+\begin{frame}[plain]
+
+\topline{3. DATOS E INFERENCIA}
+{Posibles explicaciones del déficit (II)}{}
+
+\pos{0.65}{1.75}{14.7}{
+    \fontsize{9.5}{11}\selectfont
+    \renewcommand{\arraystretch}{1.15}
+    \setlength{\tabcolsep}{4pt}
+
+    \begin{tabular}{
+        p{3.0cm}
+        p{4.4cm}
+        p{6.3cm}
+    }
+
+    \toprule
+
+    \textcolor{Teal}{\textbf{Posible explicación}} &
+    \textcolor{Teal}{\textbf{¿Qué podría ocurrir?}} &
+    \textcolor{Teal}{\textbf{¿Por qué no explica el déficit?}} \\
+
+    \midrule
+
+    \textbf{Identificación de partículas} &
+    Confundir eventos muónicos con electrónicos. &
+    La eficiencia de identificación se estima
+    en al menos un
+    \textcolor{Teal}{\textbf{98\,\%}},
+    respaldada por pruebas experimentales. \\
+
+    \midrule
+
+    \textbf{Procesamiento de datos} &
+    Errores al seleccionar o reconstruir los eventos. &
+    Dos grupos analizaron los datos de manera
+    independiente. \\
+
+    \midrule
+
+    \textbf{Decaimiento de nucleones} &
+    Generar eventos adicionales que alteren
+    la proporción. &
+    No explicaría la dependencia del déficit
+    con la dirección de llegada. \\
+
+    \midrule
+
+    \textbf{Fluctuaciones estadísticas} &
+    Obtener una proporción baja de eventos
+    muónicos por simple azar. &
+    Probabilidad inferior al
+    \textcolor{Teal}{\textbf{0.001\,\%}} en sub-GeV
+    y al \textcolor{Teal}{\textbf{1\,\%}} en multi-GeV. \\
+
+    \bottomrule
+
+    \end{tabular}
+}
+
+\end{frame}
+
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%5
+\subsection{Asimetría angular: parámetro A}
+
+\begin{frame}[plain]
+
+\topline{3. DATOS E INFERENCIA}
+{Asimetría angular: parámetro $A$}{}
+
+% Pregunta introductoria
+\pos{0.65}{1.65}{14.7}{
+    \color{Teal}\bfseries
+    ¿El déficit muónico depende de la dirección de llegada?
+}
+
+% Esquema de la Tierra
+\pos{0.65}{2.35}{6.0}{
+    \centering
+    \begin{tikzpicture}[scale=0.95,>=Stealth]
+
+        % Tierra y atmósfera
+        \fill[Pale] (0,0) circle (1.85);
+        \draw[Teal,thick] (0,0) circle (1.85);
+        \draw[Muted,dashed] (0,0) circle (2.0);
+
+        \node[Muted] at (-0.9,0) {Tierra};
+
+        % Detector
+        \fill[Navy] (-0.15,1.70) rectangle (0.15,2.0);
+
+        \node[anchor=west,font=\small]
+        at (0.3,1.85) {Detector};
+
+        % Eventos descendentes
+        \draw[Orange,very thick,->]
+        (0,3.0) -- (0,2.05);
+
+        \node[Orange,anchor=west]
+        at (0.2,2.6) {$D$};
+
+        % Eventos ascendentes
+        \draw[Teal,very thick,->]
+        (0,-2.35) -- (0,1.65);
+
+        \node[Teal,anchor=west]
+        at (0.15,-1.0) {$U$};
+
+        % Horizontal
+        \draw[Muted,dashed]
+        (-2.5,1.85) -- (-0.2,1.85);
+
+        \node[Muted,font=\scriptsize]
+        at (-1.6,2.1) {Horizontal};
+
+    \end{tikzpicture}
+}
+
+% Fórmula de asimetría
+\pos{6.9}{2.15}{8.4}{
+    \centering
+    \fontsize{12}{14}\selectfont
+
+    $\displaystyle\boxed{A=\frac{U-D}{U+D}}$
+}
+
+% Eventos ascendentes y descendentes
+\pos{6.9}{3.35}{8.4}{
+    \centering
+    \fontsize{9.5}{12}\selectfont
+    \setlength{\tabcolsep}{3.5pt}
+
+    \begin{tabular}{cc}
+
+        \textcolor{Teal}{
+            \textbf{$U$: eventos ascendentes}
+        }
+        &
+        \textcolor{Orange}{
+            \textbf{$D$: eventos descendentes}
+        }
+        \\[4pt]
+
+        $-1<\cos\Theta<-0.2$
+        &
+        $0.2<\cos\Theta<1$
+
+    \end{tabular}
+}
+
+% Interpretación de la asimetría
+\pos{6.9}{4.55}{8.4}{
+    \fontsize{10}{12}\selectfont
+    \setlength{\parskip}{0pt}
+
+    \labeltext{Interpretación de $A$}
+
+    \vspace{0.15cm}
+
+    $A=0$: igual número de eventos ($U=D$).\\
+    $A<0$: menos eventos ascendentes.\\
+    $A>0$: más eventos ascendentes.
+}
+
+% Predicción sin oscilaciones
+\pos{6.9}{6.35}{8.4}{
+    \fontsize{10}{12}\selectfont
+    \setlength{\parskip}{0pt}
+
+    \labeltext{Predicción sin oscilaciones}
+
+    \vspace{0.15cm}
+
+    {\centering
+    $A\approx 0 \qquad (E_\nu>1\,\mathrm{GeV})$
+    \par}
+
+    \vspace{0.15cm}
+
+    A estas energías, los efectos del campo magnético
+    terrestre sobre los rayos cósmicos son pequeños.
+}
+
+% Incertidumbre geomagnética
+\pos{0.65}{7.55}{6.0}{
+    \fontsize{8.5}{10}\selectfont
+    \setlength{\parskip}{0pt}
+    \color{Muted}
+
+    \textbf{Incertidumbre geomagnética en $A$}\\
+    Sub-GeV: $\approx\pm0.02$.\\
+    Multi-GeV: inferior a $0.01$.
+}
+
+\end{frame}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Asimetría experimental y simulada}
+
+\begin{frame}[plain]
+
+\topline{3. DATOS E INFERENCIA}
+{Asimetría experimental y simulada}{}
+
+% Figura original
+\pos{0.65}{1.75}{6.8}{
+    \centering
+    \includegraphics[
+        width=6.8cm,
+        height=6.4cm,
+        keepaspectratio
+    ]{figura1.png}
+}
+
+% Explicación de la gráfica
+\pos{7.7}{1.75}{7.6}{
+    \fontsize{9.5}{11}\selectfont
+    \setlength{\parskip}{0pt}
+
+    \labeltext{Ejes de la gráfica}\\
+    \textbf{X:} momento del leptón (escala logarítmica).\\
+    \textbf{Y:} asimetría $A$.
+
+    \vspace{0.25cm}
+
+    % Puntos negros
+    \begin{tikzpicture}[baseline=-0.5ex]
+        \draw[thick] (0.4,-0.2) -- (0.4,0.2);
+        \fill (0.4,0) circle (2pt);
+        \path (0,0) -- (0.8,0);
+    \end{tikzpicture}
+    \quad\labeltext{Puntos negros}\\
+    Datos experimentales. Las barras representan
+    la incertidumbre estadística.
+
+    \vspace{0.25cm}
+
+    % Rectángulos rayados
+    \begin{tikzpicture}[baseline=-0.5ex]
+        \begin{scope}
+            \clip (0,0) rectangle (0.8,0.3);
+            \foreach \x in {-0.5,-0.35,...,0.8}{
+                \draw[thin] (\x,0) -- ++(0.3,0.3);
+            }
+        \end{scope}
+        \draw (0,0) rectangle (0.8,0.3);
+    \end{tikzpicture}
+    \quad\labeltext{Rectángulos rayados}\\
+    Predicción Monte Carlo sin oscilaciones.\\
+    \textbf{Centro:} valor esperado de $A$.\\
+    \textbf{Ancho:} intervalo de momento.\\
+    \textbf{Altura:} incertidumbre estadística
+    y sistemática combinadas.
+
+    \vspace{0.25cm}
+
+    % Línea discontinua
+    \begin{tikzpicture}[baseline=-0.5ex]
+        \draw[thick,dashed] (0,0) -- (0.8,0);
+    \end{tikzpicture}
+    \quad\labeltext{Línea discontinua}\\
+    Predicción con oscilaciones
+    $\nu_\mu\leftrightarrow\nu_\tau$.\\
+    $\sin^2 2\theta=1$,\quad
+    $\Delta m^2=2.2\times10^{-3}\,\mathrm{eV}^2$.
+}
+
+% Eventos PC: nota debajo de la figura y la explicación
+\pos{0.65}{8.05}{14.7}{
+    \fontsize{9}{11}\selectfont
+
+    \labeltext{Eventos PC:}
+    sin momento individual asignado.}
+   
+
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Resultados de la asimetría angular}
+
+\begin{frame}[plain]
+
+\topline{3. DATOS E INFERENCIA}
+{Resultados de la asimetría angular}{}
+
+% Figura original
+\pos{0.65}{1.65}{6.5}{
+    \centering
+    \includegraphics[
+        width=6.5cm,
+        height=5.3cm,
+        keepaspectratio
+    ]{figura1.png}
+}
+
+% Comportamiento observado
+\pos{7.4}{1.65}{7.9}{
+    \fontsize{9.5}{11}\selectfont
+    \setlength{\parskip}{0pt}
+
+    \labeltext{Comportamiento observado}\\[3pt]
+
+    \textbf{e-like:} asimetría cercana a cero,
+    compatible con la predicción.\\[3pt]
+
+    \textbf{$\mu$-like a bajo momento:}
+    asimetría cercana a cero.\\[3pt]
+
+    \textbf{$\mu$-like a alto momento:}
+    asimetría negativa, en desacuerdo con
+    la predicción sin oscilaciones.
+
+    \vspace{0.2cm}
+
+    \labeltext{¿Por qué a bajo momento no se aprecia tanto?}\\[3pt]
+
+    La dirección del leptón detectado no coincide
+    exactamente con la del neutrino incidente.
+
+    \vspace{0.1cm}
+
+    % Esquemas angulares
+    {\centering
+    \setlength{\tabcolsep}{3pt}
+
+    \begin{tabular}{cc}
+
+    % Bajo momento
+    \begin{tikzpicture}[scale=0.75,>=Stealth]
+
+        \path[use as bounding box]
+        (-1.4,-0.15) rectangle (1.9,1.6);
+
+        \draw[Teal,very thick,->]
+        (-1.3,0) -- (0,0);
+
+        \draw[Teal,dashed]
+        (0,0) -- (1.7,0);
+
+        \draw[Orange,very thick,->]
+        (0,0) -- (55:1.6);
+
+        \draw[Muted] (0.65,0)
+        arc[start angle=0,end angle=55,radius=0.65];
+
+        \node[font=\scriptsize]
+        at (1.05,0.45) {$55^\circ$};
+
+        \node[Teal] at (-0.9,0.25) {$\nu$};
+        \node[Orange] at (1.15,1.35) {$\ell$};
+
+        \fill[Navy] (0,0) circle (1.5pt);
+
+    \end{tikzpicture}
+
+    &
+
+    % Alto momento
+    \begin{tikzpicture}[scale=0.75,>=Stealth]
+
+        \path[use as bounding box]
+        (-1.4,-0.15) rectangle (1.9,1.6);
+
+        \draw[Teal,very thick,->]
+        (-1.3,0) -- (0,0);
+
+        \draw[Teal,dashed]
+        (0,0) -- (1.7,0);
+
+        \draw[Orange,very thick,->]
+        (0,0) -- (20:1.7);
+
+        \draw[Muted] (0.9,0)
+        arc[start angle=0,end angle=20,radius=0.9];
+
+        \node[font=\scriptsize]
+        at (1.25,0.18) {$20^\circ$};
+
+        \node[Teal] at (-0.9,0.25) {$\nu$};
+        \node[Orange] at (1.65,0.85) {$\ell$};
+
+        \fill[Navy] (0,0) circle (1.5pt);
+
+    \end{tikzpicture}
+
+    \\
+
+    \textbf{400 MeV/c} &
+    \textbf{1.5 GeV/c} \\
+
+    {\scriptsize Mayor desviación} &
+    {\scriptsize Menor desviación}
+
+    \end{tabular}
+    \par}
+
+    \vspace{0.1cm}
+
+    {\centering
+    \scriptsize
+    \textcolor{Teal}{$\nu$: neutrino incidente}
+    \quad
+    \textcolor{Orange}{$\ell$: leptón producido}
+    \par}
+}
+
+% Resultado numérico
+\pos{0.65}{7.05}{6.5}{
+    \centering
+    \fontsize{9.5}{11}\selectfont
+    \setlength{\parskip}{0pt}
+
+    \labeltext{Muónicos multi-GeV (FC + PC)}\\[3pt]
+
+    $A=-0.296\pm0.048_{\mathrm{est.}}
+    \pm0.01_{\mathrm{sist.}}$\\[3pt]
+
+    \textcolor{Teal}{
+        \textbf{Más de $6\sigma$ respecto a cero}
+    }
+}
+
+\end{frame}
+%%%%%%%%%%%%%%%%%%
+
+\subsection{Organización de los datos experimentales}
+
+\begin{frame}[plain]
+
+\topline{3. DATOS E INFERENCIA}
+{Organización de los datos experimentales}{}
+
+\pos{0.65}{1.85}{14.7}{
+    \centering
+    \fontsize{11}{13}\selectfont
+    \setlength{\tabcolsep}{18pt}
+
+    \begin{tabular}{ccc}
+
+    {\color{Teal}\LARGE\bfseries 2} &
+    {\color{Teal}\LARGE\bfseries 7} &
+    {\color{Teal}\LARGE\bfseries 5} \\
+
+    \textbf{Tipos de eventos} &
+    \textbf{Intervalos de momento} &
+    \textbf{Intervalos de $\cos\Theta$}
+
+    \end{tabular}
+}
+
+% Cuadrículas
+\pos{0.65}{3.15}{14.7}{
+    \centering
+
+    \begin{tikzpicture}[>=Stealth]
+
+        % Eventos electrónicos
+        \foreach \x in {0,...,6}{
+            \foreach \y in {0,...,4}{
+                \draw[Teal,fill=Pale,rounded corners=1pt]
+                ({0.65*\x},{0.45*\y})
+                rectangle ++(0.56,0.36);
+            }
+        }
+
+        % Eventos muónicos
+        \foreach \x in {0,...,6}{
+            \foreach \y in {0,...,4}{
+                \draw[Orange,fill=Orange!12,
+                rounded corners=1pt]
+                ({6.2+0.65*\x},{0.45*\y})
+                rectangle ++(0.56,0.36);
+            }
+        }
+
+        % Ejes de las cuadrículas
+        \draw[Muted,<->] (0,2.45) -- (4.46,2.45)
+        node[midway,above,font=\small] {Momento};
+
+        \draw[Muted,<->] (-0.35,0) -- (-0.35,2.16)
+        node[midway,left,font=\small] {$\cos\Theta$};
+
+        \draw[Muted,<->] (6.2,2.45) -- (10.66,2.45)
+        node[midway,above,font=\small] {Momento};
+
+        \draw[Muted,<->] (5.85,0) -- (5.85,2.16)
+        node[midway,left,font=\small] {$\cos\Theta$};
+
+        % Etiquetas
+        \node[Teal,font=\bfseries]
+        at (2.23,-0.45) {e-like};
+
+        \node[Orange,font=\bfseries]
+        at (8.43,-0.45) {$\mu$-like + PC};
+
+        \node[Muted,font=\small]
+        at (2.23,-0.9) {35 bins};
+
+        \node[Muted,font=\small]
+        at (8.43,-0.9) {35 bins};
+
+    \end{tikzpicture}
+}
+
+% Número total de grupos
+\pos{0.65}{7.0}{14.7}{
+    \centering
+    \color{Teal}\bfseries
+    \fontsize{14}{16}\selectfont
+
+    $2\times7\times5=70$ grupos de eventos (bins)
+}
+
+\pos{0.65}{7.8}{14.7}{
+    \centering
+    \fontsize{10}{12}\selectfont
+
+    En cada grupo se compara el número de eventos
+    detectados con el predicho por Monte Carlo.
+}
+
+\end{frame}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ \subsection{Comparación estadística: método de chi cuadrado}
+
+\begin{frame}[plain]
+
+\topline{3. DATOS E INFERENCIA}
+{Comparación estadística: método de $\chi^2$}{}
+
+% Introducción
+\pos{0.65}{1.85}{14.7}{
+    \fontsize{11}{13}\selectfont
+
+    ¿Qué tan bien reproduce la simulación
+    los datos experimentales?
+}
+
+% Ecuación principal
+\pos{0.65}{2.65}{14.7}{
+    \centering
+    \fontsize{17}{20}\selectfont
+
+    $\displaystyle
+    \chi^2=
+    \underbrace{
+        \sum_{i=1}^{70}
+        \frac{(N_i^{\mathrm{DATA}}-
+        N_i^{\mathrm{MC}})^2}{\sigma_i^2}
+    }_{\text{Datos vs. predicción}}
+    +
+    \underbrace{
+        \sum_j\frac{\epsilon_j^2}{\sigma_j^2}
+    }_{\text{Control de ajustes}}
+    $
+}
+
+% Primer término
+\pos{0.65}{5.05}{7.0}{
+    \fontsize{11}{14}\selectfont
+
+    \labeltext{Primer término: discrepancia}
+
+    \vspace{0.2cm}
+
+    Mide la diferencia entre los eventos
+    detectados y los predichos en los 70 bins,
+    teniendo en cuenta la incertidumbre
+    estadística.
+}
+
+% Segundo término
+\pos{8.0}{5.05}{7.3}{
+    \fontsize{11}{14}\selectfont
+
+    \labeltext{Segundo término: Control de ajustes}
+
+    \vspace{0.2cm}
+
+     Evita que se fuerce la simulación a coincidir con los datos mediante cambios excesivos en sus parámetros.
+}
+
+% Objetivo
+\pos{0.65}{7.55}{14.7}{
+    \color{Teal}\bfseries
+    \fontsize{11}{13}\selectfont
+
+    Objetivo: minimizar $\chi^2$ para encontrar
+    los parámetros que mejor reproducen los datos.
+}
+
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Ajuste de Monte Carlo y resultados}
+
+\begin{frame}[plain]
+
+\topline{3. DATOS E INFERENCIA}
+{Ajuste de Monte Carlo y resultados}{}
+
+% COLUMNA IZQUIERDA
+
+\pos{0.65}{1.85}{7.2}{
+    \setlength{\parskip}{0pt}
+    \fontsize{10}{12}\selectfont
+
+    Se asigna un peso $w$ a cada evento simulado:
+
+    \vspace{0.2cm}
+
+    \resizebox{6.8cm}{!}{$
+    \begin{aligned}
+    w={}&(1+\alpha)
+    \left(\frac{E_\nu^i}{E_0}\right)^\delta
+    (1+\eta_{s,m}\cos\Theta)\\[3pt]
+    &\textcolor{Teal}{
+    \times f_{e,\mu}
+    \left(\sin^22\theta,\Delta m^2,
+    (1+\lambda)\frac{L}{E_\nu}\right)}\\[3pt]
+    &\times F_{\text{tipo de evento}}
+    \end{aligned}
+    $}
+
+    \vspace{0.3cm}
+
+    \labeltext{Nuevo número de eventos predichos}
+
+    \vspace{0.15cm}
+
+    \makebox[\linewidth][c]{$\displaystyle
+    N^{\mathrm{MC}}=
+    \frac{\mathcal L^{\mathrm{DATA}}}
+         {\mathcal L^{\mathrm{MC}}}
+    \sum_{\text{eventos MC}}w$}
+
+    \vspace{0.15cm}
+
+    {\fontsize{9}{11}\selectfont
+    $\mathcal L$: tiempo de observación.}
+}
+
+% COLUMNA DERECHA
+
+\pos{8.15}{1.85}{7.1}{
+    \setlength{\parskip}{0pt}
+    \fontsize{10}{12}\selectfont
+
+    Se prueban distintos parámetros de oscilación
+    y se minimiza $\chi^2$ en cada caso.
+
+    \vspace{0.15cm}
+
+    \resizebox{6.9cm}{!}{
+    \begin{tikzpicture}
+    \node[
+        draw=Teal,
+        fill=Pale,
+        rounded corners=4pt,
+        inner sep=6pt,
+        text width=6.3cm,
+        align=left
+    ]{
+        \setlength{\parskip}{0pt}
+        \labeltext{Resultados del ajuste}
+
+        \vspace{0.1cm}
+
+        \fontsize{10}{12}\selectfont
+        \renewcommand{\arraystretch}{1.15}
+        \setlength{\tabcolsep}{5pt}
+
+        \begin{tabular}{lc}
+        \toprule
+        \textbf{Modelo} & $\boldsymbol{\chi^2/\mathrm{DOF}}$\\
+        \midrule
+        Sin oscilaciones & $135/69$\\
+        $\nu_\mu\leftrightarrow\nu_e$ & $87.8/67$\\
+        \textcolor{Teal}{$\nu_\mu\leftrightarrow\nu_\tau$}
+        & \textcolor{Teal}{\textbf{65.2/67}}\\
+        \bottomrule
+        \end{tabular}
+
+        \vspace{0.15cm}
+
+        \textbf{Parámetros del mejor ajuste}
+
+        \vspace{0.1cm}
+
+        $\sin^22\theta=1.0$
+
+        $\Delta m^2=2.2\times10^{-3}\,\mathrm{eV}^2$
+
+        \vspace{0.1cm}
+
+        {\fontsize{8}{10}\selectfont
+        DOF: grados de libertad.}
+    };
+    \end{tikzpicture}
+    }
+}
+
+ 
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ \subsection{Distribución angular de los eventos}
+
+\begin{frame}[plain]
+
+\topline{3. DATOS E INFERENCIA}
+{Distribución angular de los eventos}{}
+
+% FIGURA ORIGINAL
+
+\pos{0.65}{1.85}{10.4}{
+    \includegraphics[
+        width=10.4cm,
+        height=5.5cm,
+        keepaspectratio
+    ]{fig3_cenital.pdf}
+}
+
+% INTERPRETACIÓN
+
+\pos{11.35}{1.85}{3.95}{
+    \setlength{\parskip}{0pt}
+    \fontsize{9.5}{11.5}\selectfont
+
+    \labeltext{Interpretación}
+
+    \vspace{0.15cm}
+
+    \textbf{Eje X:} $\cos\Theta$.\\
+    \textbf{Eje Y:} número de eventos.
+
+    \vspace{0.25cm}
+
+    \textbf{Puntos:} datos experimentales.
+
+    \vspace{0.2cm}
+
+    \textbf{Banda rayada:} MC sin oscilaciones.
+
+    \vspace{0.2cm}
+
+    \textbf{Línea gruesa:} MC con oscilaciones
+    $\nu_\mu\leftrightarrow\nu_\tau$
+    y los parámetros del mejor ajuste.
+}
+
+% RESULTADOS
+
+\pos{0.65}{7.35}{14.7}{
+    \fontsize{10}{12}\selectfont
+
+    \textcolor{Teal}{\textbf{e-like:}}
+    sin déficit angular significativo.\\[3pt]
+    \textcolor{Teal}{\textbf{$\mu$-like:}}
+    el modelo con oscilaciones reproduce mejor
+    el déficit observado.
+}
+
+\end{frame}
+
+
+ %%%%%%%%%%%%%%
+\subsection{Dependencia del déficit con L/E}
+
+\begin{frame}[plain]
+
+\topline{3. DATOS E INFERENCIA}
+{Dependencia del déficit con $L/E_\nu$}{}
+
+% FIGURA 4
+
+\pos{0.65}{1.85}{7.5}{
+    \makebox[\linewidth][c]{
+        \includegraphics[
+            width=7.5cm,
+            height=5.7cm,
+            keepaspectratio
+        ]{figura4.png}
+    }
+}
+
+% INTERPRETACIÓN FÍSICA
+
+\pos{8.45}{1.85}{6.85}{
+    \setlength{\parskip}{0pt}
+    \fontsize{10}{12}\selectfont
+
+    \labeltext{Valores pequeños de $L/E_\nu$}
+
+    \vspace{0.1cm}
+
+    Baja probabilidad de transformación:
+    apenas hay déficit muónico.
+
+    \vspace{0.3cm}
+
+    \labeltext{Valores grandes de $L/E_\nu$}
+
+    \vspace{0.1cm}
+
+    La probabilidad oscila repetidamente y
+    el seno al cuadrado se promedia a $1/2$.
+
+    \vspace{0.2cm}
+
+    \makebox[\linewidth][c]{
+    \resizebox{6.5cm}{!}{$\displaystyle
+    \langle P_{\mu\rightarrow\tau}\rangle=
+    \underbrace{\sin^2(2\theta)}_{1}
+    \underbrace{
+    \left\langle
+    \sin^2\left(1.27\frac{\Delta m^2L}{E_\nu}\right)
+    \right\rangle}_{1/2}
+    =\frac{1}{2}$}}
+
+    \vspace{0.2cm}
+
+    Con el mejor ajuste, aproximadamente
+    la mitad permanece como neutrinos muónicos.
+}
+
+% RESULTADO EXPERIMENTAL
+
+\pos{0.65}{7.8}{14.7}{
+    \fontsize{9.5}{11}\selectfont
+    \textcolor{Teal}{\textbf{Resultado:}}
+    La dependencia del déficit muónico con $L/E_\nu$
+    concuerda con el modelo de oscilaciones y depende de la distancia y energía.
+}
+
+
+
+\end{frame} 
+
+%%%%%%%%%%%%%%%%%%%
+%%%%% Simulación
+
+\input{simulacion.tex}
+
+\end{document}

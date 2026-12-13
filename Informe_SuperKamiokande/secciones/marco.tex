@@ -1,0 +1,82 @@
+% !TeX root = ../main.tex
+\section{Marco físico}\label{sec:mezcla}
+
+\subsection{Mezcla de sabores y supervivencia}
+
+La interacción débil de corriente cargada determina el sabor a través
+del leptón cargado que participa en el vértice. Durante la propagación,
+cada componente de masa acumula su propia fase. En la convención de
+rotación de Thomson, el modelo efectivo de dos sabores para el sector
+muón--tau se escribe como~\citep[secs.~13.3--13.4]{thomson2013}
+\begin{equation}
+ \begin{pmatrix}\ket{\nu_\mu}\\[2pt]\ket{\nu_\tau}\end{pmatrix}
+ =
+ \begin{pmatrix}\cos\theta & \sin\theta\\[-1pt]-\sin\theta & \cos\theta\end{pmatrix}
+ \begin{pmatrix}\ket{\nu_i}\\[2pt]\ket{\nu_j}\end{pmatrix}.
+ \label{eq:mezcla}
+\end{equation}
+Los índices \(i,j\) designan estados de masa y \(\theta\) es el ángulo de
+mezcla. Para un \(\nu_\mu\) creado a distancia \(L\), la amplitud de
+conservar el sabor muónico es
+\begin{equation}
+ \mathcal A_{\mu\mu}
+   =\cos^2\theta\,e^{-i\phi_i}+\sin^2\theta\,e^{-i\phi_j},
+ \qquad
+ \phi_j-\phi_i\simeq\frac{\dmsq L}{2E_\nu},
+ \qquad \dmsq=m_j^2-m_i^2 .
+ \label{eq:amplitud}
+\end{equation}
+La diferencia de fase se obtiene al expandir la relación relativista
+\(E_k^2=p_k^2+m_k^2\) para \(m_k^2\ll E_\nu^2\) y usar \(t\simeq L\)
+en unidades naturales. Véase también el capítulo~11 de
+Griffiths~\citep{griffiths2008}. Al elevar al cuadrado el módulo de la
+amplitud y convertir a las unidades experimentales se obtiene
+\begin{equation}
+ P_{\mu\mu}(L,E_\nu)
+ =1-\sin^2(2\theta)\,
+ \sin^2\!\left[1{,}27\,\frac{\dmsq}{\mathrm{eV}^{2}}\,
+                 \frac{L/\mathrm{km}}{E_\nu/\mathrm{GeV}}\right].
+ \label{eq:supervivencia}
+\end{equation}
+En el modelo de dos sabores, \(P_{\mu\tau}=1-P_{\mu\mu}\).
+La amplitud de mezcla fija la profundidad de los mínimos y
+\(\lvert\dmsq\rvert\) determina su posición en \(L/E_\nu\). Con
+\(\lvert\dmsq\rvert=2{,}2\times10^{-3}\,\mathrm{eV}^2\), la fase del
+primer mínimo es \(\pi/2\), que corresponde a
+\(L/E_\nu\simeq562\,\mathrm{km/GeV}\).
+
+\subsection{Distancia recorrida y ángulo cenital}
+
+Sea \(z_\nu=\cos\Theta_\nu\), con \(z_\nu=+1\) para una llegada vertical
+desde arriba y \(z_\nu=-1\) para una llegada vertical desde abajo. Si
+el detector se sitúa en la superficie de una Tierra esférica de radio
+\(R_\oplus\), la recta de vuelo intersecta la esfera de producción de
+radio \(R_\oplus+h\). La distancia desde ese punto al detector es
+\begin{equation}
+ L(z_\nu)=\sqrt{R_\oplus^2 z_\nu^2+2R_\oplus h+h^2}-R_\oplus z_\nu .
+ \label{eq:distancia}
+\end{equation}
+Para \(R_\oplus=6\,371\,\mathrm{km}\) y \(h=15\,\mathrm{km}\), se
+obtienen \(15\), \(437\) y \(12\,757\,\mathrm{km}\) para trayectorias
+vertical descendente, horizontal y vertical ascendente, respectivamente.
+El grupo adoptó esta altura fija. Para una llegada vertical descendente
+con \(E_\nu=1\,\mathrm{GeV}\), la fase es \(0{,}042\) y
+\(P_{\mu\mu}=0{,}998\) con mezcla máxima. El Monte Carlo de 1998
+usó distribuciones de alturas dependientes de la energía y de la
+dirección~\citep{fukuda1998,gaisser1998}.
+
+\begin{figure}[!htbp]
+ \centering
+ \begin{minipage}[c]{.33\linewidth}
+  \centering
+  \input{figuras/geometria}
+ \end{minipage}\hspace{.07\linewidth}
+ \begin{minipage}[c]{.45\linewidth}
+  \centering
+  \includegraphics[height=112pt]{distancia_recorrida.png}
+ \end{minipage}
+ \caption{A la izquierda, trayectorias hacia el detector con la altura
+ de producción exagerada. A la derecha, distancia de vuelo en función
+ de \(z_\nu\) calculada con \(h=15\,\mathrm{km}\).}
+ \label{fig:geometria}
+\end{figure}

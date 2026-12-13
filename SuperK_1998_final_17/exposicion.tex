@@ -1,0 +1,372 @@
+% Las notas del equipo están en notas.tex. La charla termina en la diapositiva 17.
+\section{Fundamentos}
+% 01
+\begin{frame}[plain,label=portada]
+ \begin{tikzpicture}[remember picture,overlay]
+ \fill[Navy] (current page.north west) rectangle (current page.south east);
+ \node[anchor=north east,inner sep=0] at (current page.north east)
+  {\includegraphics[height=9cm]{superk_pmts.jpg}};
+ \end{tikzpicture}
+ \pos{0.75}{0.68}{8.60}{\color{white!78!Navy}\fontsize{10}{12}\selectfont\Curso}
+ \pos{0.72}{1.55}{8.90}{\color{white}\bfseries\fontsize{28}{31}\selectfont
+   Oscilaciones de\\neutrinos\\atmosféricos}
+ \pos{0.75}{5.10}{8.75}{\color{cyan!42!white}\fontsize{14}{17}\selectfont
+   ¿Qué nos dice la dirección de llegada\\sobre el déficit de eventos muónicos?}
+ \pos{0.75}{6.62}{8.9}{\color{white!85!Navy}\fontsize{10}{13}\selectfont
+   Fukuda et al., Super-Kamiokande (1998)\\
+   \textit{Physical Review Letters} \textbf{81}, 1562--1567}
+ \pos{0.75}{7.75}{8.95}{\color{white}\fontsize{9.4}{11}\selectfont\Autores}
+ \pos{0.75}{8.42}{8.95}{\color{white!70!Navy}\fontsize{6.7}{8}\selectfont
+   \textcopyright\ Kamioka Observatory, ICRR, The University of Tokyo}
+ \nota{1}
+\end{frame}
+
+% 02
+\begin{frame}[plain,label=produccion]
+ \topline{\bloqueI}{Los neutrinos nacen en la atmósfera}
+  {Cadena de decaimiento de un pión positivo. Para el pión negativo se intercambian partículas y antipartículas.}
+ \tit{0.72}{1.98}{8.8}{Producción y decaimiento de un pión}
+ \pos{0.65}{2.75}{8.55}{\centering\resizebox{!}{4.17cm}{\cascada}}
+ \tit{9.68}{1.98}{5.6}{Por cada cadena completa}
+ \pos{9.60}{2.86}{5.73}{\centering\fontsize{16}{20}\selectfont
+    \(\displaystyle\frac{N_{\nu_\mu}+N_{\bar\nu_\mu}}{N_{\nu_e}+N_{\bar\nu_e}}=2\)}
+ \texto{9.68}{4.31}{5.66}{Contamos dos neutrinos de tipo muónico por cada uno de tipo electrónico.}
+ \pos{9.68}{6.05}{5.60}{\raggedright\color{Muted}\fontsize{10}{12.5}\selectfont
+   Algunos muones llegan al suelo antes de desintegrarse.}
+ \takeaway{7.55}{La proporción entre sabores depende de la energía y de la dirección.}
+ \nota{2}
+\end{frame}
+
+% 03
+\begin{frame}[plain,label=distancia]
+ \topline{\bloqueI}{La dirección indica cuánto viajó el neutrino}
+  {Fukuda et al. (1998), p. 1563. Esquema sin escala y distancias verticales aproximadas.}
+ \pos{0.48}{1.74}{7.5}{\centering\trayectos}
+ \tit{8.23}{2.12}{7.1}{Ángulo cenital \(\Theta\)}
+ \pos{8.23}{2.94}{7.10}{\fontsize{12}{15}\selectfont
+   \textcolor{Orange}{\(\cos\Theta>0\)}\quad Desde arriba\\[11pt]
+   \textcolor{Teal}{\(\cos\Theta<0\)}\quad Desde abajo}
+ \texto{8.23}{4.75}{6.90}{Un neutrino que llega desde abajo se produjo en la atmósfera del otro lado de la Tierra.}
+ \texto{8.23}{6.40}{6.90}{El trayecto vertical puede ser casi 900 veces más largo.}
+ \takeaway{7.67}{¿Cambia la probabilidad de detectar un \(\nu_\mu\) cuando aumenta la distancia?}
+ \nota{3}
+\end{frame}
+
+% 04
+\begin{frame}[plain,label=mezcla]
+ \topline{\bloqueI}{La fase depende de la masa y del recorrido}
+   {Thomson (2013), \textsection{}13.4. Aproximación de dos sabores en vacío para neutrinos ultrarrelativistas, con \(\hbar=c=1\).}
+ \tit{0.74}{1.96}{4.36}{En la producción}
+ \parrafoMC{0.74}{2.49}{4.55}{El ángulo \(\theta\) fija la mezcla de dos estados de masa.}
+ \pos{5.42}{2.24}{9.92}{\centering\fontsize{14.3}{17}\selectfont
+  \(\displaystyle\ket{\nu_\mu}=\cos\theta\,\ket{\nu_1}+\sin\theta\,\ket{\nu_2}\)}
+ \tit{0.74}{3.75}{4.55}{Tras recorrer \(L\)}
+ \parrafoMC{0.74}{4.29}{4.56}{Cada componente adquiere su propia fase.}
+ \pos{5.42}{4.00}{9.92}{\centering\fontsize{13.6}{16.6}\selectfont
+  \(\displaystyle\ket{\nu(L)}=\cos\theta\,\textcolor{Teal}{e^{-i\phi_1}}\ket{\nu_1}
+   +\sin\theta\,\textcolor{Orange}{e^{-i\phi_2}}\ket{\nu_2}\)}
+ \tit{0.74}{5.63}{4.55}{Fase relativa}
+ \parrafoMC{0.74}{6.20}{4.55}{\(\Delta m^2=m_2^2-m_1^2\)}
+ \pos{5.42}{5.62}{9.92}{\centering\fontsize{15}{18}\selectfont
+  \(\displaystyle\Delta\phi=\textcolor{Orange}{\phi_2}-\textcolor{Teal}{\phi_1}
+  \simeq\frac{\Delta m^2L}{2E_\nu}\)}
+ \takeaway{7.50}{La interferencia cambia la probabilidad de volver a detectar un \(\nu_\mu\).}
+ \nota{4}
+\end{frame}
+
+% 05
+\begin{frame}[plain,label=probabilidad]
+ \topline{\bloqueI}{La probabilidad de transición depende de \(L/E_\nu\)}
+  {Fukuda et al. (1998), ec. (1). Gráfica del grupo. El factor 1.27 corresponde a km, GeV y eV\(^2\).}
+ \pos{0.65}{1.68}{14.7}{\centering\fontsize{13.0}{16}\selectfont
+   \(\displaystyle P_{\mu\to\tau}
+    =\big|\langle\nu_\tau\vert\nu(L)\rangle\big|^2
+    =\sin^2(2\theta)\,\sin^2\!\left(\frac{\Delta\phi}{2}\right)\)}
+ \pos{0.65}{2.94}{14.7}{\centering\fontsize{11.6}{14}\selectfont
+   \(\displaystyle \frac{\Delta\phi}{2}\simeq1.27\,
+    \frac{\Delta m^2\,[\mathrm{eV}^2]\,L\,[\mathrm{km}]}{E_\nu\,[\mathrm{GeV}]}\)}
+ \pos{0.57}{4.04}{8.71}{\includegraphics[width=\linewidth]{transicion.pdf}}
+ \tit{9.98}{4.04}{5.35}{Transición}
+ \parrafoMC{9.98}{4.60}{5.36}{La mezcla fija la amplitud. En la curva verde, el primer máximo está en \(562\ \mathrm{km/GeV}\).}
+ \tit{9.98}{6.34}{5.32}{Supervivencia del \(\nu_\mu\)}
+ \pos{9.98}{7.05}{5.32}{\fontsize{13.3}{16}\selectfont
+  \(\displaystyle P_{\mu\mu}=1-P_{\mu\to\tau}\)}
+ \nota{5}
+\end{frame}
+
+\section{Super-Kamiokande}
+% 06
+\begin{frame}[plain,label=detector]
+ \topline{\bloqueII}{Super-Kamiokande observa luz en el agua}
+  {Fukuda et al. (1998), p. 1562. Fotografía de 1996, \textcopyright\ Kamioka Observatory, ICRR, The University of Tokyo.}
+ \pos{0.65}{1.90}{8.98}{\includegraphics[width=\linewidth]{superk_1996.jpg}}
+ \tit{10.05}{1.97}{5.33}{Bajo la montaña}
+ \parrafoMC{10.05}{2.50}{5.30}{A 1 km de profundidad, el tanque contiene 50\,000 toneladas de agua.}
+ \tit{10.05}{3.99}{5.33}{Masa fiducial}
+ \parrafoMC{10.05}{4.52}{5.30}{El análisis usa 22\,500 toneladas de la región interior, lejos de las paredes.}
+ \tit{10.05}{6.12}{5.33}{Más de 11\,000 sensores}
+ \parrafoMC{10.05}{6.65}{5.30}{Los fotomultiplicadores miden cuánta luz llega y cuándo.}
+ \nota{6}
+\end{frame}
+
+% 07
+\begin{frame}[plain,label=anillo]
+ \topline{\bloqueII}{La forma del anillo identifica al leptón}
+  {Esquemas del grupo a partir de la descripción de Super-Kamiokande. Fukuda et al. (1998), p. 1563.}
+ \pos{0.65}{2.04}{6.40}{\centering\resizebox{6.36cm}{!}{\conoCherenkov}}
+ \tit{7.52}{2.01}{7.82}{Radiación Cherenkov}
+ \texto{7.52}{2.69}{7.67}{El leptón emite luz cuando viaja más rápido que la luz en el agua, \(v>c/n\).}
+ \pos{7.46}{4.18}{7.89}{\centering\resizebox{7.48cm}{!}{\anillos}}
+ \takeaway{7.45}{El patrón de luz también permite estimar la dirección del leptón.}
+ \nota{7}
+\end{frame}
+
+% 08
+\begin{frame}[plain,label=muestras]
+ \topline{\bloqueII}{¿Qué eventos entran en cada muestra?}
+  {Fukuda et al. (1998), tabla I. La energía visible \(E_{\mathrm{vis}}\) se estima a partir de la luz registrada.}
+ \tit{0.71}{1.87}{7.1}{Eventos totalmente contenidos (FC)}
+ \tit{8.28}{1.87}{7.1}{Eventos parcialmente contenidos (PC)}
+ \pos{0.65}{2.49}{14.7}{\centering
+ \begin{tikzpicture}[x=1cm,y=1cm,>=Latex,every node/.style={anchor=center}]
+   \foreach \k in {0,7.6}{
+     \begin{scope}[xshift=\k cm]
+      \filldraw[draw=Muted!55,fill=Line!50,thick] (0,0) rectangle (5.8,2.00);
+      \filldraw[draw=Teal,fill=Pale,thick] (.34,.26) rectangle (5.46,1.74);
+      \draw[Muted,thick,dashed,->] (-.35,.26)--(1.76,.76);
+      \node[Muted] at (.89,.99) {\(\nu\)};
+      \fill[Navy] (1.76,.76) circle (.075);
+     \end{scope}}
+   \draw[Teal,line width=1.7pt,->] (1.76,.76)--(4.52,1.38);
+   \node[Teal] at (3.44,.66) {\(\ell\)};
+   \draw[Orange,line width=1.7pt,->] (9.36,.76)--(13.75,1.56);
+   \node[Orange] at (11.75,.73) {\(\mu\)};
+ \end{tikzpicture}}
+ \texto{0.72}{4.96}{6.86}{La traza queda en el interior. Los eventos de un anillo se clasifican como electrónicos o muónicos.}
+ \texto{8.29}{4.96}{6.88}{Una partícula llega al detector exterior. La mayoría de los PC son muónicos y se suman a la muestra \mbox{multi-GeV}.}
+ \pos{0.72}{7.14}{14.61}{\fontsize{11}{14}\selectfont
+   \textbf{Energía visible en FC}\qquad
+   \textcolor{Teal}{\textbf{Sub-GeV}}\ \(\,<1.33\) GeV \qquad
+   \textcolor{Teal}{\textbf{Multi-GeV}}\ \(\,>1.33\) GeV}
+ \nota{8}
+\end{frame}
+
+% 09
+\begin{frame}[plain,label=cociente]
+ \topline{\bloqueII}{El doble cociente revela un déficit muónico}
+  {Fukuda et al. (1998), tabla I. Exposición de 33.0 kt\,año en 535 días. Errores estadístico y sistemático, en ese orden.}
+ \pos{0.65}{1.84}{14.7}{\centering\fontsize{15}{17}\selectfont
+   \(\displaystyle R=\frac{(N_\mu/N_e)_{\text{datos}}}{(N_\mu/N_e)_{\text{MC sin oscilación}}}\)}
+ \pos{0.65}{3.44}{14.70}{\centering\fontsize{11.1}{14}\selectfont
+ \renewcommand{\arraystretch}{1.39}
+ \begin{tabular*}{14.35cm}{@{\extracolsep{\fill}}lrrr@{}}
+ \toprule
+ \textbf{Muestra} & \textbf{Datos} \(\mu/e\) & \textbf{MC} \(\mu/e\) & \textbf{Doble cociente} \(R\)\\
+ \midrule
+ Sub-GeV, FC & \(1158/1231\) & \(1573.6/1049.1\) & \(\mathbf{0.63}\pm0.03\pm0.05\)\\
+ Multi-GeV, FC + PC & \(531/290\) & \(667.3/236.0\) & \(\mathbf{0.65}\pm0.05\pm0.08\)\\
+ \bottomrule
+ \end{tabular*}}
+ \texto{0.75}{6.34}{14.40}{La proporción de eventos muónicos respecto a electrónicos fue entre un 35\,\% y un 37\,\% menor de lo esperado.}
+ \takeaway{7.59}{¿Se concentra el déficit en alguna dirección?}
+ \nota{9}
+\end{frame}
+
+% 10
+\begin{frame}[plain,label=asimetrias]
+ \topline{\bloqueII}{La asimetría compara dos direcciones}
+  {Fukuda et al. (1998), p. 1564. Se excluyen los eventos cercanos al horizonte, con \(|\cos\Theta|\leq 0.2\).}
+ \pos{0.61}{1.89}{6.0}{\centering\resizebox{!}{5.17cm}{\hemisferios}}
+ \pos{7.06}{1.98}{8.26}{\centering\fontsize{19}{23}\selectfont
+   \(\displaystyle A=\frac{\textcolor{Teal}{U}-\textcolor{Orange}{D}}{\textcolor{Teal}{U}+\textcolor{Orange}{D}}\)}
+ \pos{7.08}{3.86}{8.26}{\centering\fontsize{11.4}{14}\selectfont
+  \renewcommand{\arraystretch}{1.48}
+  \begin{tabular*}{8.05cm}{@{\extracolsep{\fill}}ll@{}}
+   \textcolor{Teal}{\textbf{\(U\) ascendentes}} & \(-1<\cos\Theta<-0.2\)\\
+   \textcolor{Orange}{\textbf{\(D\) descendentes}} & \(0.2<\cos\Theta<1\)
+  \end{tabular*}}
+ \texto{7.20}{5.77}{8.04}{Sin oscilaciones, para \(E_\nu>1\) GeV esperamos casi tantos eventos de un lado como del otro, \(A\simeq0\).}
+ \takeaway{7.53}{Si faltan eventos que vienen desde abajo, la asimetría es negativa.}
+ \nota{10}
+\end{frame}
+
+% 11
+\begin{frame}[plain,label=asimetriaexp]
+ \topline{\bloqueII}{El déficit se concentra en los eventos muónicos}
+  {Fukuda et al. (1998), figura 1 y texto. Errores estadístico y sistemático. La equivalencia 54/100 usa el valor central.}
+ \pos{0.63}{1.73}{6.49}{\centering\includegraphics[height=6.32cm]{figura1.png}}
+ \tit{7.65}{1.86}{7.65}{Eventos electrónicos multi-GeV}
+ \pos{7.65}{2.44}{7.62}{\fontsize{12.8}{15.3}\selectfont
+   \(A_e=-0.036\pm0.067\pm0.020\)}
+ \parrafoMC{7.65}{3.16}{7.63}{La asimetría es compatible con cero.}
+ \tit{7.65}{4.01}{7.65}{Eventos muónicos multi-GeV, FC + PC}
+ \pos{7.65}{4.64}{7.62}{\fontsize{12.8}{15.3}\selectfont
+   \(A_\mu=\textcolor{Teal}{\mathbf{-0.296}}\pm0.048\pm0.010\)}
+ \pos{7.65}{5.40}{7.60}{\fontsize{12.1}{15}\selectfont
+   \(\displaystyle \frac{U}{D}=\frac{1+A_\mu}{1-A_\mu}\simeq 0.54\)}
+ \pos{7.65}{6.87}{7.55}{\raggedright\fontsize{12.2}{15.2}\selectfont\bfseries
+   Por cada \textcolor{Orange}{100 eventos descendentes} hubo unos \textcolor{Teal}{54 ascendentes}.}
+ \nota{11}
+\end{frame}
+
+\section{Interpretación y simulación}
+% 12
+\begin{frame}[plain,label=cenit]
+ \topline{\bloqueIII}{El déficit varía con el ángulo de llegada}
+  {Fukuda et al. (1998), figura 3. Paneles muónicos multi-GeV ampliados. El eje vertical cuenta eventos.}
+ \pos{0.68}{1.91}{5.45}{\centering\color{Teal}\bfseries\fontsize{10.3}{12.3}\selectfont
+   Totalmente contenidos}
+ \pos{6.24}{1.91}{5.25}{\centering\color{Teal}\bfseries\fontsize{10.3}{12.3}\selectfont
+   Parcialmente contenidos}
+ % Los cuatro ejes y todos los puntos de ambos paneles se conservan.
+ \pos{0.58}{2.62}{10.78}{\includegraphics[trim=227bp 0bp 0bp 116bp,clip,width=\linewidth]{fig3_cenital.pdf}}
+ \pos{11.54}{1.91}{3.90}{\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={anchor=west,font=\small,inner sep=0pt}]
+   \draw[thin,Navy] (.24,.16)--(.24,-.16);
+   \fill[Navy] (.24,0) circle (.067);
+   \node at (.73,0) {Datos};
+   \draw[thin,Navy] (.01,-.75) rectangle (.50,-.48);
+   \foreach \x in {.05,.18,.31}{\draw[Navy,thin] (\x,-.75)--(\x+.14,-.48);}
+   \node at (.73,-.615) {Sin oscilación};
+   \draw[Navy,line width=1.45pt] (.01,-1.26)--(.50,-1.26);
+   \node at (.73,-1.26) {Ajuste \(\nu_\mu\!\leftrightarrow\!\nu_\tau\)};
+ \end{tikzpicture}}
+ \tit{11.58}{4.19}{3.80}{Desde abajo}
+ \parrafoMC{11.58}{4.76}{3.78}{A la izquierda de cada panel, los datos quedan por debajo de la banda rayada y más cerca del ajuste muón--tau.}
+ \nota{12}
+\end{frame}
+
+% 13
+\begin{frame}[plain,label=ajuste]
+ \topline{\bloqueIII}{El ajuste favoreció el canal muón--tau}
+  {Fukuda et al. (1998), ec. (2) y tabla II. Mínimos físicos. El ajuste muón--electrón incluye efectos de materia.}
+ \pos{0.64}{1.78}{8.20}{\centering\fontsize{12.5}{15}\selectfont
+  \(\displaystyle\chi^2=
+   \sum_{i=1}^{70}\frac{(N_i^{\rm datos}-N_i^{\rm MC})^2}{\sigma_i^2}
+       +\textcolor{Teal}{\chi^2_{\rm sist}}\)}
+ \parrafoMC{9.15}{1.87}{6.12}{El primer término compara 70 grupos de eventos. El segundo penaliza ajustes sistemáticos excesivos.}
+ \pos{0.65}{3.56}{8.16}{\centering\fontsize{11}{13.2}\selectfont
+  \renewcommand{\arraystretch}{1.24}
+  \begin{tabular*}{7.96cm}{@{\extracolsep{\fill}}lr@{}}
+   \toprule
+   \textbf{Hipótesis} & \(\boldsymbol{\chi^2}\)/grados de libertad\\
+   \midrule
+   Sin oscilación & \(135/69\)\\
+   \(\canale\) & \(87.8/67\)\\
+   \textcolor{Teal}{\(\boldsymbol{\canalt}\)} & \textcolor{Teal}{\(\mathbf{65.2/67}\)}\\
+   \bottomrule
+  \end{tabular*}}
+ \tit{9.15}{3.63}{6.15}{La pista de los electrones}
+ \parrafoMC{9.15}{4.26}{6.14}{El mejor ajuste muón--electrón predecía \(A_e=+0.205\).}
+ \parrafoMC{9.15}{5.53}{6.16}{La medición, \(A_e=-0.036\), se alejaba de esa predicción en \(3.4\) desviaciones estándar.}
+ \pos{0.73}{7.32}{14.57}{\fontsize{11.5}{14}\selectfont
+   \textcolor{Teal}{\textbf{Mejor ajuste muón--tau}}\qquad
+   \(\sin^2(2\theta)=1\)\qquad\(\dm=2.2\times10^{-3}\ \mathrm{eV}^2\)}
+ \nota{13}
+\end{frame}
+
+% 14
+\begin{frame}[plain,label=metodo]
+ \topline{\bloqueMC}{¿Qué revela la dirección si igualamos \(R\)?}
+  {Modelo de dos sabores en vacío. Flujo HKKM2014 para Kamioka y secciones RFG-LS de Zhou y Beacom (2024).}
+ \texto{0.73}{1.89}{14.56}{Comparamos los canales \(\canalt\) y \(\canale\) con una referencia sin oscilaciones.}
+ \pos{0.66}{2.82}{14.68}{\centering\fontsize{13.6}{16.2}\selectfont
+  \(\displaystyle W_\beta\ \propto\ \sum_{\alpha}\int
+     \underbrace{\Phi_\alpha(E,\Omega)}_{\text{flujo inicial}}\,
+     \underbrace{P_{\alpha\to\beta}(L/E)}_{\text{probabilidad}}\,
+     \underbrace{\sigma_\beta(E)}_{\text{interacción en agua}}
+     \,dE\,d\Omega\)}
+ \tit{0.74}{4.84}{6.96}{Un millón de sorteos}
+ \parrafoMC{0.74}{5.45}{6.84}{Muestreamos neutrinos y antineutrinos de 0.1 a 10 GeV en Kamioka. Fijamos la altura de producción en 15 km.}
+ \tit{8.26}{4.84}{7.03}{Tasas simuladas por sabor}
+ \pos{8.26}{5.46}{6.95}{\fontsize{12.2}{15}\selectfont
+   \(\displaystyle R_{\rm sim}=\frac{(W_\mu/W_e)_{\text{con oscilación}}}{(W_\mu/W_e)_{\text{sin oscilación}}}\)}
+ \takeaway{7.47}{Comparamos la dirección del neutrino con la del leptón que produce.}
+ \nota{14}
+\end{frame}
+
+% 15
+\begin{frame}[plain,label=igual]
+ \topline{\bloqueMC}{Dos canales pueden dar el mismo \(R_{\rm sim}\)}
+  {Integración directa del grupo con la dirección del neutrino y \(\dm=2.2\times10^{-3}\,\mathrm{eV}^2\). Valores redondeados.}
+ \texto{0.70}{1.88}{14.62}{Ajustamos la mezcla del canal muón--electrón hasta igualar \(R_{\rm sim}\) por integración directa.}
+ % El largo de cada barra usa una escala común de 10 cm por unidad de asimetría.
+ \pos{0.68}{2.96}{14.64}{\centering
+  \begin{tikzpicture}[x=1cm,y=1cm,every node/.style={anchor=center,inner sep=0pt,font=\normalsize}]
+   \path[use as bounding box] (0,.26) rectangle (14.56,-2.25);
+   \node[anchor=west,font=\small\bfseries] at (.03,0) {Canal y mezcla};
+   \node[font=\small\bfseries] at (4.33,0) {Mismo \(R_{\rm sim}\)};
+   \node[font=\small\bfseries] at (7.63,0) {Asimetría \(A_\mu\)};
+   \node[font=\small\bfseries] at (12.25,0) {Asimetría \(A_e\)};
+   \draw[Line,thick] (0,-.34)--(14.52,-.34);
+   \draw[Muted] (9.97,-.45)--(9.97,-2.13);
+   \node[anchor=west] at (.03,-.84) {\(\canalt\)};
+   \node[anchor=west] at (.03,-1.14) {\scriptsize\color{Muted}\(\sin^2(2\theta)=1\)};
+   \node[anchor=west] at (.03,-1.70) {\(\canale\)};
+   \node[anchor=west] at (.03,-2.00) {\scriptsize\color{Muted}\(\sin^2(2\theta)=0.7597\)};
+   \node[font=\bfseries] at (4.33,-.90) {0.7004};
+   \node[font=\bfseries] at (4.33,-1.76) {0.7004};
+   \foreach \y/\muval/\evalel in {-.90/0.2895/0.0620,-1.76/0.0730/0.2337}{
+     \fill[Teal] (9.97,\y+.158) rectangle ({9.97-10*\muval},\y-.158);
+     \fill[Orange] (9.97,\y+.158) rectangle ({9.97+10*\evalel},\y-.158);
+     \node[anchor=east,font=\small] at ({9.82-10*\muval},\y) {\(-\muval\)};
+     \node[anchor=west,font=\small] at ({10.12+10*\evalel},\y) {\(+\evalel\)};
+   }
+  \end{tikzpicture}}
+ \texto{0.74}{5.87}{14.46}{En el canal tau, la tasa muónica cae un 30\,\%. En el electrónico, cae un 12\,\% y la tasa electrónica aumenta un 26\,\%.}
+ \takeaway{7.51}{Contraste electrónico\qquad \(\Delta A_e=0.2337-0.0620=0.1717\)}
+ \nota{15}
+\end{frame}
+
+% 16
+\begin{frame}[plain,label=dispersion]
+ \topline{\bloqueMC}{En el modelo, el contraste cae un 40\,\%}
+  {Modelo angular del grupo basado en Fukuda et al. (1998), fig. 1. Las barras de error indican un error estándar MC.}
+ \pos{0.73}{1.83}{14.59}{\fontsize{12.1}{15}\selectfont
+  Diferencia de asimetría electrónica\qquad
+  \(\displaystyle \Delta A_e=A_e(\nu_\mu\!\leftrightarrow\!\nu_e)-A_e(\nu_\mu\!\leftrightarrow\!\nu_\tau)\)}
+ % Un mismo origen y una misma escala en los tres renglones. Los dos errores son del Monte Carlo.
+ \pos{0.68}{2.83}{14.64}{\centering
+  \begin{tikzpicture}[x=1cm,y=1cm,every node/.style={anchor=center,inner sep=0pt,font=\normalsize}]
+   \path[use as bounding box] (0,.26) rectangle (14.56,-3.30);
+   \node[anchor=west,font=\small\bfseries] at (.04,0) {Método};
+   \node[anchor=west,font=\small\bfseries] at (3.92,0) {Dirección};
+   \node[font=\small\bfseries] at (8.96,0) {Contraste entre canales};
+   \node[anchor=east,font=\small\bfseries] at (14.42,0) {\(\boldsymbol{\Delta A_e}\)};
+   \draw[Line,thick] (0,-.35)--(14.53,-.35);
+   \draw[Muted] (6.51,-.53)--(6.51,-3.04);
+   \foreach \y/\mtd/\eje/\val/\colorfila in {
+     -.89/Cuadratura/Neutrino/0.1717/Muted,
+     -1.81/Monte Carlo/Neutrino/0.1752/Teal,
+     -2.73/Monte Carlo/Leptón/0.1047/Orange}{
+     \node[anchor=west] at (.04,\y) {\mtd};
+     \node[anchor=west] at (3.92,\y) {\eje};
+     \fill[\colorfila] (6.51,\y+.178) rectangle ({6.51+25*\val},\y-.178);
+   }
+   \foreach \y/\val/\err in {-1.81/0.1752/0.0027,-2.73/0.1047/0.0028}{
+    \draw[Navy,line width=.85pt] ({6.51+25*(\val-\err)},\y)--({6.51+25*(\val+\err)},\y);
+    \foreach \sign in {-1,1}{
+     \draw[Navy,line width=.85pt] ({6.51+25*(\val+\sign*\err)},\y-.09)--({6.51+25*(\val+\sign*\err)},\y+.09);}
+   }
+   \node[anchor=east] at (14.42,-.89) {\(0.1717\)};
+   \node[anchor=east] at (14.42,-1.81) {\(\textcolor{Teal}{\mathbf{0.1752}}\pm0.0027\)};
+   \node[anchor=east] at (14.42,-2.73) {\(\textcolor{Orange}{\mathbf{0.1047}}\pm0.0028\)};
+  \end{tikzpicture}}
+ \parrafoMC{0.74}{6.56}{14.54}{Con la dirección del neutrino, ambos métodos difieren en 1.3 errores estándar MC.}
+ \takeaway{7.48}{Al simular la dirección del leptón, \(\Delta A_e\) baja de \(0.1752\) a \(0.1047\).}
+ \nota{16}
+\end{frame}
+
+% 17
+\begin{frame}[plain,label=cierre]
+ \topline{CONCLUSIONES}{La dirección vincula el déficit con el recorrido}
+  {Fukuda et al. (1998), \textit{Physical Review Letters} \textbf{81}, 1562--1567. Cálculo de dos sabores del grupo.}
+ \tit{0.73}{1.97}{3.45}{Evidencia}
+ \texto{4.20}{1.94}{11.07}{El déficit muónico fue mayor en los trayectos largos. El ajuste favoreció el canal muón--tau frente al muón--electrón.}
+ \tit{0.73}{3.49}{3.45}{Alcance en 1998}
+ \texto{4.20}{3.46}{11.07}{Los datos también admitían un canal estéril. La desaparición de \(\nu_\mu\) no probaba por sí sola la aparición de \(\nu_\tau\).}
+ \tit{0.73}{5.09}{3.45}{Implicación}
+ \texto{4.20}{5.06}{11.07}{Las oscilaciones requieren masas distintas. Esto exige ampliar el Modelo Estándar mínimo, que supone neutrinos sin masa.}
+ \tit{0.73}{6.72}{3.45}{Nuestro aporte}
+ \texto{4.20}{6.69}{11.07}{A igual \(R_{\rm sim}\), la dirección del leptón conserva parte del contraste entre canales en nuestro modelo simplificado.}
+ \nota{17}
+\end{frame}

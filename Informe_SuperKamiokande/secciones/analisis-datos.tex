@@ -1,0 +1,257 @@
+% !TeX root = ../main.tex
+\Needspace{12\baselineskip}
+\section{Análisis de los datos de 1998}\label{sec:datos}
+
+\subsection{El déficit relativo de eventos muónicos}
+
+Super-Kamiokande redujo la sensibilidad a la intensidad total del flujo
+mediante el doble cociente
+\begin{equation}
+ R=\frac{(N_\mu/N_e)_{\mathrm{datos}}}{(N_\mu/N_e)_{\MCzero}},
+ \label{eq:doble}
+\end{equation}
+donde \(N_\mu\) y \(N_e\) son los conteos de cada firma y \(\MCzero\)
+denota el Monte Carlo sin oscilaciones, referido a la exposición de los
+datos. Un cambio común de normalización se cancela en \(R\).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Conteos usados en \(R\). La última columna contiene
+  predicciones sin oscilaciones. Datos de la tabla~I de
+  Fukuda y colaboradores~\citep{fukuda1998}.}
+  \label{tab:conteos}
+  \small
+  \begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+    \toprule
+    Muestra & Firma seleccionada & Datos & \(\MCzero\)\\
+    \midrule
+    Sub-GeV, FC   & Un anillo de tipo \(e\)   & \(1\,231\) & \(1\,049{,}1\) \\
+                  & Un anillo de tipo \(\mu\) & \(1\,158\) & \(1\,573{,}6\) \\
+    \addlinespace[2pt]
+    Multi-GeV, FC & Un anillo de tipo \(e\)   & \(290\) & \(236{,}0\) \\
+                  & Un anillo de tipo \(\mu\) & \(230\) & \(295{,}7\) \\
+    PC            & Traza saliente, tipo \(\mu\) & \(301\) & \(371{,}6\) \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+Los conteos dan \((1\,158/1\,231)/(1\,573{,}6/1\,049{,}1)=0{,}627\)
+en sub-GeV. En multi-GeV, al sumar los PC a ambos conteos muónicos, se
+obtiene \(\bigl[(230+301)/290\bigr]/\bigl[(295{,}7+371{,}6)/236{,}0\bigr]
+=0{,}648\). Los valores publicados, con incertidumbres estadística y
+sistemática en ese orden, son~\citep{fukuda1998}
+\begin{align}
+ R_{\text{sub-GeV}} &= 0{,}63\pm0{,}03\pm0{,}05, \nonumber\\
+ R_{\text{multi-GeV, FC+PC}} &= 0{,}65\pm0{,}05\pm0{,}08 .
+ \label{eq:Rresultados}
+\end{align}
+
+La proporción de sabores del flujo estaba mejor determinada que su
+normalización absoluta. Esta última variaba del orden del \(20\,\%\)
+entre modelos. La incertidumbre del cociente de flujos permanecía
+por debajo del \(5\,\%\) entre \(0{,}1\) y \(10\,\mathrm{GeV}\).
+A energías muy superiores a la masa del muón, la universalidad
+leptónica también limita las diferencias de sección eficaz entre
+\(\nu_e\) y \(\nu_\mu\). Para evaluar una posible contaminación
+electrónica por neutrones de la roca, la colaboración examinó los
+vértices próximos al límite fiducial, rodeado por \(4{,}7\,\mathrm{m}\)
+de agua, y observó tasas compatibles con el interior.
+
+La identificación de anillos tenía una eficiencia estimada de al menos
+\(98\,\%\) y se contrastó con muestras de control. Dos grupos procesaron
+los datos de forma independiente. La colaboración estimó que una
+fluctuación estadística que produjera un cociente tan bajo tenía
+probabilidad inferior a \(0{,}001\,\%\) en sub-GeV y a \(1\,\%\) en
+multi-GeV. Una contribución adicional, como la que se había propuesto
+por decaimiento de nucleones, tendría además que explicar el patrón
+direccional~\citep{fukuda1998}.
+
+\subsection{Asimetría cenital}\label{sec:angular}
+
+Un \(R<1\) admite un déficit muónico, un exceso electrónico o una
+combinación de ambos. Para investigar la dirección de llegada en cada
+categoría, la colaboración comparó los conteos ascendentes \(U\) y
+descendentes \(D\) mediante
+\begin{equation}
+ A=\frac{U-D}{U+D},\qquad
+ U:\ {-1}<\cos\Theta<-0{,}2,\qquad
+ D:\ 0{,}2<\cos\Theta<1 .
+ \label{eq:asimet}
+\end{equation}
+El ángulo \(\Theta\) corresponde a la dirección del leptón
+reconstruido y el intervalo central se excluye. Por encima de
+aproximadamente \(1\,\mathrm{GeV}\) la expectativa sin oscilaciones es
+cercana a \(A=0\). Para los eventos muónicos multi-GeV (FC+PC) se
+midió~\citep{fukuda1998}
+\begin{equation}
+ A_\mu=-0{,}296\pm0{,}048\ \text{(estad.)}\pm0{,}010\ \text{(sist.)},
+ \label{eq:Aresultado}
+\end{equation}
+más de seis desviaciones estándar por debajo de cero. El valor central
+equivale a \(U/D=(1+A_\mu)/(1-A_\mu)\simeq0{,}54\). Para la muestra
+electrónica multi-GeV se obtuvo \(A_e=-0{,}036\pm0{,}067\pm0{,}020\),
+compatible con simetría.
+
+\begin{figure}[!htbp]
+ \centering
+ \begin{minipage}[c]{.42\linewidth}
+  \centering
+  \includegraphics[width=\linewidth]{asimetria-exp.png}
+ \end{minipage}\hfill
+ \begin{minipage}[c]{.54\linewidth}
+  \caption{Asimetría en función del momento del leptón, figura~1 de
+  Fukuda y colaboradores~\citep{fukuda1998}. Los puntos son los datos,
+  las bandas rayadas representan la expectativa sin oscilaciones y la
+  línea discontinua corresponde a \(\nu_\mu\leftrightarrow\nu_\tau\).
+  Los PC se muestran aparte porque carecen de un momento individual
+  asignado.}
+  \label{fig:asimetria-exp}
+
+  \small
+  La asimetría muónica se hace marcada al subir el momento. El
+  ángulo medio entre el neutrino y el leptón disminuye de
+  \(55^\circ\) a \(0{,}4\,\mathrm{GeV}/c\) a \(20^\circ\) a
+  \(1{,}5\,\mathrm{GeV}/c\). La dispersión angular a bajo momento
+  suaviza el efecto.
+ \end{minipage}
+\end{figure}
+
+Dos controles acotan los posibles efectos del detector y de la fuente
+en la figura~\ref{fig:asimetria-exp}. La diferencia entre sentidos en
+la calibración con electrones de decaimiento de muones fue de hasta
+\(0{,}6\,\%\). La incertidumbre geomagnética estimada para \(A\)
+multi-GeV fue inferior a \(0{,}01\)~\citep{fukuda1998}.
+
+\begin{figure}[!htbp]
+ \centering
+ \includegraphics[width=.95\linewidth]{distribuciones-cenitales.png}
+ \caption{Distribuciones cenitales, figura~3 de Fukuda y
+ colaboradores~\citep{fukuda1998}. Los puntos son los datos, las bandas
+ rayadas corresponden a \(\MCzero\) y la línea gruesa es el mejor ajuste
+ con oscilaciones. En cada panel, los sucesos ascendentes ocupan el
+ lado izquierdo.}
+ \label{fig:cenit}
+\end{figure}
+
+La figura~\ref{fig:cenit} muestra dónde faltan los sucesos. En los dos
+paneles muónicos multi-GeV, los conteos ascendentes quedan por debajo
+de la banda sin oscilaciones. La fila electrónica carece de una
+asimetría comparable. La persistencia de ese patrón en FC y PC
+permite evaluar el déficit con dos firmas de contención diferentes.
+
+\FloatBarrier
+\subsection{Ajuste del Monte Carlo histórico}\label{sec:ajuste}
+
+El ajuste distribuyó los conteos en \(70=2\times7\times5\) celdas.
+Se combinaron dos categorías (tipo \(e\) y tipo \(\mu\)), siete grupos
+de momento por categoría y cinco intervalos equiespaciados de
+\(\cos\Theta\). Los PC se integraron como un grupo de la categoría
+muónica. Para cada elección de
+\(\sin^2(2\theta)\) y \(\dmsq\), la colaboración minimizó
+\begin{equation}
+ \chi^2=
+ \sum_{k=1}^{70}
+ \frac{\bigl[N_k^{\mathrm{datos}}-N_k^{\mathrm{MC}}\bigr]^2}{\sigma_k^2}
+ +\sum_a\frac{\epsilon_a^2}{s_a^2}.
+ \label{eq:chi}
+\end{equation}
+La primera suma compara cada conteo con la predicción.
+\(\sigma_k^2\) incorpora las fluctuaciones estadísticas de los datos y
+del MC ponderado. En la segunda suma, \(s_a\) es la incertidumbre
+asignada a la variación sistemática \(\epsilon_a\). La normalización
+global \(\alpha\) del flujo quedó libre~\citep{fukuda1998}.
+
+La predicción por celda reescala la suma de pesos por el cociente de
+tiempos de toma de datos \(\mathcal T_{\rm datos}/\mathcal T_{\rm MC}\).
+Para un evento simulado, el peso de las ecuaciones~(3) y~(4) del
+artículo puede escribirse como~\citep{fukuda1998}
+\begin{align}
+ N_k^{\mathrm{MC}}
+   &=\frac{\mathcal T_{\mathrm{datos}}}{\mathcal T_{\mathrm{MC}}}
+     \sum_{j\in k}w_j, \label{eq:nmc-historico}\\
+ w_j
+   &=(1+\alpha)
+      \left(\frac{E_\nu^{i}}{E_0}\right)^\delta
+      (1+\eta_{s,m}\cos\Theta_j)\,
+      f_{e,\mu}\!\left(\sin^2(2\theta),\dmsq,(1+\lambda)L_j/E_{\nu,j}\right)
+      F_t . \label{eq:w-historico}
+\end{align}
+Aquí \(E_\nu^i\) es la energía media del neutrino en el intervalo
+\(i\) de momento del leptón y \(E_0=2\,\mathrm{GeV}\) es la referencia
+del índice espectral \(\delta\). Los parámetros \(\eta_{s,m}\) ajustan
+las asimetrías de las muestras sub-GeV y multi-GeV. \(\lambda\) modifica
+la escala de \(L/E_\nu\). \(f_{e,\mu}\) incorpora las probabilidades de
+oscilación y, para \(\nu_\mu\leftrightarrow\nu_e\), los flujos iniciales
+de ambos sabores. \(F_t\) modifica la proporción muón/electrón y la
+normalización relativa entre PC y FC. La forma angular sigue
+restringiendo el ajuste al variar estos factores.
+
+\begin{table}[htbp]
+ \centering
+ \caption{Mínimos físicos del ajuste publicado~\citep{fukuda1998}.}
+ \label{tab:ajustes}
+ \small
+ \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccc@{}}
+  \toprule
+  Hipótesis & \(\sin^2(2\theta)\) & \(\dmsq\) (\(\mathrm{eV}^2\)) &
+                \(\chi^2\) & Grados de libertad\\
+  \midrule
+  Sin oscilaciones & \textemdash & \textemdash & \(135\) & \(69\)\\
+  \(\nu_\mu\leftrightarrow\nu_e\) & \(0{,}93\) & \(3{,}2\times10^{-3}\) & \(87{,}8\) & \(67\)\\
+  \(\nu_\mu\leftrightarrow\nu_\tau\) & \(1{,}00\) & \(2{,}2\times10^{-3}\) & \(65{,}2\) & \(67\)\\
+  \bottomrule
+ \end{tabular*}
+\end{table}
+
+El canal \(\nu_\mu\leftrightarrow\nu_e\), cuyo cálculo incluyó efectos
+de materia, predijo \(A_e=+0{,}205\) para la muestra electrónica
+multi-GeV en su mejor ajuste. Este valor queda a \(3{,}4\) desviaciones
+estándar de la asimetría observada. El canal
+\(\nu_\mu\leftrightarrow\nu_\tau\) dio el menor \(\chi^2\) físico según
+la tabla~\ref{tab:ajustes}.
+
+\Needspace{5\baselineskip}
+La región conjunta al \(90\,\%\) de confianza, mostrada en la
+figura~\ref{fig:regiones}, se resumió como~\citep{fukuda1998}
+\begin{equation}
+ \sin^2(2\theta)>0{,}82,\qquad
+ 5\times10^{-4}<\frac{\dmsq}{\mathrm{eV}^2}<6\times10^{-3}.
+ \label{eq:region}
+\end{equation}
+
+\subsection{Contraste en \texorpdfstring{\(L/E_\nu\)}{L/E}}\label{sec:le-exp}
+
+Como comprobación, la colaboración estimó \(E_\nu\) a partir del
+momento del leptón y \(L\) a partir de su dirección y de las
+distribuciones de alturas. En la figura~\ref{fig:le-exp}, el cociente
+de datos a \(\MCzero\) para los eventos muónicos disminuye a
+\(L/E_\nu\) grande y el electrónico se mantiene aproximadamente
+estable. Si un intervalo reúne muchas fases de oscilación, se tiene
+\(\langle\sin^2\phi\rangle\simeq1/2\). Para mezcla máxima, esto da
+\(\langle P_{\mu\mu}\rangle\simeq1/2\). El cociente observado
+depende además de la selección y de la normalización. En 2004,
+Super-Kamiokande distinguió un mínimo con un análisis que mejoraba la
+resolución en \(L/E_\nu\)~\citep{fukuda1998,ashie2004}.
+
+\begin{figure}[!htbp]
+ \centering
+ \begin{subfigure}[t]{.44\linewidth}
+  \centering
+  \includegraphics[width=\linewidth]{region-permitida.png}
+  \caption{Contornos de confianza del ajuste.}
+  \label{fig:regiones}
+ \end{subfigure}\hfill
+ \begin{subfigure}[t]{.44\linewidth}
+  \centering
+  \includegraphics[width=\linewidth]{cociente-le.png}
+  \caption{Cociente datos/\(\MCzero\) frente a \(L/E_\nu\).}
+  \label{fig:le-exp}
+ \end{subfigure}
+ \caption{Figuras~2 y~4 del artículo de 1998~\citep{fukuda1998}.
+ A la izquierda se compara el contorno de Super-Kamiokande con el de
+ Kamiokande. A la derecha se muestran eventos FC con
+ \(p_\ell>0{,}4\,\mathrm{GeV}/c\), con puntos llenos para tipo \(e\) y
+ abiertos para tipo \(\mu\). Las líneas discontinuas corresponden a
+ la expectativa con oscilaciones.}
+ \label{fig:ajuste}
+\end{figure}

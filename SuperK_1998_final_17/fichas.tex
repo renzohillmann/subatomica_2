@@ -1,0 +1,54 @@
+% Resumen para cada integrante, independiente del PDF proyectado. Compilar con pdfLaTeX.
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,xcolor}
+\usepackage[margin=18mm,top=17mm,bottom=16mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Fichas de exposición de 18 minutos},pdfauthor={Eduardo Burbano L., Paula Burbano A., Renzo Hillmann}}
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{Navy}{HTML}{142D40}
+\definecolor{Teal}{HTML}{007F83}
+\definecolor{Muted}{HTML}{526979}
+\definecolor{Line}{HTML}{CCDCDF}
+\input{notas}
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+\raggedright
+\newcommand{\cabecera}[5]{%
+ {\fontsize{9.5}{12}\selectfont\bfseries\color{Teal}SUPER-KAMIOKANDE 1998\quad / \quad FICHAS DE EXPOSICIÓN\hfill #1 DE 3\par}
+ \vspace{6mm}%
+ {\fontsize{24}{27}\selectfont\bfseries #2\hfill\color{Teal}\fontsize{18}{22}\selectfont #3\par}
+ \vspace{1.5mm}%
+ {\color{Muted}\large #4\hfill 6 minutos\par}
+ \vspace{4mm}{\color{Teal}\hrule height 1.1pt}\vspace{4.2mm}
+ {\fontsize{12}{15}\selectfont\textbf{#5}\par}\vspace{2mm}}
+\newcommand{\turno}[1]{\vfill
+ \begin{minipage}[t]{0.18\textwidth}
+   {\fontsize{14.5}{17}\selectfont\color{Teal}\bfseries\ifnum#1<10 0\fi#1\par}\vspace{2pt}
+   {\color{Muted}\fontsize{10}{12}\selectfont\dato{desde}{#1}--\dato{hasta}{#1}\\[2pt]\dato{seg}{#1} s\par}
+ \end{minipage}\hfill
+ \begin{minipage}[t]{0.815\textwidth}\raggedright
+  {\fontsize{12.7}{15}\selectfont\bfseries \dato{tema}{#1}\par}\vspace{3.2pt}
+  {\fontsize{11.2}{14.35}\selectfont \dato{pista}{#1}\par}
+ \end{minipage}\par}
+\newcommand{\pieguion}[1]{\vfill
+ {\color{Line}\hrule height 0.75pt}\vspace{3mm}
+ {\color{Muted}\fontsize{10.2}{13}\selectfont #1\par}}
+\begin{document}
+\color{Navy}
+\cabecera{1}{\ponenteUno}{00:00--06:00}{Fundamentos \enspace / \enspace Diapositivas 1--5}
+ {¿Por qué la distancia puede cambiar el sabor que detectamos?}
+\turno{1}\turno{2}\turno{3}\turno{4}\turno{5}
+\pieguion{Inicia el cronómetro en la portada. A los 03:00 debe aparecer la mezcla y a los 06:00 Paula debe tener la palabra. Los pases están incluidos en los seis minutos.}
+\newpage
+\cabecera{2}{\ponenteDos}{06:00--12:00}{Evidencia experimental \enspace / \enspace Diapositivas 6--11}
+ {¿Cómo detectó Super-Kamiokande que el déficit depende de la dirección?}
+\turno{6}\turno{7}\turno{8}\turno{9}\turno{10}\turno{11}
+\pieguion{Usa el reloj acumulado. A los 09:45 pasa a la asimetría. Si falta tiempo, explica una sola fila del doble cociente y conserva el contraste entre los dos paneles de la figura 1.}
+\newpage
+\cabecera{3}{\ponenteTres}{12:00--18:00}{Interpretación y simulación \enspace / \enspace Diapositivas 12--17}
+ {¿Qué información conserva la dirección cuando dos canales dan el mismo cociente?}
+\turno{12}\turno{13}\turno{14}\turno{15}\turno{16}\turno{17}
+\pieguion{Inicia la simulación a los 14:00. Reserva los últimos 45 segundos para concluir. Termina en la diapositiva 17. Quedan dos minutos de margen respecto al límite de veinte.}
+\end{document}

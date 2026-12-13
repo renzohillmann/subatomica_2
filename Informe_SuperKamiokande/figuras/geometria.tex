@@ -1,0 +1,19 @@
+% !TeX root = ../main.tex
+\begin{tikzpicture}[scale=.88,>=Latex,
+                    rotulo/.style={font=\sffamily\scriptsize,text=UNALGray}]
+  \fill[UNALLightGreen] (0,0) circle (1.25);
+  \draw[UNALGreen,line width=.65pt] (0,0) circle (1.25);
+  \draw[UNALGray,densely dashed,line width=.5pt] (0,0) circle (1.71);
+  \coordinate (D) at (0,1.25);
+  \coordinate (V) at (0,1.71);
+  \coordinate (H) at (-1.167,1.25);
+  \coordinate (A) at (0,-1.71);
+  \draw[->,UNALBlue,line width=.9pt,shorten >=1.3pt] (A) -- (D);
+  \draw[->,UNALBlue,line width=.9pt,shorten >=1.3pt] (H) -- (D);
+  \draw[->,UNALBlue,line width=.9pt,shorten >=1.3pt] (V) -- (D);
+  \foreach \x in {A,H,V} \fill[UNALBlue] (\x) circle (1.6pt);
+  \fill[UNALGray] (D) circle (2.2pt);
+  \draw[UNALGray,line width=.45pt] (.08,1.25) -- (.56,1.57) -- (.75,1.57);
+  \node[rotulo,anchor=west,inner sep=1pt] at (.75,1.57) {Detector};
+  \node[rotulo] at (.65,-.25) {Tierra};
+\end{tikzpicture}

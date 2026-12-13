@@ -1,0 +1,170 @@
+% Guion oral. Los tiempos se leen de notas.tex y se mantienen alineados con Beamer y fichas.tex.
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,xcolor}
+\usepackage[margin=18mm,top=16mm,bottom=16mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Guion oral de 18 minutos. Super-Kamiokande 1998},pdfauthor={Eduardo Burbano L., Paula Burbano A., Renzo Hillmann}}
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{Navy}{HTML}{142D40}
+\definecolor{Teal}{HTML}{007F83}
+\definecolor{Muted}{HTML}{526979}
+\definecolor{Line}{HTML}{CCDCDF}
+\input{notas}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\hyphenpenalty=10000
+\raggedright
+\newcommand{\cabecera}[5]{%
+ \pdfbookmark[1]{#5}{pag#1}%
+ {\fontsize{9.5}{12}\selectfont\bfseries\color{Teal}SUPER-KAMIOKANDE 1998\quad / \quad GUION ORAL\hfill #1 DE 6\par}
+ \vspace{4.2mm}
+ {\fontsize{23}{26}\selectfont\bfseries\dato{persona}{#2}\hfill\color{Teal}\fontsize{17}{21}\selectfont \dato{desde}{#2}--\dato{hasta}{#3}\par}
+ \vspace{1.1mm}
+ {\color{Muted}\fontsize{11.5}{14.0}\selectfont #4\hfill Diapositivas #2--#3\par}
+ \vspace{3.5mm}{\color{Teal}\hrule height 1.05pt}\vspace{1.1mm}}
+\newcommand{\intervencion}[3]{%
+ \vfill
+ \begin{minipage}{\linewidth}\raggedright
+ {\fontsize{13.0}{15.5}\selectfont\bfseries{\color{Teal}\ifnum#1<10 0\fi#1}\enspace \dato{tema}{#1}\hfill
+  {\fontsize{10.4}{13}\selectfont\color{Teal}\dato{desde}{#1}--\dato{hasta}{#1}\hspace{2.0mm}\(\cdot\)\hspace{2.0mm}\dato{seg}{#1} s}\par}
+ \vspace{2.5pt}
+ {\color{Muted}\fontsize{10}{12.5}\selectfont\itshape #2\par}
+ \vspace{4.5pt}
+ {\fontsize{11.5}{14.6}\selectfont #3\par}
+ \end{minipage}\par}
+\newcommand{\otro}{\par\vspace{4.5pt}}
+\newcommand{\pregunta}[2]{%
+ \vfill
+ {\color{Line}\hrule height .85pt}\vspace{2.8mm}
+ {\color{Teal}\fontsize{10}{12}\selectfont\bfseries PARA PREGUNTAS\qquad #1\par}
+ \vspace{2.2pt}
+ {\color{Muted}\fontsize{10.25}{12.8}\selectfont #2\par}}
+\begin{document}
+\color{Navy}
+\cabecera{1}{1}{3}{Fundamentos \enspace / \enspace Origen y recorrido}{Eduardo. La pregunta y los trayectos}
+
+\intervencion{1}{Inicia el cronómetro en la portada. Deja un momento para mirar el detector.}
+{Somos Eduardo, Paula y Renzo. En 1998, la colaboración Super-Kamiokande publicó un resultado que cambió nuestra forma de entender los neutrinos. Otros experimentos ya habían registrado menos eventos muónicos de lo esperado en relación con los electrónicos. ¿Qué nos dice la dirección de llegada sobre ese déficit? Al final exploraremos esta pregunta con una simulación propia. Empecemos por el origen de esos neutrinos.}
+
+\intervencion{2}{Recorre las flechas. Cuenta primero el neutrino del pión y luego los dos del muón.}
+{Un rayo cósmico choca con un núcleo de la atmósfera y produce partículas secundarias. Sigamos una de ellas, el pión positivo. Al desintegrarse deja un muón positivo y un neutrino muónico. Si ese muón se desintegra en el aire, obtenemos además un positrón, un neutrino electrónico y un antineutrino muónico.
+\otro
+Al contar neutrinos y antineutrinos por sabor, salen dos de tipo muónico por uno electrónico. ¿Siempre llega esa proporción al detector? Algunos muones alcanzan el suelo antes de desintegrarse. También influyen la energía y la dirección. Por eso esta cadena nos da una intuición, y para predecir las tasas necesitamos calcular el flujo atmosférico.}
+
+\intervencion{3}{Señala las trayectorias naranja y verde. Vuelve al punto que representa al detector.}
+{Imaginemos dos neutrinos de la misma energía que llegan al mismo punto en Japón. El de la flecha naranja nace en la atmósfera justo encima del tanque. Puede recorrer unos quince kilómetros. El de la flecha verde se produce al otro lado del planeta y atraviesa casi trece mil kilómetros antes de llegar.
+\otro
+La dirección nos permite estimar esa distancia. En la convención del artículo, el coseno del ángulo cenital es positivo para los que bajan y negativo para los que suben. Recordemos ese signo para leer las gráficas. Si ambos nacieron como neutrinos muónicos, ¿tienen la misma probabilidad de que los detectemos con ese sabor después de viajes tan distintos?}
+
+\pregunta{¿Por qué pueden llegar desde el otro lado de la Tierra?}
+{A las energías que estudiamos, la probabilidad de que un neutrino interactúe al atravesar la Tierra es pequeña. La diferencia de recorrido permite estudiar la propagación.}
+\newpage
+
+\cabecera{2}{4}{5}{Fundamentos \enspace / \enspace Mezcla y oscilación}{Eduardo. La fase y la supervivencia}
+
+\intervencion{4}{Lee de arriba abajo. Señala las fases de colores antes de pasar a la última igualdad.}
+{El sabor es lo que identificamos en una interacción. Un neutrino muónico, por ejemplo, puede producir un muón. Para describir cómo viaja ese neutrino, lo escribimos como una combinación de estados de masa. Hay tres sabores activos. Aquí estudiamos dos a la vez para aislar cada canal, siguiendo la aproximación del artículo.
+\otro
+En la primera línea, el coseno y el seno del ángulo de mezcla indican la amplitud de cada componente. En la segunda, cada una adquirió una fase al viajar. Si las dos fases fueran iguales, podríamos sacar un factor común que desaparecería al calcular la probabilidad. Lo que puede cambiar el resultado es la diferencia entre ellas.
+\otro
+Para un neutrino ultrarrelativista, en unidades naturales, esa diferencia es aproximadamente la diferencia entre los cuadrados de las masas multiplicada por la distancia y dividida por dos veces la energía. Ahí aparece el cociente entre distancia y energía.}
+
+\intervencion{5}{Señala la proyección, después el primer máximo verde y por último la supervivencia.}
+{Para calcular la probabilidad de encontrar el sabor tau, proyectamos el estado que acaba de llegar sobre ese sabor y tomamos el módulo al cuadrado. Aparecen dos factores. El primero fija la amplitud de la oscilación. El segundo depende de la mitad de la fase relativa. El factor 1.27 permite usar kilómetros, gigaelectronvoltios y electronvoltios al cuadrado.
+\otro
+Miren la curva verde. El primer máximo de transición aparece cerca de 562 kilómetros por gigaelectronvoltio. La curva naranja tiene menor amplitud, y en la punteada los máximos están más juntos porque duplicamos la diferencia entre los cuadrados de las masas.
+\otro
+Como solo consideramos dos sabores en este ejemplo, la probabilidad de seguir siendo muónico es uno menos la probabilidad de transición. En el máximo verde la supervivencia es mínima. Ahora podemos conectar esa predicción con algo observable. \textbf{Paula, ¿cómo sabemos si el neutrino que llegó produjo un muón?}}
+
+\pregunta{¿De dónde sale el factor de dos en la fase relativa?}
+{Con \(\hbar=c=1\), usamos \(E_i\simeq p+m_i^2/(2p)\) y \(t\simeq L\). El término común se cancela. Al proyectar, la identidad \(\lvert e^{-i\phi_2}-e^{-i\phi_1}\rvert^2=4\sin^2(\Delta\phi/2)\) introduce la mitad de la fase en la probabilidad.}
+\newpage
+\cabecera{3}{6}{8}{Experimento \enspace / \enspace De la luz a la muestra}{Paula. El detector y las muestras}
+
+\intervencion{6}{Retoma la pregunta de Eduardo y señala los fotomultiplicadores de la fotografía.}
+{La pista que nos deja ese muón es la luz que emite en el agua. Super-Kamiokande está a un kilómetro de profundidad en Japón. La roca reduce el fondo de partículas que llegan desde la superficie. El tanque contiene cincuenta mil toneladas de agua. Para este análisis se seleccionó una región interior de veintidós mil quinientas toneladas. Esa es la masa fiducial. Los sensores que vemos en la foto registran cuánta luz llega a cada punto y en qué instante.}
+
+\intervencion{7}{Sigue el eje del cono hacia el anillo. Contrasta los bordes de los dos dibujos.}
+{Un neutrino puede interactuar con la materia del tanque y producir un leptón cargado. En el agua, la luz viaja más despacio que en el vacío. Si el leptón supera la velocidad de la luz en ese medio, emite radiación Cherenkov. La luz se distribuye en un cono y los sensores registran un anillo.
+\otro
+El muón suele seguir una trayectoria bien definida y deja un borde nítido. Un electrón genera una cascada de partículas y el borde se difumina. Así distinguimos las dos clases de eventos. Del mismo anillo podemos estimar la dirección del leptón. Esa dirección solo aproxima la del neutrino original.}
+
+\intervencion{8}{Señala la traza que se detiene y la que llega a la región exterior.}
+{En el dibujo de la izquierda toda la traza queda en el interior. A estos eventos los llamamos totalmente contenidos, o FC. Para comparar sabores usamos los de un solo anillo. Los dividimos según su energía visible, es decir, la energía que tendría un electrón que produjera esa misma cantidad de luz. El límite es 1.33 GeV.
+\otro
+En el otro dibujo la partícula alcanza el detector exterior. Son eventos parcialmente contenidos, o PC. Casi todos son muónicos y el análisis los suma al grupo muónico multi-GeV. Ya podemos comparar los conteos.}
+
+\pregunta{¿Por qué se usó una masa menor que la del tanque?}
+{El corte fiducial exige que el vértice reconstruido esté alejado de las paredes. Facilita la reconstrucción y reduce fondos externos. Unos 535 días con 22.5 kilotoneladas equivalen a cerca de 33 kilotoneladas\,año.}
+\newpage
+
+\cabecera{4}{9}{11}{Experimento \enspace / \enspace Del déficit a la asimetría}{Paula. El doble cociente y la asimetría}
+
+\intervencion{9}{Recorre la primera fila de la tabla y después señala el resultado de la segunda.}
+{La primera pregunta es qué proporción de eventos muónicos esperamos respecto de los electrónicos. En la muestra sub-GeV se observaron 1\,158 muónicos y 1\,231 electrónicos. Dividimos esos conteos y comparamos el resultado con la misma razón en el Monte Carlo de Super-Kamiokande sin oscilaciones.
+\otro
+Si datos y predicción coincidieran, el doble cociente valdría uno. Aquí vale 0.63. La proporción muón sobre electrón está un 37 por ciento por debajo de lo esperado. En la otra muestra, al incluir los eventos parcialmente contenidos, obtenemos 0.65. Formar cocientes ayuda a cancelar parte de la incertidumbre común del flujo. ¿Qué ocurre si ahora separamos esos eventos por dirección de llegada?}
+
+\intervencion{10}{Vuelve al dibujo de la Tierra. Sigue primero la flecha ascendente y después la descendente.}
+{Recordemos los dos caminos que mostró Eduardo. Llamamos \(U\) al número de eventos ascendentes, que vienen desde abajo, y \(D\) al de descendentes. Se excluyen las direcciones cercanas al horizonte para separar mejor los dos grupos.
+\otro
+La asimetría es la diferencia entre esos conteos dividida por su suma. Si llegan tantos de arriba como de abajo, el numerador se anula. Eso esperamos aproximadamente sin oscilación para energías del neutrino mayores que un gigaelectronvoltio. Si se pierden eventos del grupo que recorrió más distancia, tendremos menos ascendentes y el resultado será negativo.}
+
+\intervencion{11}{Compara las dos filas de la figura. Haz una pausa al traducir la asimetría a 54 por cada 100.}
+{Los puntos son los datos y la banda rayada representa la predicción sin oscilaciones. Arriba vemos que la asimetría de los eventos electrónicos es compatible con cero. En el panel de abajo, los eventos muónicos muestran una caída que se aprecia mejor a mayor momento. En ese régimen el muón sigue más de cerca la dirección del neutrino.
+\otro
+En la muestra muónica multi-GeV, la asimetría es menos 0.296. Podemos despejar el cociente entre ascendentes y descendentes. El resultado equivale a unos 54 eventos ascendentes por cada 100 descendentes. Estamos expresando una proporción, así que esos dos números ilustran el desequilibrio de la muestra.
+\otro
+\textbf{Renzo, ¿qué hipótesis explica a la vez este desequilibrio y la simetría que observamos en los electrones?}}
+
+\pregunta{¿De dónde viene la estimación de una asimetría cercana a \(-1/3\)?}
+{Si al inicio \(U_0=D_0\), sobrevive la mitad de los ascendentes y casi todos los descendentes, entonces \(A_\mu\simeq(1/2-1)/(1/2+1)=-1/3\). Es una estimación ideal con mezcla máxima y fases promediadas.}
+\newpage
+\cabecera{5}{12}{14}{Interpretación \enspace / \enspace Del ajuste experimental a la simulación}{Renzo. El ajuste y el modelo del grupo}
+
+\intervencion{12}{Recorre de izquierda a derecha el panel de eventos parcialmente contenidos.}
+{Para responder, miremos con más detalle la dirección de los eventos muónicos. En cada panel, el lado izquierdo corresponde a los ascendentes. Miren cuánto se separan los puntos de la banda rayada en esa zona. Al seguir los puntos hacia la derecha, la discrepancia disminuye. El mismo patrón se ve en los dos grupos. La línea gruesa representa la oscilación muón--tau y describe mejor esa dependencia con el ángulo. ¿Cómo se cuantificó la comparación?}
+
+\intervencion{13}{En la ecuación, distingue los dos términos. Ve de la tabla al valor de \(A_e\).}
+{La colaboración dividió los eventos en 70 grupos según su clase, el momento y la dirección. El primer término del chi cuadrado suma las diferencias al cuadrado entre conteos y predicciones, teniendo en cuenta su incertidumbre estadística. El segundo penaliza cambios excesivos en los parámetros con restricciones sistemáticas.
+\otro
+Sin oscilación, el chi cuadrado fue 135 para 69 grados de libertad. El mejor ajuste físico muón--tau dio 65.2 para 67 grados de libertad, con mezcla máxima. El canal electrónico quedó en un valor intermedio, con 87.8 para 67 grados de libertad.
+\otro
+¿Por qué importan los electrones? El mejor ajuste muón--electrón predecía una asimetría positiva de 0.205. La medición fue cercana a cero, a 3.4 desviaciones estándar de esa predicción. Esta diferencia nos dio la idea para el ejercicio que sigue.}
+
+\intervencion{14}{Marca el inicio del trabajo del grupo. Lee la integral por factores y termina en \(R_{\rm sim}\).}
+{Nos preguntamos qué información conservaría la dirección si dos canales dieran exactamente el mismo doble cociente. Para explorarlo sorteamos un millón de neutrinos y antineutrinos a partir del flujo de Kamioka. Consideramos energías entre 0.1 y 10 GeV.
+\otro
+Para cada sabor final combinamos el flujo inicial, la probabilidad de oscilación y la sección eficaz de interacción en agua. Sumamos los sabores iniciales e integramos sobre energía y dirección. Así obtenemos las tasas que llamamos \(W\).
+\otro
+Aquí también simulamos el numerador del doble cociente. Trabajamos en vacío y omitimos la selección experimental. Esto nos permite comparar los mecanismos en condiciones controladas.}
+
+\pregunta{¿Por qué hay 70 grupos y 67 grados de libertad para las oscilaciones?}
+{Se usaron dos clases de eventos, siete intervalos de momento y cinco de ángulo cenital. La normalización del flujo se ajustó libremente. Las hipótesis de oscilación añaden dos parámetros físicos.}
+\newpage
+
+\cabecera{6}{15}{17}{Simulación y cierre \enspace / \enspace La información contenida en la dirección}{Renzo. El contraste electrónico y el cierre}
+
+\intervencion{15}{Señala el \(0.7004\) repetido. Compara las dos barras naranjas, de arriba abajo.}
+{Fijamos la misma diferencia entre los cuadrados de las masas para ambos canales. Dejamos la mezcla muón--tau en su valor máximo y variamos la del canal electrónico hasta obtener el mismo doble cociente por integración directa. El 0.7004 repetido es una condición que elegimos para la prueba.
+\otro
+En el canal tau, la tasa muónica cae un 30 por ciento y la electrónica se mantiene. En el canal electrónico, la tasa muónica baja menos y la electrónica crece. Como al principio predominan los neutrinos muónicos, se convierten más hacia el sabor electrónico que a la inversa. Las barras naranjas muestran que las asimetrías electrónicas difieren en 0.1717. ¿Cuánto de esa diferencia queda cuando usamos la dirección del leptón?}
+
+\intervencion{16}{Compara las dos primeras filas para verificar el cálculo. Luego compara solo las dos últimas.}
+{La primera fila recupera el resultado de la integración directa, también llamada cuadratura. La segunda estima la misma diferencia de asimetrías por Monte Carlo. Con la dirección del neutrino obtenemos 0.1752. La distancia entre ambos métodos es de 1.3 errores estándar del Monte Carlo. Es una comprobación numérica del modelo.
+\otro
+Ahora mantengamos los mismos sorteos y cambiemos solo la dirección con la que clasificamos cada evento. Como explicó Paula, el leptón puede desviarse respecto del neutrino y cruzar los límites angulares. Aproximamos esa desviación a partir de dos ángulos medios del artículo, \(55^\circ\) a 0.4 GeV/\(c\) y \(20^\circ\) a 1.5 GeV/\(c\).
+\otro
+Entre las dos filas de Monte Carlo, el contraste baja de 0.1752 a 0.1047. Es una reducción cercana al 40 por ciento en nuestro modelo. Las barras de error indican precisión del cálculo.}
+
+\intervencion{17}{Vuelve a la pregunta de la portada. Cierra en esta diapositiva y deja el margen para preguntas.}
+{¿Qué nos dijo la dirección? El déficit muónico fue mayor en los trayectos largos. En 1998 los datos favorecieron muón--tau frente a muón--electrón, aunque también admitían un canal estéril. Las oscilaciones exigen masas distintas y, por tanto, ampliar el Modelo Estándar mínimo con neutrinos sin masa.
+\otro
+El resultado de nuestra simulación responde a la pregunta inicial. \textbf{Aun con el mismo cociente global, los dos canales predicen asimetrías distintas al observar la dirección de los leptones.} Gracias.}
+
+\pregunta{¿Cuánto depende el 40\,\% de los supuestos?}
+{Al igualar \(R\) también dentro de la muestra, la reducción sigue cerca del 40\,\%. Al variar un 25\,\% la escala angular, la reducción va del 28 al 50\,\%. Es una prueba de sensibilidad. El error MC excluye estas variaciones y la respuesta del detector.}
+\end{document}

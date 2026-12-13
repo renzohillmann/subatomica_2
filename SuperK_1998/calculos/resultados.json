@@ -1,0 +1,9 @@
+{
+  "R_sub_GeV": 0.6271523393507082,
+  "R_multi_GeV_FC_PC": 0.6475710144328406,
+  "primer_minimo_km_por_GeV": 562.2034097333202,
+  "A_mu_multi_GeV_publicado": -0.296,
+  "A_error_estadistico_publicado": 0.048,
+  "A_error_sistematico_publicado": 0.01,
+  "nota": "R recalculado con tabla I. A transcrito del artículo, no recalculado sin conteos U,D."
+}

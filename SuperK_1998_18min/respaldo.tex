@@ -1,0 +1,336 @@
+% Respaldo. El índice aparece únicamente después de las 17 diapositivas principales.
+\section{Respaldo para preguntas}
+\newcommand{\entrada}[4]{\pos{#1}{#2}{4.88}{\fontsize{9.9}{12}\selectfont
+  \hyperlink{ap#3}{\makebox[0.87cm][l]{\color{Teal}\bfseries A#3}#4}}}
+\begin{frame}[plain,label=indice]
+ \cabecera{MATERIAL COMPLEMENTARIO}{Respaldo para preguntas}
+ {Selecciona un tema para abrirlo. En cada página, «Volver al índice» regresa a este menú.}
+ {}{\hyperlink{cierre}{\(\leftarrow\) Volver al cierre}}
+ \tit{0.67}{1.99}{4.9}{Física y experimento}
+ \tit{5.73}{1.99}{4.9}{Ajuste y métodos}
+ \tit{10.76}{1.99}{4.6}{Pruebas del modelo}
+ \entrada{0.67}{2.83}{1}{Artículo de 1998}
+ \entrada{0.67}{3.59}{2}{Tres sabores}
+ \entrada{0.67}{4.35}{3}{Fase de oscilación}
+ \entrada{0.67}{5.11}{4}{Fotomultiplicadores}
+ \entrada{0.67}{5.87}{5}{Conteos originales}
+ \entrada{0.67}{6.63}{6}{Flujo y fondos}
+ \entrada{0.67}{7.39}{7}{Control de sesgos}
+ \entrada{5.73}{2.83}{8}{Las 70 celdas}
+ \entrada{5.73}{3.59}{9}{Pesos y \(\chi^2\)}
+ \entrada{5.73}{4.35}{10}{Región permitida}
+ \entrada{5.73}{5.11}{11}{\(L/E_\nu\) reconstruido}
+ \entrada{5.73}{5.87}{12}{Muestreo y distancia}
+ \entrada{5.73}{6.63}{13}{Secciones eficaces}
+ \entrada{5.73}{7.39}{14}{Flujos por canal}
+ \entrada{10.76}{2.83}{15}{El límite de \(-1/3\)}
+ \entrada{10.76}{3.59}{16}{Convergencia}
+ \entrada{10.76}{4.35}{17}{Mapa muón--tau}
+ \entrada{10.76}{5.11}{18}{Mapa muón--electrón}
+ \entrada{10.76}{5.87}{19}{Dirección del muón}
+ \entrada{10.76}{6.63}{20}{Cambios de supuestos}
+ \entrada{10.76}{7.39}{21}{Contraste en \(A_e\)}
+\end{frame}
+
+\begin{frame}[plain,label=ap1]
+ \respaldo{1}{El artículo de Super-Kamiokande}
+  {Y. Fukuda et al., \textit{Physical Review Letters} \textbf{81}, 1562--1567 (1998). Cabecera de la publicación original.}
+ \pos{0.65}{2.10}{9.26}{\includegraphics[width=\linewidth]{fukuda_paper.png}}
+ \tit{10.30}{2.15}{5.04}{24 de agosto de 1998}
+ \texto{10.30}{2.89}{4.95}{La colaboración analizó 535 días de datos, con una exposición de 33.0 kilotoneladas\,año.}
+ \tit{10.30}{5.37}{5.01}{Pregunta experimental}
+ \parrafoMC{10.30}{6.00}{4.99}{¿Cómo varía el déficit de eventos muónicos con el ángulo cenital?}
+ \pos{0.70}{7.46}{9.55}{\fontsize{10}{12}\selectfont\href{https://doi.org/10.1103/PhysRevLett.81.1562}{DOI 10.1103/PhysRevLett.81.1562}\qquad\href{https://arxiv.org/abs/hep-ex/9807003}{Prepublicación en arXiv}}
+\end{frame}
+
+\begin{frame}[plain,label=ap2]
+ \respaldo{2}{Los tres sabores de neutrinos}
+  {Esquema de APS, \textit{125 Years of Physical Review}. Gráfica del Experimental Neutrino Physics Group, IFIC-Valencia.}
+ \pos{0.66}{2.06}{3.95}{\centering\includegraphics[width=3.50cm]{tres_sabores.png}}
+ \pos{0.66}{5.99}{3.95}{\centering\fontsize{10.5}{13}\selectfont
+  Electrónico, muónico\\y tauónico}
+ \pos{4.97}{1.88}{10.30}{\centering\includegraphics[height=4.71cm]{oscilacion_tres_sabores.png}}
+ \pos{4.99}{6.65}{10.28}{\centering\fontsize{10}{12}\selectfont
+  El estado inicial es \(\nu_\mu\). Las curvas representan \(\nu_\mu\) en azul, \(\nu_\tau\) en verde y \(\nu_e\) en rojo.}
+ \takeaway{7.71}{En la exposición aproximamos la mezcla con dos sabores a la vez.}
+\end{frame}
+
+\begin{frame}[plain,label=ap3]
+\respaldo{3}{De la fase a la probabilidad de oscilación}{Thomson (2013), \textsection{}13.4. Fukuda et al. (1998), ecuación 1. En vacío se usan unidades naturales.}
+\pos{0.75}{1.85}{14.5}{\smalltext{Usamos \(\hbar=c=1\), \(L\simeq t\) y \(E_i\simeq p+m_i^2/(2p)\).}}
+ \pos{0.75}{2.55}{1.0}{\color{Teal}\bfseries\fontsize{20}{22}\selectfont 01}
+ \pos{2.0}{2.40}{12.9}{\labeltext{Evolucionan las componentes de masa}}
+ \pos{2.0}{2.97}{12.9}{\fontsize{12}{14}\selectfont
+   \(\ket{\nu(L)}=\cos\theta\,e^{-i\phi_1}\ket{\nu_1}
+      +\sin\theta\,e^{-i\phi_2}\ket{\nu_2}\)}
+ \pos{0.75}{3.90}{1.0}{\color{Teal}\bfseries\fontsize{20}{22}\selectfont 02}
+ \pos{2.0}{3.78}{12.9}{\labeltext{Aparece una fase relativa}}
+ \pos{2.0}{4.21}{12.9}{\fontsize{12}{14}\selectfont
+   \(\displaystyle\Delta\phi\equiv\phi_2-\phi_1\simeq\frac{\dm L}{2\enu}\)}
+ \pos{0.75}{5.36}{1.0}{\color{Teal}\bfseries\fontsize{20}{22}\selectfont 03}
+ \pos{2.0}{5.35}{12.9}{\labeltext{Proyectamos sobre el sabor final \(\nu_\tau\)}}
+ \pos{2.0}{5.88}{12.9}{\fontsize{12}{14}\selectfont
+   \(\mathcal A_{\mu\to\tau}=\sin\theta\cos\theta\,
+       \left(e^{-i\phi_2}-e^{-i\phi_1}\right)\)}
+ \pos{1.0}{6.72}{14}{\fontsize{14}{17}\selectfont
+   \(\boxed{P_{\mu\to\tau}=|\mathcal A_{\mu\to\tau}|^2
+     =\sin^2(2\theta)\sin^2\!\left(\frac{\dm L}{4\enu}\right)}\)}
+ \pos{10.35}{7.05}{4.7}{\fontsize{10}{12}\selectfont
+   Para dos sabores\\[3pt]
+   \(P_{\mu\mu}=1-P_{\mu\to\tau}\).}
+\end{frame}
+
+\begin{frame}[plain,label=ap4]
+ \respaldo{4}{Cómo se registra la luz Cherenkov}
+  {Fukuda et al. (1998), descripción de Super-Kamiokande. Imagen del fotomultiplicador de la presentación del grupo.}
+ \tit{0.73}{1.97}{7.20}{Detector interior}
+ \texto{0.73}{2.61}{7.09}{En la configuración de 1998, 11\,146 fotomultiplicadores medían carga y tiempo. El volumen fiducial contenía 22.5 kilotoneladas de agua.}
+ \tit{0.73}{4.94}{7.2}{Detector exterior}
+ \texto{0.73}{5.56}{7.08}{Otros 1\,885 tubos orientados hacia fuera identificaban partículas entrantes y trazas que salían del tanque interior.}
+ \pos{8.33}{1.92}{6.78}{\includegraphics[width=\linewidth]{pmt.png}}
+ \pos{8.29}{6.78}{6.98}{\centering\fontsize{10.8}{13}\selectfont
+  El fotocátodo convierte luz en electrones. Los dínodos amplifican la señal.}
+\end{frame}
+
+\begin{frame}[plain,label=ap5]
+ \respaldo{5}{De los conteos al doble cociente}
+  {Fukuda et al. (1998), tabla I y ecuaciones 2--4. La integral ilustra la contribución de un sabor inicial y uno final.}
+ \pos{0.65}{1.84}{6.95}{\includegraphics[width=\linewidth]{tabla1.png}}
+ \tit{8.12}{1.92}{7.2}{Muestra multi-GeV}
+ \parrafoMC{8.12}{2.51}{7.18}{A los muones FC de un anillo se suman los PC. Los electrones corresponden a los FC de un anillo.}
+ \pos{8.09}{3.95}{7.25}{\centering\fontsize{11}{14}\selectfont
+  \(\displaystyle R=\frac{(230+301)/290}{(295.7+371.6)/236.0}\simeq0.65\)}
+ \tit{8.12}{5.31}{7.2}{Cómo se predice un conteo}
+ \pos{8.12}{5.95}{7.15}{\fontsize{10.5}{13}\selectfont
+   \(\displaystyle N_i=\mathcal E\!\int \Phi_\alpha P_{\alpha\beta}\,\sigma_\beta\,\mathcal R_i\,dE\,d\Omega\)}
+ \parrafoMC{8.12}{6.92}{7.1}{\(\mathcal E\) representa la exposición. \(\mathcal R_i\) incorpora la respuesta del detector y la selección.}
+\end{frame}
+
+\begin{frame}[plain,label=ap6]
+ \respaldo{6}{¿Podrían explicarlo el flujo o los fondos?}
+  {Fukuda et al. (1998), discusión de los posibles orígenes del déficit de eventos muónicos.}
+ \tit{0.75}{2.08}{4.0}{Flujo atmosférico}
+ \texto{4.70}{2.06}{10.55}{Los modelos diferían alrededor de un 20\,\% en flujo absoluto. La incertidumbre de la razón muón/electrón era mucho menor, de cerca del 5\,\%.}
+ \tit{0.75}{4.02}{3.95}{Interacciones}
+ \texto{4.70}{4.00}{10.55}{A energías altas, las secciones eficaces de ambos sabores son semejantes. Una variación común afecta menos al cociente que a las tasas por separado.}
+ \tit{0.75}{5.98}{3.95}{Neutrones\\de la roca}
+ \texto{4.70}{5.96}{10.55}{Un fondo que imitara electrones tendría mayor efecto cerca del borde. Había 4.7 m de agua de protección y el análisis no observó ese exceso periférico.}
+\end{frame}
+
+\begin{frame}[plain,label=ap7]
+ \respaldo{7}{¿Qué otras explicaciones se evaluaron?}
+  {Fukuda et al. (1998), controles instrumentales y discusión de explicaciones alternativas.}
+ \tit{0.75}{1.91}{4.04}{Identificación}
+ \parrafoMC{4.77}{1.90}{10.49}{Las pruebas de identificación de electrones y muones dieron eficiencias de al menos el 98\,\%.}
+ \tit{0.75}{3.29}{4.04}{Procesamiento}
+ \parrafoMC{4.77}{3.28}{10.49}{Dos análisis independientes de selección y reconstrucción de eventos encontraron resultados consistentes.}
+ \tit{0.75}{4.67}{4.04}{Decaimiento de nucleones}
+ \parrafoMC{4.77}{4.66}{10.49}{Un exceso de electrones producido en el detector difícilmente explicaría el patrón observado según la dirección de llegada.}
+ \tit{0.75}{6.28}{4.04}{Fluctuación\\estadística}
+ \parrafoMC{4.77}{6.27}{10.49}{La colaboración estimó probabilidades inferiores al 0.001\,\% para la muestra sub-GeV y al 1\,\% para la multi-GeV de obtener un \(R\) tan bajo por azar.}
+\end{frame}
+
+\begin{frame}[plain,label=ap8]
+ \respaldo{8}{Cómo se organizaron las 70 celdas}
+  {Fukuda et al. (1998), ajuste de las distribuciones cenitales. Esquema del grupo.}
+ \pos{0.65}{1.96}{14.70}{\centering\fontsize{12.6}{16}\selectfont
+   \(2\) muestras \(\ \times\ 7\) intervalos de momento \(\ \times\ 5\) intervalos de \(\cos\Theta\)}
+ \pos{0.65}{2.85}{14.70}{\centering\resizebox{!}{4.20cm}{\celdas}}
+ \takeaway{7.53}{Cada celda compara la cantidad observada de eventos con su predicción.}
+\end{frame}
+
+\begin{frame}[plain,label=ap9]
+ \respaldo{9}{Pesos y ajustes sistemáticos en el \(\chi^2\)}
+  {Fukuda et al. (1998), ecuaciones 2--4 y tabla II. La normalización global del flujo puede variar libremente.}
+ \pos{0.65}{1.92}{14.7}{\centering\fontsize{15}{18}\selectfont
+  \(\displaystyle\chi^2=\sum_{i=1}^{70}\frac{(N_i^{\mathrm{datos}}-N_i^{\mathrm{MC}})^2}{\sigma_i^2}
+  +\sum_{j\ {\rm restringidos}}\!\left(\frac{\epsilon_j}{\sigma_j}\right)^2\)}
+ \tit{0.72}{3.70}{6.81}{Predicción en cada celda}
+ \parrafoMC{0.72}{4.33}{6.81}{Se suman los pesos de los eventos simulados y se corrige por el tiempo de exposición. \(\sigma_i\) incluye la estadística de datos y simulación.}
+ \tit{8.21}{3.70}{7.13}{Incertidumbres sistemáticas}
+ \parrafoMC{8.21}{4.33}{7.13}{La segunda suma penaliza los desplazamientos \(\epsilon_j\) grandes frente a su incertidumbre. Se permite ajustar el espectro, los sabores y la escala de \(L/E_\nu\).}
+ \pos{0.69}{6.52}{14.62}{\centering\fontsize{11.3}{14}\selectfont
+  \(\displaystyle w=(1+\alpha)(E_\nu/E_0)^\delta(1+\eta_{s,m}\cos\Theta)\,
+          f_{e,\mu}\!\left(\sin^22\theta,\dm,(1+\lambda)L/E_\nu\right)F_{\mathrm{tipo}}\)}
+ \pos{0.65}{7.53}{14.70}{\centering\color{Muted}\fontsize{9.3}{11}\selectfont
+  El peso combina normalización, espectro, asimetría, oscilación y correcciones por tipo de evento.}
+\end{frame}
+
+\begin{frame}[plain,label=ap10]
+ \respaldo{10}{Regiones permitidas para muón--tau}
+  {Fukuda et al. (1998), figura 2. Los contornos de Kamiokande corresponden al experimento precursor.}
+ \pos{0.68}{1.79}{6.76}{\centering\includegraphics[height=6.14cm]{fig2_regiones.pdf}}
+ \tit{8.00}{2.02}{7.29}{Cómo leer las curvas}
+ \texto{8.00}{2.66}{7.21}{El eje horizontal mide la amplitud de mezcla y el vertical muestra \(\dm\) en escala logarítmica. Los contornos indican niveles de confianza del 68, 90 y 99\,\%.}
+ \tit{8.00}{5.13}{7.29}{Mejor ajuste en la región física}
+ \pos{8.00}{5.79}{7.24}{\fontsize{12}{15}\selectfont
+   \(\sin^2(2\theta)=1\)\\[5pt]
+   \(\dm=2.2\times10^{-3}\,\mathrm{eV}^2\)}
+ \parrafoMC{8.00}{7.14}{7.25}{Esta es la referencia de nuestra simulación.}
+\end{frame}
+
+\begin{frame}[plain,label=ap11]
+ \respaldo{11}{El déficit crece con el \(L/E_\nu\) reconstruido}
+  {Fukuda et al. (1998), figura 4. Los trazos discontinuos muestran la predicción con el mejor ajuste muón--tau.}
+ \pos{0.70}{1.80}{6.65}{\centering\includegraphics[height=6.09cm]{fig4_LE.pdf}}
+ \tit{7.84}{1.98}{7.44}{Círculos abiertos}
+ \texto{7.84}{2.61}{7.40}{El cociente datos/MC de los eventos muónicos disminuye cuando aumenta \(L/E_\nu\). Los electrones, en círculos llenos, no muestran la misma caída.}
+ \tit{7.84}{5.10}{7.35}{Resolución experimental}
+ \texto{7.84}{5.73}{7.34}{La reconstrucción de energía y dirección suaviza las oscilaciones. La figura de 1998 muestra el déficit sin resolver un primer mínimo.}
+\end{frame}
+
+\begin{frame}[plain,label=ap12]
+ \respaldo{12}{Muestreo del flujo y longitud del trayecto}
+  {Honda et al. (2015), HKKM2014 para Kamioka, mínimo solar. Modelo del grupo con \(h=15\) km.}
+ \parrafoMC{0.70}{1.86}{6.93}{Usamos 41 energías y 20 bandas en \(z=\cos\Theta\). En la celda \(i\), para la especie \(s\),}
+ \pos{8.01}{1.96}{7.12}{\centering\fontsize{11.9}{14}\selectfont
+   \(\displaystyle p(i,s)=\frac{\Phi_{i,s}\,\Delta E_i\,2\pi\Delta z_i}{\sum_{j,t}\Phi_{j,t}\,\Delta E_j\,2\pi\Delta z_j}\).}
+ \graficaMC{1.16}{2.99}{13.68}{muestreo}
+ \pos{0.72}{7.29}{14.54}{\centering\fontsize{11.1}{13.8}\selectfont
+  \(\displaystyle L(z)=\sqrt{(R_\oplus+h)^2-R_\oplus^2(1-z^2)}-R_\oplus z
+       \qquad R_\oplus=6371\ \mathrm{km}\)}
+ \note{Las fracciones por especie difieren del flujo de Honda en menos de 0.05 puntos porcentuales. La sección eficaz realza las energías altas.}
+\end{frame}
+
+\begin{frame}[plain,label=ap13]
+\respaldo{13}{El modelo de interacción cambia las tasas}
+ {Zhou y Beacom, Phys. Rev. D 109, 103003 (2024), pp. 4 y 7. Figura 3 bajo CC BY 4.0. Integración del grupo.}
+\pos{0.65}{2.03}{8.75}{\includegraphics[width=\linewidth]{secciones_originales.png}}
+\parrafoMC{0.65}{6.55}{8.7}{Por molécula de agua sumamos un núcleo de oxígeno y dos de hidrógeno.\\[4pt]
+ $\displaystyle \sigma_{\rm H_2O}^\beta=\sigma_{\rm O}^\beta+2\sigma_{\rm H}^\beta$}
+\pos{9.9}{2.04}{5.4}{\labeltext{Dos configuraciones de GENIE}}
+\parrafoMC{9.9}{2.61}{5.4}{Usamos RFG-LS como referencia. LFG-NAV cambia el modelo nuclear y los procesos cuasielásticos y multinucleónicos.}
+\pos{9.9}{5.15}{5.4}{\labeltext{Cambio al usar LFG-NAV}}
+\parrafoMC{9.9}{5.72}{5.4}{Sin oscilación, las tasas bajan un 12.3\,\% en muones y un 13.1\,\% en electrones.}
+\parrafoMC{9.9}{7.29}{5.4}{El cociente cancela buena parte de ese cambio común.}
+\note{Digitalizamos los trazos discontinuos y continuos del PDF en sus ejes logarítmicos. Usamos curvas inclusivas de corriente cargada. La curva punteada cuasielástica ya forma parte del total. La sección del sabor final dividida por $10^{-38}$ cm$^2$ da un peso relativo. RFG-LS facilita la comparación con el trabajo inicial. Zhou y Beacom consideran preferible LFG-NAV a priori.}
+\end{frame}
+
+\begin{frame}[plain,label=ap14]
+ \respaldo{14}{Cómo cambia el flujo de cada sabor}
+  {Cálculo del grupo en vacío. Se ponderan los flujos finales por su sección eficaz, separando neutrinos y antineutrinos.}
+ \pos{0.65}{1.81}{14.70}{\centering\fontsize{11}{13}\selectfont
+  \(T=\sin^2(2\theta)\sin^2(1.27\,\dm\,L/E_\nu)\) es la probabilidad de transición.}
+ \pos{0.65}{2.34}{14.7}{\centering
+ \fontsize{10.5}{12}\selectfont\renewcommand{\arraystretch}{1.09}
+ \begin{tabular*}{13.85cm}{@{\extracolsep{\fill}}lll@{}}
+ \toprule
+ \textbf{Hipótesis} & \textbf{Flujo muónico final} & \textbf{Flujo electrónico final}\\
+ \midrule
+ Sin oscilación & \(\Phi_\mu\) & \(\Phi_e\)\\
+ \(\canalt\) & \((1-T)\Phi_\mu\) & \(\Phi_e\)\\
+ \(\canale\) & \((1-T)\Phi_\mu+T\Phi_e\) & \((1-T)\Phi_e+T\Phi_\mu\)\\
+ \bottomrule
+ \end{tabular*}}
+ \graficaMC{3.31}{4.99}{9.38}{cenit}
+ \note{La conversión en los dos sentidos genera un cambio neto \(T(\Phi_\mu-\Phi_e)\) en electrones. En el ejemplo con el mismo \(R\), las tasas relativas \(Q_\mu\) y \(Q_e\) del canal tau son 0.7004 y 1.0000. En el electrónico son 0.8814 y 1.2585.}
+\end{frame}
+
+\begin{frame}[plain,label=ap15]
+\respaldo{15}{¿Por qué \(A_\mu\) se acerca a \(-1/3\)?}
+ {Canal muón--tau con mezcla máxima. Monte Carlo y cuadratura del grupo con \(L\) y \(E_\nu\) verdaderos.}
+\parrafoMC{0.65}{1.87}{14.6}{Para trayectorias largas, el promedio de $\sin^2$ tiende a $1/2$. Los descendentes recorren menos distancia y casi todos conservan su sabor.}
+\graficaMC{0.65}{3.20}{8.45}{trayectoria}
+\pos{9.55}{3.10}{5.75}{\labeltext{Límite simétrico}}
+\parrafoMC{9.55}{3.64}{5.75}{Si $U_0=D_0$, $U=U_0/2$ y $D=D_0$,\\[5pt]
+ $\displaystyle A_\mu\simeq\frac{1/2-1}{1/2+1}=-\frac{1}{3}$.}
+\pos{9.55}{5.44}{5.8}{\labeltext{Con el flujo de Kamioka}}
+\parrafoMC{9.55}{6.01}{5.75}{$U_0/D_0=1.084$. Sobrevive el 49.8\,\% de los ascendentes y el 98.0\,\% de los descendentes. Así obtenemos $A_\mu=-0.2895$.}
+\note{Para $z=\cos\Theta_\nu$ y radio terrestre $R_T=6371$ km usamos $L=\sqrt{(R_Tz)^2+2R_T h+h^2}-R_Tz$ con $h=15$ km. Los extremos verticales son 15 y 12757 km. El gráfico de $Q_\alpha$ divide la suma de pesos con oscilación por la suma sin oscilación en cada intervalo. El valle corresponde a variables verdaderas.}
+\end{frame}
+
+\begin{frame}[plain,label=ap16]
+\respaldo{16}{El error disminuye al aumentar la muestra}
+ {Cálculo del grupo. 20 semillas independientes por tamaño de muestra. Canal muón--tau con dirección verdadera.}
+\parrafoMC{0.65}{1.86}{14.7}{Al pasar de $10^4$ a $10^6$ neutrinos, el error medio de $R$ baja de 0.0117 a 0.0012. En $A_\mu$ baja de 0.0385 a 0.0039. Ambas tendencias siguen $1/\sqrt{N}$.}
+\graficaMC{0.70}{3.08}{8.55}{convergencia}
+\pos{9.65}{3.06}{5.65}{\labeltext{Dos cálculos independientes}}
+\pos{9.65}{3.60}{5.63}{\raggedright
+ \fontsize{9}{11}\selectfont\renewcommand{\arraystretch}{1.22}
+ \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+ \toprule
+ Método & $R$ & $A_\mu$\\
+ \midrule
+ MC, semilla 42 & 0.70042 & $-0.28560$\\
+ Cuadratura & 0.70037 & $-0.28950$\\
+ \bottomrule
+ \end{tabular*}}
+\parrafoMC{9.65}{5.96}{5.65}{Las diferencias equivalen a 0.05 errores MC en $R$ y 1.00 en $A_\mu$.}
+\parrafoMC{0.65}{7.07}{14.7}{La cuadratura integra el flujo y la sección eficaz en cada celda. En las 18 tasas por sabor, región e hipótesis, la mayor diferencia es de 1.74 errores MC.}
+\note{El error medio es el promedio de los errores estándar estimados en cada réplica. La dispersión de 20 resultados tiene sus propias fluctuaciones. Usamos cuadratura de Gauss--Legendre con 6 nodos en energía y 64 en dirección, y repetimos con 8 y 96. El cálculo comprueba la implementación bajo los mismos supuestos físicos.}
+\end{frame}
+
+\begin{frame}[plain,label=ap17]
+\respaldo{17}{Mezcla y masa en el canal muón--tau}
+ {Cuadratura para $\canalt$. Las curvas unen valores iguales. La estrella marca la referencia de 1998.}
+\graficaMC{0.95}{1.88}{14.10}{mapas_mutau}
+\parrafoMC{0.65}{7.16}{14.7}{A mezcla máxima, al subir $\Delta m^2$ de 1 a 4 en unidades de $10^{-3}$ eV$^2$, $R$ baja de 0.721 a 0.674. La asimetría cambia de $-0.313$ a $-0.268$ porque también disminuye la tasa descendente.}
+\note{Cada mapa contiene 46 valores de masa al cuadrado por 41 amplitudes. Integramos las tasas antes de calcular cocientes. Las líneas indican valores de los observables y carecen de interpretación como regiones de confianza. A masa fija de referencia, una amplitud de 0.8 eleva $R$ hasta 0.760. El cuaderno contiene los mapas del canal electrónico.}
+\end{frame}
+
+\begin{frame}[plain,label=ap18]
+ \respaldo{18}{Mezcla y masa en el canal muón--electrón}
+  {Integración directa del grupo en vacío para \(\canale\). La estrella marca los parámetros comunes de la diapositiva 15.}
+ \graficaMC{0.97}{1.87}{14.06}{mapas_mue}
+ \parrafoMC{0.65}{7.17}{14.67}{Para igualar \(R\) al del canal muón--tau, conservamos \(\dm=2.2\times10^{-3}\) eV\(^2\) y cambiamos la amplitud de mezcla de 1 a 0.7597. El ajuste de 1998 sí incorporaba efectos de materia.}
+\end{frame}
+
+\begin{frame}[plain,label=ap19]
+\respaldo{19}{El muón de bajo momento se desvía más}
+ {MC del grupo. Ángulos de Fukuda et al. (1998). Las barras indican un error estándar MC.}
+\parrafoMC{0.65}{1.90}{14.7}{Para los mismos eventos y pesos calculamos $A_\mu$ con la dirección del neutrino y después con la del muón. Solo cambia el ángulo que define los hemisferios.}
+\graficaMC{0.65}{3.01}{8.85}{angular}
+\pos{9.95}{3.04}{5.35}{\labeltext{Ángulo medio de dispersión}}
+\parrafoMC{9.95}{3.59}{5.35}{$55^\circ$ a 0.4 GeV/$c$ y $20^\circ$ a 1.5 GeV/$c$. A menor momento, más muones cruzan los límites angulares.}
+\pos{9.95}{5.77}{5.35}{\labeltext{De 0.20 a 0.25 GeV/$c$}}
+\parrafoMC{9.95}{6.32}{5.35}{$A_\mu$ pasa de $-0.209$ a $-0.013$. El cambio es $+0.197\pm0.011$.}
+\note{El modelo toma una fracción beta de la energía disponible y calcula el impulso con la masa del leptón. Una ley de potencia interpola los dos ángulos con tope de 90 grados. Sorteamos una apertura beta y un azimut uniforme. Modelamos cinemática de producción. Para conocer la dirección reconstruida también haría falta la respuesta óptica de Super-Kamiokande.}
+\end{frame}
+
+\begin{frame}[plain,label=ap20]
+\respaldo{20}{¿Qué supuestos cambian más el resultado?}
+ {Diferencias pareadas del grupo para $\canalt$. Errores MC. HKKM2014 y Zhou y Beacom (2024).}
+\parrafoMC{0.65}{1.91}{14.7}{Variamos un supuesto por vez respecto a 15 km, mínimo solar, RFG-LS y dirección verdadera. Cada diferencia resta la predicción de referencia.}
+\pos{0.65}{3.05}{14.7}{\centering\fontsize{10.2}{12}\selectfont
+ \renewcommand{\arraystretch}{1.16}
+ \begin{tabular*}{14.35cm}{@{\extracolsep{\fill}}lrr@{}}
+ \toprule
+ \textbf{Cambio} & $\boldsymbol{\Delta R}$ & $\boldsymbol{\Delta A_\mu}$\\
+ \midrule
+ Máximo solar & $+0.00168\pm0.00002$ & $-0.00720\pm0.00007$\\
+ LFG-NAV & $+0.00077\pm0.00007$ & $-0.00100\pm0.00023$\\
+ Alturas de producción de Honda & $-0.01942\pm0.00026$ & $+0.00978\pm0.00020$\\
+ $E_\nu\geq0.5$ GeV & $+0.01826\pm0.00032$ & $-0.02409\pm0.00096$\\
+ $E_\nu\leq5$ GeV & $-0.00497\pm0.00063$ & $+0.00868\pm0.00199$\\
+ Dirección del leptón & $0$ & $+0.08952\pm0.00265$\\
+ \bottomrule
+ \end{tabular*}}
+\parrafoMC{0.65}{7.24}{14.7}{La altura y el umbral de energía afectan más a $R$. Usar la dirección del leptón cambia sobre todo $A_\mu$ y conserva el total integrado en todo el cielo.}
+\note{Para la altura sorteamos cuantiles de Honda por especie, energía y cenit. El máximo solar usa un cociente de flujos. Estas variaciones exploran modelos alternativos. Los errores de las diferencias retienen la covarianza entre escenarios. No se deben sumar como si fueran errores sistemáticos independientes.}
+\end{frame}
+
+\begin{frame}[plain,label=ap21]
+\respaldo{21}{La asimetría electrónica separa los canales}
+ {Cálculo del grupo. Fukuda et al. (1998), tabla I, figura 1 y comparación de hipótesis en las pp. 4--5.}
+\pos{0.65}{1.96}{7.10}{\labeltext{Simulación con el mismo \(R\) de partida}}
+\pos{8.20}{1.96}{7.15}{\labeltext{Super-Kamiokande, muestra multi-GeV}}
+\parrafoMC{0.65}{2.60}{6.9}{Comparamos $A_e$ del canal electrónico con $A_e$ del canal tau en la misma muestra.}
+\pos{0.65}{3.91}{6.9}{\raggedright\fontsize{10}{12}\selectfont
+ \renewcommand{\arraystretch}{1.18}
+ \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr@{}}
+ \toprule
+ Dirección & $\Delta A_e$ simulada\\
+ \midrule
+ Neutrino & $+0.1752\pm0.0027$\\
+ Leptón & $+0.1047\pm0.0028$\\
+ \bottomrule
+ \end{tabular*}}
+\parrafoMC{0.65}{6.23}{6.9}{Al variar el ángulo medio en $\pm25\,\%$, la diferencia queda entre 0.088 y 0.127.}
+\parrafoMC{8.20}{2.60}{7.00}{El experimento midió\\[5pt]
+ $A_e=-0.036\pm0.067\pm0.020$.\\[7pt]
+ El mejor ajuste del canal electrónico predecía $+0.205$. Los datos favorecieron el canal muón--tau.}
+\parrafoMC{8.20}{5.56}{7.0}{El ajuste incluyó materia y energía visible. En los PC, la energía media de 15 GeV supera el máximo simulado.}
+\pos{0.65}{7.59}{14.6}{\color{Teal}\bfseries\fontsize{10.5}{12}\selectfont
+ La dispersión reduce la diferencia entre canales y conserva parte de la señal.}
+\note{La igualdad del doble cociente se construyó en la integral de referencia. La diferencia de asimetrías se calcula con una muestra finita y errores pareados. El artículo obtuvo para el canal electrónico $s=0.93$ y $\Delta m^2=3.2\times10^{-3}$ eV$^2$. Los errores de la medición son estadístico y sistemático. No se pueden restar nuestras predicciones a los datos para asignar una significancia.}
+\end{frame}

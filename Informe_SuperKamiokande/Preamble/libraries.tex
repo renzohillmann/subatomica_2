@@ -1,0 +1,100 @@
+% !TeX root = ../main.tex
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=1in,headheight=32pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{babel}
+\babelprovide[main,import]{spanish}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,braket}
+\usepackage{booktabs,tabularx,array}
+\usepackage[table]{xcolor}
+\usepackage{graphicx}
+\usepackage{caption,subcaption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{placeins,needspace}
+\usepackage{authblk}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[unicode]{hyperref}
+\usepackage{bookmark}
+
+\definecolor{UNALBlue}{HTML}{3B4F8C}
+\definecolor{UNALRed}{HTML}{B3293D}
+\definecolor{UNALGreen}{HTML}{95C11F}
+\definecolor{UNALGray}{HTML}{59616C}
+\definecolor{UNALLightGreen}{HTML}{F2F7E5}
+
+\hypersetup{colorlinks=true,linkcolor=UNALBlue,citecolor=UNALRed,
+  urlcolor=UNALBlue,pdflang={es},
+  pdfauthor={Eduardo Burbano León, Paula Natalia Burbano Aponte, Renzo Stefano Hillmann},
+  pdftitle={Oscilaciones de neutrinos atmosféricos en Super-Kamiokande}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\urlstyle{same}
+\addto\captionsspanish{\renewcommand{\tablename}{Tabla}%
+                       \renewcommand{\refname}{Referencias}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Super-Kamiokande\\Facultad de Ciencias, Universidad Nacional de Colombia}
+\fancyhead[R]{Oscilaciones atmosféricas}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{%
+  \hbox to\headwidth{\color{UNALGreen}\leaders\hrule height \headrulewidth\hfill}}
+
+\titleformat*{\section}{\normalfont\large\scshape\color{UNALBlue}}
+\titleformat*{\subsection}{\normalfont\normalsize\scshape\color{UNALBlue}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\renewcommand{\arraystretch}{1.16}
+\setlength{\bibsep}{0.35em}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\renewcommand{\topfraction}{.85}
+\renewcommand{\bottomfraction}{.70}
+\renewcommand{\textfraction}{.12}
+\captionsetup{font=small,labelfont=bf,labelsep=period,singlelinecheck=false}
+\captionsetup[subfigure]{font=small,labelfont=bf,singlelinecheck=true}
+\graphicspath{{figuras/}}
+\raggedbottom
+
+\renewenvironment{abstract}
+ {\small
+  \begin{center}
+  \bfseries \abstractname\vspace{-.5em}\vspace{0pt}
+  \end{center}
+  \list{}{%
+    \setlength{\leftmargin}{0mm}%
+    \setlength{\rightmargin}{\leftmargin}}%
+  \item\relax}
+ {\endlist}
+
+\makeatletter
+\renewcommand{\maketitle}{%
+  \begingroup
+  \setlength{\parindent}{0pt}
+  \begin{flushleft}
+    \textbf{\@title}
+    \@author\par
+    \vspace{0.15cm}
+    \@date\par
+  \end{flushleft}
+  \endgroup}
+\makeatother
+\setlength{\affilsep}{0.65em}
+\renewcommand\Authfont{\normalsize}
+\renewcommand\Affilfont{\small}
+\renewcommand\Authand{ y }
+\renewcommand\Authands{ y }
+
+\newcommand{\dmsq}{\Delta m^2}
+\newcommand{\evis}{E_{\mathrm{vis}}}
+\newcommand{\MCzero}{\mathrm{MC}_0}

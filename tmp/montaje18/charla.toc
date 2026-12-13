@@ -1,0 +1,4 @@
+\beamer@sectionintoc {1}{Fundamentos}{1}{0}{1}
+\beamer@sectionintoc {2}{Super-Kamiokande}{6}{0}{2}
+\beamer@sectionintoc {3}{Interpretación y simulación}{12}{0}{3}
+\beamer@sectionintoc {4}{Respaldo para preguntas}{18}{1}{4}

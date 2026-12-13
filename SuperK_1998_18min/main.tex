@@ -1,0 +1,88 @@
+% Versión independiente. Compilar main.tex con pdfLaTeX dos veces.
+% El guion se compila con guion.tex. Ambos leen notas.tex.
+\ifdefined\pdfminorversion\pdfminorversion=7\relax\fi
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools,booktabs}
+\usepackage{graphicx,tikz,pgfpages}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing}
+\usefonttheme{professionalfonts}
+\graphicspath{{figuras/}}
+\newcommand{\Autores}{\ponenteUno, \ponenteDos, \ponenteTres}
+
+\newcommand{\Curso}{Introducción a la Física Subatómica}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\dm}{\Delta m^2}
+\newcommand{\enu}{E_\nu}
+\newcommand{\Pmm}{P_{\mu\mu}}
+\newcommand{\paperurl}{https://doi.org/10.1103/PhysRevLett.81.1562}
+\newcommand{\galleryurl}{https://www-sk.icrr.u-tokyo.ac.jp/en/sk/experience/gallery/}
+\definecolor{Navy}{HTML}{142D40}
+\definecolor{Teal}{HTML}{007F83}
+\definecolor{Orange}{HTML}{B86425}
+\definecolor{Muted}{HTML}{526979}
+\definecolor{Pale}{HTML}{EAF4F3}
+\definecolor{Line}{HTML}{DDE5E9}
+\setbeamercolor{normal text}{fg=Navy,bg=white}
+\setbeamercolor{structure}{fg=Teal}
+\setbeamercolor{alerted text}{fg=Teal}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{footline}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeameroption{hide notes}
+% Para ensayar con notas, sustituya la línea anterior por:
+% \setbeameroption{show notes on second screen=right}
+\hypersetup{pdftitle={Oscilaciones de neutrinos atmosféricos: Super-Kamiokande 1998 (18 minutos)},
+ pdfauthor={Eduardo Burbano L., Paula Burbano A., Renzo Hillmann},colorlinks=true,urlcolor=Teal,linkcolor=Teal}
+\setlength{\parskip}{2pt}
+\hyphenpenalty=10000
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+
+% Posiciones en centímetros desde la esquina superior izquierda (16 x 9 cm).
+% Texto y ecuaciones siguen siendo editables. No se rasterizan las diapositivas.
+\newcommand{\pos}[4]{%
+ \begin{tikzpicture}[remember picture,overlay]
+ \node[anchor=north west,inner sep=0pt,outer sep=0pt,align=left,text width=#3cm]
+ at ([xshift=#1cm,yshift=-#2cm]current page.north west) {#4\par};
+ \end{tikzpicture}}
+\newcommand{\labeltext}[1]{{\color{Teal}\bfseries\fontsize{10}{12}\selectfont #1}}
+\newcommand{\smalltext}[1]{{\fontsize{9}{11}\selectfont #1}}
+\newcommand{\muted}[1]{{\color{Muted}#1}}
+
+\input{notas}
+\input{esquemas}
+\newcommand{\canalt}{\nu_\mu\leftrightarrow\nu_\tau}
+\newcommand{\canale}{\nu_\mu\leftrightarrow\nu_e}
+\newcommand{\parrafoMC}[4]{\pos{#1}{#2}{#3}{\raggedright\fontsize{10.5}{13}\selectfont #4}}
+\newcommand{\graficaMC}[4]{\pos{#1}{#2}{#3}{\centering\includegraphics[width=\linewidth]{mc_#4.png}}}
+\newcommand{\takeaway}[2]{\pos{0.65}{#1}{14.70}{\raggedright\color{Teal}\bfseries\fontsize{11.5}{14}\selectfont #2}}
+\newcommand{\texto}[4]{\pos{#1}{#2}{#3}{\raggedright\fontsize{11.5}{14.5}\selectfont #4}}
+\newcommand{\tit}[4]{\pos{#1}{#2}{#3}{\raggedright\color{Teal}\bfseries\fontsize{11}{13}\selectfont #4}}
+\newcommand{\bloqueI}{1\hspace{0.38em}/\hspace{0.38em}FUNDAMENTOS}
+\newcommand{\bloqueII}{2\hspace{0.38em}/\hspace{0.38em}SUPER-KAMIOKANDE}
+\newcommand{\bloqueIII}{3\hspace{0.38em}/\hspace{0.38em}INTERPRETACIÓN}
+\newcommand{\bloqueMC}{3\hspace{0.38em}/\hspace{0.38em}SIMULACIÓN DEL GRUPO}
+\newcommand{\cabecera}[5]{%
+ \begin{tikzpicture}[remember picture,overlay]
+ \fill[Teal] (current page.north west) rectangle ([yshift=-0.12cm]current page.north east);
+ \end{tikzpicture}%
+ \pos{0.65}{0.34}{10.7}{\color{Muted}\fontsize{8}{9}\selectfont\bfseries #1}%
+ \pos{11.38}{0.34}{3.97}{\raggedleft\color{Teal}\fontsize{8}{9}\selectfont #5}%
+ \pos{0.65}{0.83}{14.70}{\color{Navy}\bfseries\fontsize{19.5}{22}\selectfont #2}%
+ \pos{0.65}{8.38}{13.35}{\raggedright\color{Muted}\fontsize{6.8}{8}\selectfont #3}%
+ \pos{14.05}{8.34}{1.30}{\raggedleft\color{Muted}\fontsize{8.2}{9}\selectfont #4}}
+\newcommand{\topline}[3]{\cabecera{#1}{#2}{#3}{\insertframenumber/17}{}}
+\newcommand{\respaldo}[3]{%
+ \cabecera{RESPALDO\hspace{0.4em}/\hspace{0.4em}PREGUNTAS}{#2}{#3}{A#1}{\hyperlink{indice}{\(\leftarrow\) Volver al índice}}}
+\newcommand{\nota}[1]{\note{\textbf{\dato{persona}{#1}\quad \dato{desde}{#1}--\dato{hasta}{#1}\quad (\dato{seg}{#1} s)}\par\medskip
+ \dato{pista}{#1}\par\medskip{\small\textbf{Referencia.} \dato{origen}{#1}}}}
+\begin{document}
+\input{exposicion}
+\appendix
+\input{respaldo}
+\end{document}
