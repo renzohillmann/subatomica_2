@@ -1,37 +1,118 @@
 % !TeX root = ../main.tex
-\Needspace{10\baselineskip}
-\section{Marco físico}\label{sec:mezcla}
+\FloatBarrier
+\Needspace{12\baselineskip}
+\section{Oscilaciones de neutrinos atmosféricos}\label{sec:mezcla}
 
-\subsection{Mezcla de sabores y supervivencia}
+\subsection{Estados de sabor y de masa}
 
-La interacción débil de corriente cargada determina el sabor a través
-del leptón cargado que participa en el vértice. Durante la propagación,
-cada componente de masa acumula su propia fase. En la convención de
-rotación de Thomson, el modelo efectivo de dos sabores para el sector
-muón--tau se escribe como~\citep[secs.~13.3--13.4]{thomson2013}
+¿Cómo puede un neutrino producido con sabor muónico dar lugar a un
+leptón de otro sabor en el agua? Para describir su viaje hasta el
+detector conviene expresar el estado \(\ket{\nu_\mu}\) en la base de
+masa, en la que cada componente evoluciona con una fase propia.
+La matriz unitaria de Pontecorvo, Maki, Nakagawa y Sakata (PMNS)
+relaciona las dos bases~\citep[secs.~14.3 y 14.4]{pdg2024}.
+Para tres neutrinos activos escribimos
+\begin{equation}
+ U=
+ \begin{pmatrix}
+ U_{e1}&U_{e2}&U_{e3}\\
+ U_{\mu1}&U_{\mu2}&U_{\mu3}\\
+ U_{\tau1}&U_{\tau2}&U_{\tau3}
+ \end{pmatrix},
+ \qquad U^\dagger U=I,\qquad
+ \ket{\nu_\alpha}=\sum_{i=1}^3 U_{\alpha i}^{*}\ket{\nu_i}.
+ \label{eq:pmns}
+\end{equation}
+Las filas corresponden a sabores \(\alpha=e,\mu,\tau\) y las columnas
+a masas \(m_i\). Usamos la convención de campos
+\(\nu_{\alpha L}=\sum_i U_{\alpha i}\nu_{iL}\). Por ello el coeficiente
+de producción del estado \(\ket{\nu_i}\) es \(U_{\alpha i}^{*}\) y el
+de detección con sabor \(\beta\) es \(U_{\beta i}\).
+
+En vacío, la componente \(i\) adquiere una fase \(\phi_i=E_i t-pL\).
+Para ilustrar el origen de la diferencia de fase tomamos un momento
+común \(p\), neutrinos ultrarrelativistas y \(t\simeq L\) en unidades
+naturales. La expansión de la energía da
+\begin{equation}
+ E_i=\sqrt{p^2+m_i^2}\simeq p+\frac{m_i^2}{2p},
+ \qquad \phi_i-\phi_1\simeq\frac{\Delta m^2_{i1}L}{2E_\nu},
+ \qquad \Delta m^2_{i1}=m_i^2-m_1^2 .
+ \label{eq:fase}
+\end{equation}
+Mientras las componentes mantengan la coherencia, se suman sus
+amplitudes antes de calcular la probabilidad. Al proyectar el estado
+propagado sobre \(\bra{\nu_\beta}\) y omitir la fase común resulta
+\begin{equation}
+ \mathcal A_{\alpha\to\beta}(L)=
+ \sum_{i=1}^3 U_{\beta i}U_{\alpha i}^*
+ \exp\!\left(-i\frac{\Delta m^2_{i1}L}{2E_\nu}\right),
+ \qquad P_{\alpha\beta}=\lvert\mathcal A_{\alpha\to\beta}\rvert^2 .
+ \label{eq:amplitud}
+\end{equation}
+En \(L=0\) la unitariedad da \(\mathcal A_{\alpha\to\beta}=\delta_{\alpha\beta}\).
+Para \(\beta\ne\alpha\), los términos que se cancelaban al producirse
+el neutrino pueden dejar de hacerlo al acumular fases distintas. Esa
+interferencia permite detectar un sabor diferente.
+
+\subsection{Reducción a dos sabores en el régimen atmosférico}
+
+Para las oscilaciones podemos escribir
+\(U=R_{23}U_{13}(\delta)R_{12}\), donde cada factor mezcla el par de
+índices indicado mediante un ángulo \(\theta_{ij}\) y \(\delta\) es la
+fase de Dirac. Usamos \(c_{ij}=\cos\theta_{ij}\) y
+\(s_{ij}=\sin\theta_{ij}\). Dos aproximaciones permiten aislar la
+oscilación muón--tau~\citep[secs.~13.4 y 13.5]{thomson2013}.
+
+Primero tomamos \(\theta_{13}\to0\). Así \(U_{13}\to I\) y
+\(U_{e3}=s_{13}e^{-i\delta}\to0\). Luego suponemos que la fase solar
+satisface \(\lvert\Delta m^2_{21}\rvert L/(2E_\nu)\ll1\).
+Los estados \(\ket{\nu_1}\) y \(\ket{\nu_2}\) adquieren casi la misma
+fase. Podemos entonces elegir como base las dos combinaciones
+ortogonales que define \(R_{12}\)
+\begin{equation}
+ \ket{\nu_e}=c_{12}\ket{\nu_1}+s_{12}\ket{\nu_2},
+ \qquad
+ \ket{\nu_a}=-s_{12}\ket{\nu_1}+c_{12}\ket{\nu_2}.
+ \label{eq:base-solar}
+\end{equation}
+Ambas combinaciones evolucionan con la misma fase en esta aproximación.
+La rotación \(R_{23}\) deja intacto a \(\ket{\nu_e}\) y mezcla
+\(\ket{\nu_a}\) con \(\ket{\nu_3}\) según
 \begin{equation}
  \begin{pmatrix}\ket{\nu_\mu}\\[2pt]\ket{\nu_\tau}\end{pmatrix}
  =
- \begin{pmatrix}\cos\theta & \sin\theta\\[-1pt]-\sin\theta & \cos\theta\end{pmatrix}
- \begin{pmatrix}\ket{\nu_i}\\[2pt]\ket{\nu_j}\end{pmatrix}.
+ \begin{pmatrix}c_{23}&s_{23}\\-s_{23}&c_{23}\end{pmatrix}
+ \begin{pmatrix}\ket{\nu_a}\\[2pt]\ket{\nu_3}\end{pmatrix}.
  \label{eq:mezcla}
 \end{equation}
-Los índices \(i,j\) designan estados de masa y \(\theta\) es el ángulo de
-mezcla. Para un \(\nu_\mu\) creado a distancia \(L\), la amplitud de
-conservar el sabor muónico es
-\begin{equation}
- \mathcal A_{\mu\mu}
-   =\cos^2\theta\,e^{-i\phi_i}+\sin^2\theta\,e^{-i\phi_j},
- \qquad
- \phi_j-\phi_i\simeq\frac{\dmsq L}{2E_\nu},
- \qquad \dmsq=m_j^2-m_i^2 .
- \label{eq:amplitud}
-\end{equation}
-La diferencia de fase se obtiene al expandir la relación relativista
-\(E_k^2=p_k^2+m_k^2\) para \(m_k^2\ll E_\nu^2\) y usar \(t\simeq L\)
-en unidades naturales. Véase también el capítulo~11 de
-Griffiths~\citep{griffiths2008}. Al elevar al cuadrado el módulo de la
-amplitud y convertir a las unidades experimentales se obtiene
+En este límite \(P_{ee}=1\), el ángulo efectivo es \(\theta=\theta_{23}\)
+y \(\dmsq\simeq\Delta m^2_{31}\simeq\Delta m^2_{32}\). La aproximación
+de fase solar pequeña puede fallar para trayectorias largas y energías
+bajas. Extendemos el modelo a toda la muestra para estudiar el efecto
+del recorrido. El canal muón--electrón se introduce por separado como
+hipótesis alternativa de dos sabores~\citep{fukuda1998}.
+
+\Needspace{13\baselineskip}
+\subsection{Interferencia y probabilidad de supervivencia}
+
+Un \(\nu_\mu\) producido en la atmósfera llega al detector en el estado
+\(\ket{\nu(L)}=c_{23}e^{-i\phi_a}\ket{\nu_a}
++s_{23}e^{-i\phi_3}\ket{\nu_3}\), donde \(\phi_a\simeq\phi_1\simeq\phi_2\).
+Al proyectarlo sobre el sabor tauónico obtenemos
+\begin{align}
+ \mathcal A_{\mu\to\tau}
+ &=\braket{\nu_\tau|\nu(L)}
+   =s_{23}c_{23}\bigl(e^{-i\phi_3}-e^{-i\phi_a}\bigr),\nonumber\\
+ P_{\mu\tau}
+ &=2s_{23}^2c_{23}^2\bigl[1-\cos(\phi_3-\phi_a)\bigr]
+   =\sin^2(2\theta_{23})\sin^2\!\left(\frac{\dmsq L}{4E_\nu}\right).
+ \label{eq:transicion}
+\end{align}
+El argumento del segundo seno es la mitad de la diferencia de fase
+de la ecuación~\eqref{eq:fase}. Como en este límite los dos resultados
+posibles son \(\nu_\mu\) y \(\nu_\tau\), se tiene
+\(P_{\mu\mu}=1-P_{\mu\tau}\). Al restituir \(\hbar c\) y convertir a
+las unidades del experimento resulta~\citep{fukuda1998,griffiths2008}
 \begin{equation}
  P_{\mu\mu}(L,E_\nu)
  =1-\sin^2(2\theta)\,
@@ -39,24 +120,31 @@ amplitud y convertir a las unidades experimentales se obtiene
                  \frac{L/\mathrm{km}}{E_\nu/\mathrm{GeV}}\right].
  \label{eq:supervivencia}
 \end{equation}
-En el modelo de dos sabores, \(P_{\mu\tau}=1-P_{\mu\mu}\).
-La amplitud de mezcla fija la profundidad de los mínimos y
-\(\lvert\dmsq\rvert\) determina su posición en \(L/E_\nu\). Con
-\(\lvert\dmsq\rvert=2{,}2\times10^{-3}\,\mathrm{eV}^2\), la fase del
-primer mínimo es \(\pi/2\), que corresponde a
-\(L/E_\nu\simeq562\,\mathrm{km/GeV}\).
 
-En el esquema de tres sabores, el límite \(\theta_{13}\to0\) con
-\(\lvert\Delta m^2_{21}\rvert L/(2E_\nu)\ll1\) en unidades naturales
-desacopla el sabor electrónico y deja la mezcla muón--tau. La fase
-solar puede ser apreciable a grandes \(L/E_\nu\). Extendemos la
-aproximación a toda la muestra y tratamos la mezcla muón--electrón
-como una hipótesis alternativa de dos sabores~\citep{pdg2024,fukuda1998}.
+\begin{figure}[!htb]
+ \centering
+ \begin{minipage}[c]{.55\linewidth}
+  \includegraphics[width=\linewidth]{transicion.pdf}
+ \end{minipage}\hfill
+ \begin{minipage}[c]{.40\linewidth}
+  \caption{Probabilidad de conversión en vacío. La curva continua
+  usa los parámetros del mejor ajuste físico de 1998~\citep{fukuda1998}.
+  Cálculo del grupo.}
+  \label{fig:transicion}
+  \small
+  Una mezcla menor disminuye la altura de los máximos. Al duplicar
+  \(\lvert\dmsq\rvert\), cada máximo ocurre a la mitad del valor
+  original de \(L/E_\nu\). En la curva continua, el primer mínimo de
+  supervivencia ocurre cuando el argumento del seno alcanza \(\pi/2\),
+  en \(L/E_\nu\simeq562\,\mathrm{km/GeV}\).
+ \end{minipage}
+\end{figure}
 
+La figura~\ref{fig:transicion} describe la propagación en vacío.
 En la Tierra, la interacción de corriente cargada con los electrones
 del medio introduce un potencial relativo \(V_e=\sqrt{2}\,G_F n_e\)
-para \(\nu_e\), de signo opuesto para \(\bar\nu_e\). Aquí \(G_F\) es la
-constante de Fermi y \(n_e\) la densidad de electrones. Este término
+para \(\nu_e\), de signo opuesto para \(\bar\nu_e\), donde \(n_e\) es
+la densidad de electrones. Este término
 puede modificar la conversión muón--electrón en las trayectorias
 ascendentes~\citep[ec.~(14.58)]{pdg2024}. Super-Kamiokande lo incluyó
 en el ajuste de ese canal~\citep{fukuda1998}. En nuestra comparación
@@ -76,9 +164,10 @@ radio \(R_\oplus+h\). La distancia desde ese punto al detector es
 Para \(R_\oplus=6\,371\,\mathrm{km}\) y \(h=15\,\mathrm{km}\), se
 obtienen \(15\), \(437\) y \(12\,757\,\mathrm{km}\) para trayectorias
 vertical descendente, horizontal y vertical ascendente, respectivamente.
-El grupo adoptó esta altura fija. Para una llegada vertical descendente
-con \(E_\nu=1\,\mathrm{GeV}\), la fase es \(0{,}042\) y
-\(P_{\mu\mu}=0{,}998\) con mezcla máxima. El Monte Carlo de 1998
+Con esta altura y \(E_\nu=1\,\mathrm{GeV}\), el argumento del seno
+en la ecuación~\eqref{eq:supervivencia} vale \(0{,}042\) para la
+vertical descendente con \(\dmsq=2{,}2\times10^{-3}\,\mathrm{eV}^2\).
+Así, \(P_{\mu\mu}=0{,}998\) con mezcla máxima. El Monte Carlo de 1998
 usó distribuciones de alturas dependientes de la energía y de la
 dirección~\citep{fukuda1998,gaisser1998}.
 

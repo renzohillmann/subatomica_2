@@ -220,6 +220,40 @@ generación y corresponden a predicciones del modelo.
  \label{fig:le-sim}
 \end{figure}
 
+\Needspace{10\baselineskip}
+\subsection{Origen de la asimetría muónica}
+
+Podemos relacionar el promedio de la figura~\ref{fig:le-sim} con
+la diferencia entre hemisferios de la figura~\ref{fig:cenit-sim}.
+Sean \(U_0,D_0\) las tasas muónicas sin oscilación en las dos regiones
+de la ecuación~\eqref{eq:asimet}. Supongamos que \(U_0=D_0\) y que
+la mezcla es máxima. Si los ascendentes promedian muchas fases y los
+descendentes apenas oscilan, esperamos \(U\simeq U_0/2\) y \(D\simeq D_0\).
+En ese límite ideal se obtiene
+\begin{equation}
+ A_\mu\simeq\frac{U_0/2-D_0}{U_0/2+D_0}
+          =\frac{1/2-1}{1/2+1}=-\frac13 .
+ \label{eq:limite-asimetria}
+\end{equation}
+La pérdida de la mitad de los eventos ascendentes reduce también
+el denominador de la asimetría. Por ejemplo, de 100 eventos iniciales
+en cada hemisferio quedarían 50 ascendentes y 100 descendentes.
+
+Con el flujo de Kamioka y los pesos de interacción en agua, la
+integración numérica con la dirección del neutrino da
+\(U_0/D_0=1{,}0841\). Las fracciones de la tasa que sobreviven son
+\(U/U_0=0{,}4979\) y \(D/D_0=0{,}9796\). Por tanto,
+\begin{equation}
+ \frac{U}{D}=\frac{U_0}{D_0}\,\frac{U/U_0}{D/D_0}
+ \simeq 0{,}5510,\qquad
+ A_\mu=\frac{U/D-1}{U/D+1}\simeq-0{,}2895 .
+ \label{eq:hemisferios}
+\end{equation}
+El exceso inicial de ascendentes y la pequeña pérdida de descendentes
+acercan la asimetría a cero respecto del límite ideal. Esta predicción
+usa todo el intervalo de \(E_\nu\) simulado. La medición multi-GeV
+clasifica los eventos por la dirección del leptón reconstruido.
+
 \FloatBarrier
 \input{secciones/comparacion}
 

@@ -17,6 +17,7 @@ Donde \(\Phi_\mu>\Phi_e\), la ganancia electrónica es
 \(P(\Phi_\mu-\Phi_e)\). Como \(P\) depende del recorrido, esa ganancia
 puede ser diferente en los dos hemisferios.
 
+\Needspace{9\baselineskip}
 \textbf{Elección de la mezcla.}
 Calculamos las tasas por cuadratura de Gauss--Legendre sobre la misma
 malla de flujo que usa el Monte Carlo. La referencia muón--tau con
@@ -198,3 +199,59 @@ constituyen un intervalo de confianza ni una estimación de la
 resolución de Super-Kamiokande. Los errores MC de la
 tabla~\ref{tab:contraste-ejes} miden únicamente la fluctuación
 numérica del muestreo.
+
+\Needspace{14\baselineskip}
+\subsection{Efectos del flujo, la altura y el intervalo de energía}\label{sec:variaciones}
+
+El cambio de eje conserva el doble cociente porque cada evento
+mantiene su peso. ¿Qué ocurre al modificar los pesos o el recorrido?
+Volvimos a la referencia muón--tau de la tabla~\ref{tab:sim-resultados}
+y variamos un supuesto por vez en los mismos \(10^6\) sorteos. En
+la tabla~\ref{tab:variaciones}, \(\delta X\) representa el valor de
+cada variante menos el de la referencia, siempre dentro del canal
+muón--tau. Reservamos \(\Delta A_\beta\) para la diferencia entre canales.
+
+\begin{table}[!htb]
+ \centering
+ \caption{Cambios respecto a \(R_{\rm sim}=0{,}70042\) y
+ \(A_\mu=-0{,}28560\) con mezcla máxima. Los errores de Monte Carlo
+ se calcularon para las diferencias entre variantes que comparten
+ la misma muestra. Solo la última fila cambia el eje de clasificación.}
+ \label{tab:variaciones}
+ \small
+ \begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+  \toprule
+  Variación & \(\delta R_{\rm sim}\) & \(\delta A_\mu\)\\
+  \midrule
+  Flujo en máximo solar & \(+0{,}00168\pm0{,}00002\) & \(-0{,}00720\pm0{,}00007\)\\
+  Secciones eficaces LFG-NAV & \(+0{,}00077\pm0{,}00007\) & \(-0{,}00100\pm0{,}00023\)\\
+  Alturas de producción de Honda & \(-0{,}01942\pm0{,}00026\) & \(+0{,}00978\pm0{,}00020\)\\
+  \(0{,}5\leq E_\nu/\mathrm{GeV}\leq 10\) & \(+0{,}01826\pm0{,}00032\) & \(-0{,}02409\pm0{,}00096\)\\
+  \(0{,}1\leq E_\nu/\mathrm{GeV}\leq 5\) & \(-0{,}00497\pm0{,}00063\) & \(+0{,}00868\pm0{,}00199\)\\
+  Dirección del leptón & \(0\) & \(+0{,}08952\pm0{,}00265\)\\
+  \bottomrule
+ \end{tabular*}
+\end{table}
+
+Para el máximo solar multiplicamos cada peso por el cociente de
+flujos de Honda en la celda y especie de origen~\citep{honda2015}.
+Para cambiar el modelo nuclear sustituimos las curvas discontinuas
+RFG-LS por las continuas LFG-NAV de la figura~\ref{fig:secciones}
+de Zhou y Beacom~\citep{zhoubeacom2024}.
+En ambos casos, parte del cambio en las tasas se cancela al formar el
+doble cociente.
+
+En la tercera prueba sorteamos la altura de producción según la
+especie, la energía y la banda cenital de las tablas de
+Honda~\citep{honda2015}. La geometría de la ecuación~\eqref{eq:distancia}
+explica por qué importa esa elección. Para una llegada vertical desde
+arriba \(L=h\), mientras que desde abajo \(L=2R_\oplus+h\). Un mismo
+cambio de altura representa una fracción mucho mayor del recorrido
+descendente. Además, a menor energía, un cambio de \(L\) produce un
+cambio de fase mayor.
+
+Entre las pruebas realizadas, las alturas y el corte inferior en
+\(E_\nu\) son los que más alteran \(R_{\rm sim}\). En cambio, la
+mayor variación de \(A_\mu\) proviene de clasificar por el eje del
+muón. Estos resultados ayudan a distinguir la sensibilidad a la
+producción de neutrinos de la que se debe a la cinemática de detección.

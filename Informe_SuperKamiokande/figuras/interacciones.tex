@@ -1,0 +1,105 @@
+% !TeX root = ../main.tex
+% Adaptados de los esquemas del grupo en SuperK_1998/instrumentos.tex.
+% En los tres diagramas el tiempo avanza a la derecha.
+% La flecha da el flujo de fermiones y se invierte para las antipartículas.
+\tikzset{fer/.style={line width=.85pt,postaction={decorate},
+  decoration={markings,mark=at position .56 with {\arrow{Latex[length=2.25mm,width=1.7mm]}}}},
+  bos/.style={decorate,decoration={snake,amplitude=.85mm,segment length=2.55mm},line width=.85pt,UNALRed}}
+\newcommand{\pion}{
+ \begin{tikzpicture}[every node/.style={anchor=center},x=1cm,y=1cm]
+ \draw[fer] (.5,.99)--(2.12,0);
+ \draw[fer] (2.12,0)--(.5,-.99);
+ \node at (.25,1.04) {\(u\)};
+ \node at (.25,-1.04) {\(\bar d\)};
+ \draw[UNALGray,decorate,decoration={brace,amplitude=3pt}] (-.08,-1.14)--(-.08,1.14);
+ \node[UNALGray] at (-.49,0) {\(\pi^+\)};
+ \draw[bos] (2.12,0)--(4.01,0);
+ \node[UNALRed] at (3.08,.46) {\(W^{+*}\)};
+ \draw[fer,UNALBlue] (4.01,0)--(5.50,.99);
+ \draw[fer] (5.50,-.99)--(4.01,0);
+ \node[UNALBlue] at (5.85,1.06) {\(\nu_\mu\)};
+ \node at (5.85,-1.06) {\(\mu^+\)};
+ \foreach \x in {2.12,4.01}\fill[UNALBlue] (\x,0) circle (.055);
+ \end{tikzpicture}}
+\newcommand{\antimuon}{
+ \begin{tikzpicture}[every node/.style={anchor=center}]
+ \draw[fer] (1.60,0)--(0,0);
+ \node at (-.33,0) {\(\mu^+\)};
+ \draw[fer,UNALBlue] (5.47,1.12)--(1.60,0);
+ \node[UNALBlue] at (5.85,1.16) {\(\bar\nu_\mu\)};
+ \draw[bos] (1.60,0)--(3.75,-.59);
+ \node[UNALRed] at (2.55,-.80) {\(W^{+*}\)};
+ \draw[fer,UNALRed] (3.75,-.59)--(5.47,-.02);
+ \draw[fer] (5.47,-1.22)--(3.75,-.59);
+ \node[UNALRed] at (5.85,-.02) {\(\nu_e\)};
+ \node at (5.85,-1.22) {\(e^+\)};
+ \fill (1.60,0) circle(.055) (3.75,-.59) circle(.055);
+ \end{tikzpicture}}
+\newcommand{\corriente}{
+ \begin{tikzpicture}[every node/.style={anchor=center}]
+ \draw[fer,UNALBlue] (.25,1.70)--(2.48,1.02);
+ \draw[fer,UNALBlue] (2.48,1.02)--(4.71,1.70);
+ \draw[fer] (.25,-1.70)--(2.48,-1.02);
+ \draw[fer] (2.48,-1.02)--(4.71,-1.70);
+ \draw[bos] (2.48,1.02)--(2.48,-1.02);
+ \fill[UNALBlue] (2.48,1.02) circle (.06) (2.48,-1.02) circle (.06);
+ \node[UNALBlue] at (-.08,1.75) {\(\nu_\mu\)};
+ \node[UNALBlue] at (5.02,1.75) {\(\mu^-\)};
+ \node at (-.08,-1.75) {\(d\)};
+ \node at (5.02,-1.75) {\(u\)};
+ \node[UNALRed] at (3.27,.02) {\(W^{+*}\)};
+ \draw[UNALRed,-{Latex[length=1.75mm]},semithick] (2.10,.47)--(2.10,-.47);
+ \node[UNALGray,font=\footnotesize] at (.95,.02) {\(q\)};
+ \end{tikzpicture}}
+\newcommand{\emision}{
+ \begin{tikzpicture}[>=Latex,every node/.style={anchor=center,font=\normalsize}]
+ \fill[UNALBlue!6] (0,0)--(2.39,2.14)--(2.39,-2.14)--cycle;
+ \draw[->,UNALGray,dashed,very thick] (-2.19,-.91)--(-.09,-.04);
+ \node[UNALGray] at (-1.86,-.37) {\(\nu_\ell\)};
+ \draw[thin,dashed,UNALGray] (0,0)--(1.98,.82);
+ \draw[UNALBlue,line width=1.25pt,->] (0,0)--(2.99,0);
+ \node[UNALBlue] at (2.83,-.37) {\(\ell^-\)};
+ \draw[UNALRed,very thick,->] (0,0)--(2.39,2.14);
+ \draw[UNALRed,very thick,->] (0,0)--(2.39,-2.14);
+ \node[UNALRed] at (1.14,1.65) {\(\gamma\)};
+ \draw[UNALRed] (1.35,0) arc (0:41.85:1.35);
+ \node[UNALRed,fill=UNALBlue!6,inner sep=1pt] at (1.75,.93) {\(\theta_C\)};
+ \draw[UNALGray] (.78,0) arc (0:22.5:.78);
+ \node[UNALGray] at (1.05,.20) {\(\alpha\)};
+ \fill[UNALBlue] (0,0) circle (.075);
+ \node[anchor=west,font=\small] at (-2.1,.60) {Vértice};
+ \draw[UNALGray,thin] (-.76,.52)--(-.08,.09);
+ \end{tikzpicture}}
+\newcommand{\fototubo}{
+ \begin{tikzpicture}[>=Latex,every node/.style={anchor=center,font=\small}]
+ \filldraw[fill=UNALGray!5,draw=UNALGray,thick] (2.30,1.21)
+   ..controls (.02,1.21) and (.02,-1.21)..(2.30,-1.21)
+   ..controls (3.22,-1.19) and (3.35,-.77)..(3.71,-.77)
+   --(6.41,-.77)--(6.41,.77)--(3.71,.77)
+   ..controls (3.35,.77) and (3.22,1.19)..cycle;
+ \draw[UNALBlue,line width=2.3pt] (1.60,1.065)..controls (.32,.76) and (.32,-.76)..(1.60,-1.065);
+ \draw[UNALRed,decorate,decoration={snake,amplitude=.8mm,segment length=2.3mm},->,thick] (-.60,.17)--(.56,.17);
+ \node[UNALRed] at (-.10,.57) {\(\gamma\)};
+ \draw[UNALGray,line width=1.45pt] (2.08,1.01)--(2.61,.34) (2.08,-1.01)--(2.61,-.34);
+ \draw[UNALBlue,thick,->] (.69,.17) ..controls (1.49,.24) and (2.54,-.35)..(3.13,.44);
+ \node at (1.50,.39) {\(e^-\)};
+ \foreach \x/\s in {3.18/1,3.92/-1,4.66/1,5.4/-1}{
+   \draw[UNALBlue,line width=2pt] (\x-.19,\s*.37) ..controls (\x,\s*.67)..(\x+.19,\s*.42);}
+ \foreach \x/\s/\n in {3.18/1/1,3.92/-1/2,4.66/1/3}{
+  \foreach \k in {0,...,\n}
+   \draw[UNALRed!90!UNALBlue,line width=.47pt,-{Latex[length=.85mm,width=.84mm]}]
+   (\x+.02,\s*.43) ..controls (\x+.16+.12*\k,\s*.26) and (\x+.25+.12*\k,-\s*.20)..(\x+.68+.04*\k,-\s*.39);}
+ \foreach \y in {-.28,-.07,.14,.35}{
+   \draw[UNALRed,thin,-{Latex[length=.85mm]}] (5.42,-.39)--(5.98,\y);}
+ \draw[UNALBlue,line width=1.55pt] (6.03,-.48)--(6.03,.48);
+ \draw[UNALBlue,thick,->] (6.04,0)--(7.08,0);
+ \node[anchor=west,font=\footnotesize] at (6.49,.31) {Pulso};
+ \node[UNALBlue] at (1.32,1.69) {Fotocátodo};
+ \draw[UNALBlue] (1.30,1.43)--(.99,.80);
+ \node at (2.08,-1.68) {Enfoque};
+ \draw[UNALGray] (2.08,-1.43)--(2.39,-.70);
+ \node[UNALBlue] at (4.29,1.43) {Dinodos};
+ \draw[UNALBlue] (4.32,1.19)--(4.69,.58);
+ \node at (5.99,-1.40) {Ánodo};
+ \draw[UNALGray] (6.02,-1.14)--(6.02,-.51);
+ \end{tikzpicture}}

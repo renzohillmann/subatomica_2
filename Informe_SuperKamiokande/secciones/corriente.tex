@@ -1,0 +1,75 @@
+% !TeX root = ../main.tex
+\Needspace{15\baselineskip}
+\section{Producción y detección por corriente cargada}\label{sec:corriente}
+
+En la ecuación~\eqref{eq:cadena}, el \(\mu^+\) que acompaña al neutrino
+en el decaimiento del pión identifica su sabor muónico. Al final del
+recorrido, otra interacción de corriente cargada permite identificar
+el sabor por el leptón que se produce en el agua.
+
+En el primer diagrama de la figura~\ref{fig:cadena}, los quarks de
+valencia \(u\bar d\) del \(\pi^+\) se aniquilan y producen un
+\(W^+\) virtual que da lugar a \(\mu^+\nu_\mu\). En el segundo, el
+antimuón emite un \(\bar\nu_\mu\) y otro \(W^+\) virtual, del que
+proceden el positrón y el \(\nu_e\). Si el antimuón llega al suelo
+antes de decaer, se pierde la contribución del segundo diagrama a
+ambos flujos atmosféricos~\citep{thomson2013}.
+
+\begin{figure}[!htb]
+ \centering
+ \begin{minipage}[c]{.48\linewidth}\centering\pion\end{minipage}\hfill
+ \begin{minipage}[c]{.48\linewidth}\centering\antimuon\end{minipage}
+ \caption{Decaimientos del \(\pi^+\) y del \(\mu^+\) a nivel de árbol.
+ El tiempo avanza hacia la derecha. Las flechas indican el flujo
+ fermiónico y apuntan hacia atrás para las antipartículas. Las líneas
+ onduladas representan el intercambio de un bosón virtual.}
+ \label{fig:cadena}
+\end{figure}
+
+En los dos procesos interviene la misma corriente leptónica. En la
+base de sabor, el factor de vértice para el acoplamiento del \(W\)
+al par neutrino--leptón se escribe~\citep{griffiths2008,pdg2024}
+\begin{equation}
+ -\frac{i g}{2\sqrt{2}}\,\gamma^\rho(1-\gamma^5)
+ =-\frac{i g}{\sqrt{2}}\,\gamma^\rho P_L,
+ \qquad P_L=\frac{1-\gamma^5}{2}.
+ \label{eq:vertice}
+\end{equation}
+Aquí \(g\) es el acoplamiento débil y \(\rho\) es un índice de Lorentz.
+La combinación de la parte vectorial \(\gamma^\rho\) y la axial
+\(\gamma^\rho\gamma^5\) se denomina \(V-A\). El proyector \(P_L\)
+selecciona la componente de quiralidad izquierda de los campos
+fermiónicos. Para neutrinos ultrarrelativistas, esto favorece la
+helicidad negativa en los neutrinos y la positiva en los antineutrinos.
+
+Al llegar al detector, un \(\nu_\mu\) puede convertir un neutrón en
+un protón y producir un \(\mu^-\). En la figura~\ref{fig:cc}, la
+transferencia de carga transforma un quark \(d\) en \(u\). Los procesos
+cuasielásticos sobre nucleones para las dos firmas que estudiaremos son
+\begin{equation}
+ \nu_\ell+n\longrightarrow\ell^-+p,\qquad
+ \bar\nu_\ell+p\longrightarrow\ell^++n,\qquad \ell=e,\mu .
+ \label{eq:cc}
+\end{equation}
+
+\begin{figure}[!htb]
+ \centering
+ \begin{minipage}[c]{.39\linewidth}\centering\resizebox{.84\linewidth}{!}{\corriente}\end{minipage}\hfill
+ \begin{minipage}[c]{.57\linewidth}
+  \caption{Interacción de corriente cargada \(\nu_\mu+d\to\mu^-+u\).
+  El \(W^+\) virtual transfiere el cuadrimomento \(q\) al quark.}
+  \label{fig:cc}
+  \small
+  Para \(\lvert q^2\rvert\ll M_W^2\), el propagador aporta un factor
+  aproximadamente constante, \(1/(q^2-M_W^2)\simeq-1/M_W^2\).
+  En este límite la interacción se describe mediante la constante
+  de Fermi, \(G_F/\sqrt{2}=g^2/(8M_W^2)\) a nivel de árbol, en unidades
+  \(\hbar=c=1\)~\citep{thomson2013,griffiths2008}.
+ \end{minipage}
+\end{figure}
+
+El vértice determina qué leptón puede aparecer. Para predecir cuántos
+se producen también intervienen el espacio de fases y la respuesta
+del blanco nuclear. Por ello en la sección~\ref{sec:simulacion} usamos
+secciones eficaces inclusivas de corriente cargada, que abarcan además
+otros estados finales hadrónicos.

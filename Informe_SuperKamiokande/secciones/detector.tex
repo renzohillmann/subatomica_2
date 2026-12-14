@@ -1,5 +1,6 @@
 % !TeX root = ../main.tex
 \FloatBarrier
+\Needspace{12\baselineskip}
 \section{Detector y selección de eventos}\label{sec:detector}
 
 Super-Kamiokande contenía \(50\,\mathrm{kt}\) de agua ultrapura en la mina
@@ -12,27 +13,62 @@ Los \(11\,146\) fotomultiplicadores interiores registraban el tiempo y
 la cantidad de luz. El detector exterior permitía distinguir
 partículas entrantes y trazas salientes~\citep{fukuda1998}.
 
-En una interacción de corriente cargada, el intercambio de un
-\(W^\pm\) relaciona el neutrino con el leptón de su sabor. Dos ejemplos
-cuasielásticos en nucleones son~\citep[cap.~11]{thomson2013}
-\begin{equation}
- \nu_\ell+n\longrightarrow\ell^-+p ,
- \qquad
- \bar\nu_\ell+p\longrightarrow\ell^++n ,
- \qquad \ell=e,\mu .
- \label{eq:cc}
-\end{equation}
-El leptón emite radiación Cherenkov cuando supera la velocidad de fase
-de la luz en el agua. El muón suele dejar una traza recta y un anillo de
-borde nítido. La cascada electromagnética iniciada por un electrón o
-positrón produce un borde más difuso. Las firmas de tipo \(e\) y de
-tipo \(\mu\) agrupan ambos signos de carga.
+\subsection{De la luz Cherenkov a la dirección del leptón}
 
-En los eventos totalmente contenidos (FC), toda la luz Cherenkov queda
+En los procesos de la ecuación~\eqref{eq:cc}, el leptón cargado emite
+luz Cherenkov si su velocidad \(v\) supera la velocidad de fase de la
+luz en el agua, \(c/n\). Para un índice de refracción \(n\), los
+fotones se emiten sobre un cono alrededor de la dirección instantánea
+del leptón, con semiángulo \(\theta_C\) dado por~\citep[ec.~(34.41)]{pdgCherenkov}
+\begin{equation}
+ \beta=\frac{v}{c},\qquad \beta n>1,\qquad
+ \cos\theta_C=\frac{1}{\beta n}.
+ \label{eq:cherenkov}
+\end{equation}
+Para la luz azul en el agua, con \(n\simeq1{,}34\) y \(\beta\simeq1\), se obtiene
+\(\theta_C\simeq42^\circ\). La intersección del cono de luz con la
+pared instrumentada dibuja un anillo. Un muón suele mantener una
+dirección bien definida y produce un borde nítido. Un electrón o
+positrón inicia una cascada electromagnética cuyas partículas emiten
+en distintas direcciones y difuminan el borde.
+
+\begin{figure}[!htb]
+ \centering
+ \begin{minipage}[c]{.39\linewidth}\centering\emision\end{minipage}\hfill
+ \begin{minipage}[c]{.58\linewidth}\centering\fototubo\end{minipage}
+ \caption{A la izquierda, el ángulo \(\alpha\) separa las direcciones
+ del neutrino y del leptón, mientras que \(\theta_C\) separa al fotón
+ del eje del leptón. A la derecha, conversión de un fotón en un pulso
+ eléctrico. Esquemas del grupo, sin escala~\citep{skDetector,hamamatsu}.}
+ \label{fig:luz}
+\end{figure}
+
+Un fotón que incide en el fotocátodo puede liberar un electrón por
+efecto fotoeléctrico. Los electrodos de enfoque lo dirigen hacia una
+serie de dinodos, donde se multiplican los electrones por emisión
+secundaria. El ánodo recoge la carga resultante. A partir de los
+tiempos de llegada y del patrón de carga de los fotomultiplicadores
+se reconstruyen el vértice, la energía visible y el eje del
+anillo~\citep{skDetector,hamamatsu}.
+
+La distinción entre los dos ángulos de la figura~\ref{fig:luz} es
+central para el análisis cenital. Aun con una reconstrucción perfecta
+del anillo, el eje del leptón puede apartarse de la dirección de
+llegada del neutrino por la propia cinemática de la interacción.
+En la sección~\ref{sec:cinetica} estudiamos cómo esta desviación
+modifica la asimetría.
+
+\subsection{Clasificación por energía visible y contención}
+
+Las firmas de tipo \(e\) y de tipo \(\mu\) agrupan ambos signos de
+carga. En los eventos totalmente contenidos (FC), toda la luz Cherenkov queda
 en el detector interior. Se usaron los FC de un solo anillo y el umbral
 \(\evis=1{,}33\,\mathrm{GeV}\) para definir las muestras sub-GeV y
 multi-GeV. Aquí \(\evis\) es la energía de un electrón que produciría
-la luz observada. En los eventos parcialmente contenidos (PC), una
+la luz observada. Parte de la energía del neutrino se transfiere al
+sistema hadrónico, de modo que en general \(\evis\ne E_\nu\).
+
+En los eventos parcialmente contenidos (PC), una
 traza alcanza el detector exterior. El Monte Carlo de la colaboración
 atribuyó el \(98\,\%\) de los PC a corriente cargada de sabor muónico.
 Por ello se añadieron a la muestra muónica multi-GeV sin exigirles un

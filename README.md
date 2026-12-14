@@ -12,7 +12,7 @@ A partir del [artículo de Fukuda et al. (1998)](data/fukuda_evidence_for_atmosp
 | [Presentación con anexos](output/pdf/Aula_22_con_anexos.pdf) | Las 22 diapositivas, un índice interactivo y 24 anexos | [main.tex](SuperK_1998/main.tex) |
 | [Guion oral](output/pdf/Guion_19min.pdf) | 6 páginas, dos por integrante | [guion.tex](SuperK_1998/guion.tex) |
 | [Fichas de apoyo](output/pdf/Fichas_19min.pdf) | 3 páginas con tiempos y recordatorios | [fichas.tex](SuperK_1998/fichas.tex) |
-| [Trabajo escrito](output/pdf/Informe_SuperKamiokande.pdf) | 14 páginas con resultados, sensibilidad angular y errores de muestreo | [main.tex](Informe_SuperKamiokande/main.tex) |
+| [Trabajo escrito](output/pdf/Informe_SuperKamiokande.pdf) | 18 páginas con fundamentos físicos, resultados de 1998, simulación y pruebas de sensibilidad | [main.tex](Informe_SuperKamiokande/main.tex) |
 
 Las instrucciones para compilar la [presentación](SuperK_1998/README.md) y el [informe](Informe_SuperKamiokande/README.txt) incluyen los archivos principales y las dependencias. Las figuras ya están incluidas.
 

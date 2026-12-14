@@ -16,10 +16,14 @@ Para compilar localmente, ejecutar desde la carpeta de main.tex
 Contenido
 ---------
 Preamble/ contiene la portada y el formato institucional.
+secciones/corriente.tex explica la producción y la detección por corriente cargada.
+secciones/marco.tex desarrolla la mezcla PMNS y el límite de dos sabores.
+secciones/detector.tex relaciona la radiación Cherenkov con el eje del leptón.
 secciones/analisis-datos.tex desarrolla el análisis publicado en 1998.
-secciones/simulacion.tex describe el cálculo del grupo y sus límites.
+secciones/simulacion.tex describe el cálculo y el origen de la asimetría muónica.
 secciones/comparacion.tex compara las dos hipótesis a igual doble cociente
-y presenta las pruebas de sensibilidad del modelo angular.
+y estudia la sensibilidad al modelo angular, el flujo, la altura, las
+secciones eficaces y el intervalo de energía.
 secciones/errores.tex explica los errores de Monte Carlo del apéndice A.
 figuras/ e images/ contienen las figuras y el logotipo del informe.
 
@@ -33,28 +37,33 @@ Python 3.13.18 y NumPy 2.5.5.
     python calculo/verificar.py
     python calculo/verificar.py --replicas
 
-El programa imprime la cuadratura, las asimetrías, los errores de
-muestreo y las cinco variantes cinemáticas de las tablas 5 a 7.
+El programa imprime la cuadratura, las razones entre hemisferios,
+las asimetrías, los errores de muestreo y las variantes de las tablas 5 a 8.
 El valor común de R se impone en la integral. En la muestra finita puede
 haber una pequeña diferencia entre los valores de R de los dos canales.
 Las semillas son 42 para la muestra de neutrinos, 129 para la cinemática
-del leptón y 20261211 para generar las semillas de las réplicas.
+del leptón, 601 para las alturas y 20261211 para las semillas de las réplicas.
 
-El ZIP incluye mc_atmosferico.py, neutrino_model.py y las dos entradas
-necesarias dentro de calculo/. En el repositorio, verificar.py utiliza
+El ZIP incluye mc_atmosferico.py y neutrino_model.py en calculo/ y las
+tablas en calculo/data/. En el repositorio, verificar.py utiliza
 los mismos módulos y las tablas de la raíz del proyecto. Una vez
 instalado NumPy, el programa funciona sin conexión.
 
 Procedencia de los datos
 ------------------------
-kam-ally-20-01-mtn-solmin.d.gz
+kam-ally-20-01-mtn-solmin.d.gz y kam-ally-20-01-mtn-solmax.d.gz
 Flujo HKKM2014 de Honda y colaboradores para Kamioka, con montaña y
-mínimo solar, promedio anual y azimutal. Sección 2.1.b del catálogo.
+promedio anual y azimutal, en mínimo y máximo solar. Sección 2.1.b del catálogo.
 https://doi.org/10.1103/PhysRevD.92.023004
 http://www-rccn.icrr.u-tokyo.ac.jp/mhonda/public/nflx2014/index.html
 
-secciones_eficaces_RFG_LS.csv
-Digitalización del grupo de las curvas discontinuas RFG-LS de la
+kam-ally-aa-*.d.gz
+Distribuciones de altura por especie, energía y banda cenital.
+Los cuantiles se limitan al intervalo de 0,01 a 0,99.
+http://www-rccn.icrr.u-tokyo.ac.jp/mhonda/public/nflx2014/index-height.html
+
+secciones_eficaces_RFG_LS.csv y secciones_eficaces_LFG_NAV.csv
+Digitalización del grupo de las curvas RFG-LS y LFG-NAV de la
 figura 3 de Zhou y Beacom (2024). Interpolamos en 401 energías y
 sumamos O + 2H para el agua. La figura se publicó bajo CC BY 4.0.
 https://doi.org/10.1103/PhysRevD.109.103003

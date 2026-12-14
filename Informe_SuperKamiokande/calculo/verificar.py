@@ -1,6 +1,6 @@
 """Reproduce los resultados de la comparación de canales del informe.
 
-Utiliza sólo NumPy, el código de la simulación y dos tablas de entrada.
+Utiliza sólo NumPy, el código de la simulación y las tablas locales.
 La opción --replicas repite las 60 muestras de control. No escribe archivos.
 """
 import argparse
@@ -79,6 +79,12 @@ def main():
     # Filas de la cuadratura: total, ascendentes y descendentes. Columna 1: e.
     aumento = s*(integral["mue"][1:, 1]/integral["sin"][1:, 1] - 1)
     print(f"Aumento electronico mu-e: U={aumento[0]:.3%}, D={aumento[1]:.3%}")
+    u0, d0 = integral["sin"][1:, 0]
+    u, d = integral["mutau"][1:, 0]
+    razon = (u0/d0) * (u/u0) / (d/d0)
+    np.testing.assert_allclose((razon-1)/(razon+1), ref["A_mu"], rtol=1e-12)
+    print(f"Hemisferios mu-tau: U0/D0={u0/d0:.5f}, U/U0={u/u0:.5f}, "
+          f"D/D0={d/d0:.5f}, U/D={razon:.5f}")
     if args.replicas:
         _, resumen = mc.convergencia(ref)
         for fila in resumen:
@@ -89,7 +95,8 @@ def main():
     t = mc.transicion(mc.distancia(m.z)/m.E)
     base = mc.pesos(m.tipo, sigma, 0., "sin")
     pesos = [mc.pesos(m.tipo, sigma, a*t, c) for c, a in hipotesis]
-    (_, zm, _), (_, ze, _) = mc.respuesta(m, 129)
+    leptones = tuple(mc.respuesta(m, 129))
+    (_, zm, _), (_, ze, _) = leptones
     contrastes, influencias = [], []
     for nombre, zmu, zel in [("Neutrino", m.z, m.z), ("Lepton", zm, ze)]:
         (vt, it), (ve, ie) = [mc.estimar(base, w, zmu, zel, influencias=True) for w in pesos]
@@ -115,6 +122,15 @@ def main():
             np.testing.assert_allclose(z, ze, atol=2e-14, rtol=0)
         at, ae = [mc.asimetria(w[1], z)[0] for w in pesos]
         print(f"{caso:18} {ae-at:9.6f} {1-(ae-at)/contrastes[0]:11.3%}")
+
+    escenarios, _ = mc.comparar_supuestos(m, sigma, t, mc.alturas_honda(m, 601), leptones, s)
+    tabla = {v["caso"]: v for v in escenarios if v["canal"] == "mutau"}
+    print("Variaciones mu-tau     cambio R   error MC  cambio A_mu   error MC")
+    for caso in ("Máximo solar", "LFG-NAV", "Altura HKKM", "E >= 0.5 GeV",
+                 "E <= 5 GeV", "Dirección del leptón"):
+        v = tabla[caso]
+        print(f"{caso:21} {v['delta_R']:+9.5f} {v['se_delta_R']:10.5f}"
+              f" {v['delta_A_mu']:+12.5f} {v['se_delta_A_mu']:10.5f}")
 
 
 if __name__ == "__main__":
